@@ -18,6 +18,16 @@ Built for Claude Code. Ships as an installable plugin.
 | 8 | **Gemini** | Senior UI/UX Designer | Visual polish, design system, world-class aesthetics |
 | 9 | **Android** | Senior Mobile Engineer | React Native, PWA, mobile UX/performance |
 
+## Building Philosophy: SLC, not MVP
+
+Noxa's Dev Team builds with **SLC (Simple, Lovable, Complete)** — Jason Cohen's alternative to MVP. We ship narrow scope, polished, and fully finished — not minimum-viable-and-rough.
+
+- **Simple** — owned by **Bryl** (scope, ship gate)
+- **Lovable** — owned by **Gemini** (polish, UX delight)
+- **Complete** — owned by **Manny** (all states handled, no half-baked)
+
+Reviews include an SLC pass. Lovable/Complete gaps escalate to **P1 (fix before ship)** instead of being dismissed as nice-to-haves. See [`SLC.md`](./SLC.md).
+
 ## Install
 
 ```sh
