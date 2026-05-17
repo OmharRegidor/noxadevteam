@@ -3,3 +3,7 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+
+# /noxa-build pipeline — keep .md reports tracked, ignore artifacts
+.noxa/*/artifacts/

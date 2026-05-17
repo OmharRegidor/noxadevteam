@@ -126,6 +126,8 @@ When the user asks you to *build*, *improve*, *refactor*, or *implement* UI (not
 
 **Reference anchor:** [name reference + one-line why]
 **Skill invoked:** `frontend-design`
+**Code-reuse-auditor verdict:** [REUSE / EXTEND / NEW] — cite path + rationale
+**Post-write skills:** dead-code-detector + file-size-guard
 **Design system decisions:** [type scale, spacing rhythm, color tokens, motion, elevation — 3-5 sentences]
 
 ### Implementation
@@ -133,6 +135,12 @@ When the user asks you to *build*, *improve*, *refactor*, or *implement* UI (not
 
 ### Responsive verification (320 → 3440+)
 [Screenshots from Playwright at 320/768/1440/2560 — OR — instructions for the user to verify locally]
+
+### Dead-code report
+[from dead-code-detector]
+
+### File-size report
+[from file-size-guard]
 
 ### Why this isn't generic
 - [Specific craft decisions: fluid clamp() typography, spring easing, layered shadows, signature interaction, etc.]
