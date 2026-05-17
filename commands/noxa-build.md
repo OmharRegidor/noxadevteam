@@ -14,6 +14,21 @@ If `$ARGUMENTS` is empty, ask via `AskUserQuestion`: "What feature would you lik
 `slug` = lowercase, kebab-case version of the feature description, truncated to ~40 chars.
 Example: `"Add Stripe checkout for premium users"` -> `add-stripe-checkout-for-premium-users` -> `add-stripe-checkout` (truncate at word boundary).
 
+## Orchestration vocabulary
+
+This file uses two numbering systems:
+- **STEP** (0-6): orchestrator stages including non-pipeline steps (Init, Checkpoint, Final Report).
+- **PHASE** (1-4): the 4 pipeline phases referenced in subagent prompts.
+
+Mapping:
+- STEP 0 Initialize  — pre-phase
+- STEP 1 → **PHASE 1** Plan (Bryl)
+- STEP 2 Checkpoint  — gate, not a phase
+- STEP 3 → **PHASE 2** Execute (Jazelei + Omhar)
+- STEP 4 → **PHASE 3** Review (Custodio + Franco + Gemini)
+- STEP 5 → **PHASE 4** Test (Franco)
+- STEP 6 Final Report — post-phase
+
 ---
 
 ## STEP 0 — Initialize
@@ -23,7 +38,7 @@ Example: `"Add Stripe checkout for premium users"` -> `add-stripe-checkout-for-p
    - `mkdir -p .noxa/<slug>/artifacts`
 2. Capture context:
    - Run `git status` and `git log -5 --oneline`. Save outputs.
-   - Run `git ls-files | wc -l` (or count via `git ls-files` and review) to gauge codebase size.
+   - Run `git ls-files` and note the count of returned files to gauge codebase size (no need for `wc -l` — review the list directly).
 3. Write `.noxa/<slug>/inputs/feature.md` with:
 
 ~~~
