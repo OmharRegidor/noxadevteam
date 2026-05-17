@@ -29,8 +29,8 @@ description: TypeScript strictness rules to enforce. Use when planning a TypeScr
   ```ts
   function assertNever(x: never): never { throw new Error(`Unhandled: ${x}`); }
   switch (kind) {
-    case "a": return …;
-    case "b": return …;
+    case "a": return doA();
+    case "b": return doB();
     default:  return assertNever(kind);
   }
   ```
