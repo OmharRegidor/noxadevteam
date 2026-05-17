@@ -37,6 +37,25 @@ Reviews include an SLC pass. Lovable/Complete gaps escalate to **P1 (fix before 
 
 ## Usage
 
+### End-to-end pipeline (Plan → Execute → Review → Test)
+
+~~~
+/noxa-build "add Stripe checkout for premium users"
+/noxa-build "build a settings page with profile + notifications tabs"
+~~~
+
+`/noxa-build` runs a 4-phase pipeline:
+
+1. **Plan** — Bryl (Opus 4.7) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios.
+2. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
+3. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code), `dead-code-detector` and `file-size-guard` after (no dead code, no >1000-line files).
+4. **Review** — Custodio (security), Franco (test plan), and Gemini (UI if frontend touched) review in parallel. Pipeline halts on P0 findings.
+5. **Test** — Franco generates and runs Playwright E2E tests covering the plan's scenarios.
+
+Artifacts land in `.noxa/<slug>/`. Screenshots and logs are gitignored; the `.md` reports are committed.
+
+**Cost shape:** ~140k tokens per typical feature (~30% Opus, ~70% Sonnet) — ~60-65% cheaper than running every agent on Opus.
+
 ### Team review (coordinated multi-agent)
 
 ```
