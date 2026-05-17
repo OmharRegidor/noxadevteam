@@ -227,6 +227,16 @@ After all reviewers return:
 
 Only run if Phase 4 was not halted by P0.
 
+### Prerequisite: confirm Playwright is installed
+
+Before spawning Franco, the orchestrator must verify Playwright availability — Franco runs as a subagent and cannot prompt for user confirmation.
+
+1. Check `package.json` for `@playwright/test` (use `grep` on the file).
+2. **If present:** proceed to spawn Franco.
+3. **If missing:** AskUserQuestion:
+   - Question: "Playwright is not installed in this project. Install it now? (npm init playwright@latest — interactive setup)"
+   - Options: **Install** (run `npm init playwright@latest`, wait for completion, then spawn Franco) | **Skip Phase 4** (write `test-report.md` noting Playwright was unavailable, jump to STEP 6) | **Cancel** (halt pipeline)
+
 ~~~
 Agent({
   description: "Franco testing <slug>",
