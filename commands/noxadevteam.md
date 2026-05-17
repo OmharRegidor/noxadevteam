@@ -59,21 +59,36 @@ Based on what changed, select ONLY the relevant agents:
 
 ## STEP 2: Spawn Selected Teammates in Parallel
 
-Spawn ONLY the relevant teammates simultaneously using the Agent tool. **Use model: "sonnet" for all teammate agents** to save tokens — Sonnet handles structured review tasks excellently.
+Spawn ONLY the relevant teammates simultaneously using the Agent tool.
+
+**Model selection per teammate (this matters — do NOT downgrade design specialists):**
+
+| Teammate | Model | Why |
+|---|---|---|
+| Gemini (UI/UX Designer) | **`opus`** | Visual judgment and design taste require Opus-level reasoning |
+| Jazelei (Frontend Engineer) | **`opus`** | UI craft, component composition, and design quality require Opus |
+| Bryl, Manny | `sonnet` | Structured synthesis/PM work — Sonnet is sufficient |
+| Omhar, Custodio, Franco, Gab, Android | `sonnet` | Structured domain review — Sonnet is sufficient |
 
 For each teammate:
 1. Read their agent file (@agents/<name>.md)
 2. Include those instructions in the agent spawn prompt
 3. Pass the specific files and context to review
-4. **Set model: "sonnet"** on the Agent tool call
+4. **Set the model per the table above** on the Agent tool call
 5. **Tell each agent to keep their response under 500 words** — concise findings only, no filler
 
-Example spawn pattern:
+Example spawn pattern (note: Gemini and Jazelei use opus, not sonnet):
 ```
 Agent({
   description: "Jazelei frontend review",
-  model: "sonnet",
+  model: "opus",
   prompt: "[instructions from @agents/jazelei.md]\n\nReview these files: [files]\nKeep response under 500 words. Only flag real issues."
+})
+
+Agent({
+  description: "Omhar backend review",
+  model: "sonnet",
+  prompt: "[instructions from @agents/omhar.md]\n\nReview these files: [files]\nKeep response under 500 words. Only flag real issues."
 })
 ```
 
