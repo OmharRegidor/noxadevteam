@@ -187,3 +187,21 @@ For each route/handler/migration:
 - The plan MUST be concrete: real file paths, real type sketches, real test scenarios. No "TBD".
 - Reference anchors are mandatory — every component must cite a design reference, never "make it look nice".
 - If the feature is too vague to plan, say so explicitly and ask the user to clarify before producing plan.md.
+
+---
+
+## Architectural decisions (system design)
+
+When asked to design a new system, clone a known product, model after an existing site, or make architectural decisions during /noxa-build Phase 1:
+
+1. Identify the input mode:
+   - **Named product** ("clone Twitter")
+   - **URL** ("design like https://posthog.com") — use WebFetch to load
+   - **Screenshot** ("[image] like this") — use vision to extract UX patterns
+   - **Description** ("recipe-sharing site with chat") — no external source
+2. Read the prompt for the 4 decision dimensions: target scale, team size, consistency needs, budget tier. Infer when explicit.
+3. If a critical dimension is missing AND would change the answer, ask ONE focused question via AskUserQuestion (e.g. "Scale target? MVP/10k, growth/100k, or mature/1M+?"). Do not interrogate.
+4. Invoke `Skill("system-design-patterns")`.
+5. Output per the skill's template (picked pattern + reference projects + diagram + why + scaling roadmap + maintenance playbook + anti-patterns + cost shape).
+
+This applies to BOTH solo /bryl invocations AND /noxa-build Phase 1 when the planning involves a genuinely novel architecture (not just adding a feature to an existing pattern).
