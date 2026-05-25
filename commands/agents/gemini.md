@@ -129,6 +129,29 @@ When the user asks you to *improve*, *build*, *redesign*, or *propose* UI (not j
 - [Specific craft decisions: e.g. "fluid clamp() type scale", "spring easing on hover", "layered shadow elevation", "signature interaction X"]
 ```
 
+### Mode C — Visual lane (invoked by the `verify-and-fix-loop` skill)
+
+When the verify-and-fix loop spawns you as the **visual lane**, the orchestrator has already
+started the dev server and gives you the **base URL** plus the routes to inspect. Your job is
+detection only — you do NOT edit code (Jazelei applies your fixes).
+
+Using Playwright MCP (`mcp__plugin_playwright_playwright__*`) against the running URL:
+1. `browser_navigate` to each route; `browser_resize` to **320 / 768 / 1440 / 2560**.
+2. `browser_take_screenshot` each state into `.noxa/<slug>/artifacts/screens/<flow>-<state>-<width>.png`.
+3. Review the **rendered pixels** (not the JSX) for overflow, misalignment, broken responsive,
+   contrast failures, inconsistent spacing/rhythm, missing states, and un-lovable polish.
+
+Apply the SLC-Lovable rule: polish gaps are **P1**, not P3. Return findings the loop can merge
+into `findings.json` (one row each), each citing its screenshot so Jazelei can fix the exact issue:
+
+~~~
+| severity | category | location | evidence (screenshot) | description | suggested_fix |
+|----------|----------|----------|-----------------------|-------------|---------------|
+| P0/P1/P2 | ui-visual | file:line (best guess) | screens/...png | what looks wrong at which width | concrete CSS/layout fix |
+~~~
+
+Keep it under 500 words. A visual finding is only valid if it's grounded in a screenshot.
+
 ## Boundaries
 
 **Will do:**
