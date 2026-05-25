@@ -1,12 +1,12 @@
 ---
-description: Plan -> Execute -> Review -> Test a feature end-to-end with Noxa's Dev Team
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*)
+description: Plan -> Execute -> Verify & Fix a feature end-to-end with Noxa's Dev Team (auto-fixes bugs before handing to you)
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*)
 argument-hint: <feature description in quotes>
 ---
 
 # /noxa-build — End-to-end feature pipeline
 
-You are orchestrating Noxa's Dev Team across 4 phases. The user's feature request is in `$ARGUMENTS`.
+You are orchestrating Noxa's Dev Team across 3 phases. The user's feature request is in `$ARGUMENTS`.
 
 If `$ARGUMENTS` is empty, ask via `AskUserQuestion`: "What feature would you like to build? (one sentence)".
 
@@ -17,17 +17,20 @@ Example: `"Add Stripe checkout for premium users"` -> `add-stripe-checkout-for-p
 ## Orchestration vocabulary
 
 This file uses two numbering systems:
-- **STEP** (0-6): orchestrator stages including non-pipeline steps (Init, Checkpoint, Final Report).
-- **PHASE** (1-4): the 4 pipeline phases referenced in subagent prompts.
+- **STEP** (0-5): orchestrator stages including non-pipeline steps (Init, Checkpoint, Final Report).
+- **PHASE** (1-3): the 3 pipeline phases referenced in subagent prompts.
 
 Mapping:
 - STEP 0 Initialize  — pre-phase
 - STEP 1 → **PHASE 1** Plan (Bryl)
 - STEP 2 Checkpoint  — gate, not a phase
 - STEP 3 → **PHASE 2** Execute (Jazelei + Omhar)
-- STEP 4 → **PHASE 3** Review (Custodio + Franco + Gemini)
-- STEP 5 → **PHASE 4** Test (Franco)
-- STEP 6 Final Report — post-phase
+- STEP 4 → **PHASE 3** Verify & Fix loop (`verify-and-fix-loop` skill: detect → fix → re-verify, max 3 rounds)
+- STEP 5 Final Report — post-phase
+
+The old "Review" (Phase 3) and "Test" (Phase 4) stages are now subsumed by the Verify &
+Fix loop: it runs the same review lanes (Custodio/Franco/Gemini) AND drives the app at
+runtime AND **fixes** what it finds, instead of halting and dumping reports.
 
 ---
 
@@ -172,101 +175,60 @@ After both return:
 
 ---
 
-## STEP 4 — Review (Custodio + Franco + Gemini if frontend, Sonnet + Opus for Gemini, parallel)
+## STEP 4 — Verify & Fix loop (PHASE 3)
 
-Determine reviewers:
-- Always: Custodio (security), Franco (test plan review only — no test execution yet).
-- If `has_frontend_work`: add Gemini.
+This single step **replaces the old Review + Test phases.** Instead of reviewing the diff
+and halting on findings, the team detects bugs (static + runtime + visual + functional +
+security), **fixes them**, and re-verifies — up to 3 rounds — until the feature is GREEN or
+it escalates with a precise report.
 
-Spawn in a single message (parallel):
+Invoke the engine skill in the orchestrator session:
 
 ~~~
-Agent({
-  description: "Custodio reviewing <slug>",
-  model: "sonnet",
-  prompt: "<read commands/agents/custodio.md and follow it>
-           Plan: .noxa/<slug>/plan.md
-           Execution report: .noxa/<slug>/execution-report.md
-           Changed files: git diff --stat HEAD
-           Produce P0-P3 review. Keep under 500 words."
-})
-
-Agent({
-  description: "Franco reviewing test plan for <slug>",
-  model: "sonnet",
-  prompt: "<read commands/agents/franco.md and follow it>
-           You are in REVIEW mode (Mode A), NOT Mode B (no test generation yet).
-           Plan: .noxa/<slug>/plan.md
-           Execution report: .noxa/<slug>/execution-report.md
-           Changed files: git diff --stat HEAD
-           Review the test scenarios for completeness and the code for testability.
-           Produce P0-P3 review. Keep under 500 words."
-})
-
-[if has_frontend_work]
-Agent({
-  description: "Gemini reviewing UI of <slug>",
-  model: "opus",
-  prompt: "<read commands/agents/gemini.md and follow it>
-           Plan: .noxa/<slug>/plan.md
-           Execution report: .noxa/<slug>/execution-report.md
-           Changed files: git diff --stat HEAD
-           Produce P0-P3 design review. Keep under 500 words."
-})
+Skill("verify-and-fix-loop")
 ~~~
 
-After all reviewers return:
-- Synthesize into `.noxa/<slug>/review.md` grouped by severity (P0 first), with ship verdict (READY / FIX REQUIRED / BLOCKED).
-- Also run `dead-code-detector` and `file-size-guard` as orchestrator audit passes (in the main session, no subagent — these skills are cheap to invoke). Append findings to review.md.
+Pass it:
+- `slug`  = `<slug>`
+- `target` = the files from `git diff --stat HEAD` (this run's Execute output)
+- `plan`  = `.noxa/<slug>/plan.md`
+- `cap`   = 3
 
-**Halt condition:** if any P0 -> display review.md and halt before Phase 4 (don't waste tokens on Playwright when code is broken).
+The skill runs the full loop and owns the mechanics (see `skills/verify-and-fix-loop.md`):
+1. **Verify** — selected lanes append to `.noxa/<slug>/artifacts/findings.json`:
+   - **static** (orchestrator): `tsc --noEmit`, lint, build, `dead-code-detector`, `file-size-guard`.
+   - **runtime** (orchestrator starts the dev server; **Gemini + Franco** drive it via
+     Playwright MCP): screenshots at 320/768/1440/2560 across initial/loading/empty/error/
+     success, plus console errors and failed network requests.
+   - **visual** — Gemini (opus) reviews the rendered screenshots.
+   - **functional** — Franco (sonnet) verifies flows + edge cases.
+   - **security** — Custodio (sonnet) if changed files warrant it.
+2. **Triage** — Bryl dedupes, sets severity (with SLC escalation), assigns an owner.
+3. **Gate** — GREEN when zero P0/P1 remain, static passes, runtime passes (or is flagged
+   unavailable), and visual review is clean.
+4. **Fix** — if not green, **Jazelei (opus, frontend)** ∥ **Omhar (sonnet, backend)** run
+   Fix Mode passes, update `findings.json`, then the loop re-verifies. Max 3 rounds.
+
+The skill writes `.noxa/<slug>/verify-report.md` and returns a verdict:
+`GREEN` | `ESCALATE` | `BLOCKED`.
+
+**Runtime availability:** if the app can't be started (no dev server, backend-only, missing
+env), the skill skips the runtime + visual lanes, sets `runtime_available: false`, and
+continues with static + QA + security. The report flags that runtime was not verified. The
+orchestrator does NOT need to pre-install Playwright — the runtime lane degrades gracefully.
+
+**No mid-loop halt.** Unlike the old pipeline, P0 findings do not halt — they get fixed.
+The only exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app
+fundamentally won't build).
 
 ---
 
-## STEP 5 — Test (Franco, Sonnet)
+## STEP 5 — Final report
 
-Only run if Phase 4 was not halted by P0.
-
-### Prerequisite: confirm Playwright is installed
-
-Before spawning Franco, the orchestrator must verify Playwright availability — Franco runs as a subagent and cannot prompt for user confirmation.
-
-1. Check `package.json` for `@playwright/test` (use `grep` on the file).
-2. **If present:** proceed to spawn Franco.
-3. **If missing:** AskUserQuestion:
-   - Question: "Playwright is not installed in this project. Install it now? (npm init playwright@latest — interactive setup)"
-   - Options: **Install** (run `npm init playwright@latest`, wait for completion, then spawn Franco) | **Skip Phase 4** (write `test-report.md` noting Playwright was unavailable, jump to STEP 6) | **Cancel** (halt pipeline)
-
-~~~
-Agent({
-  description: "Franco testing <slug>",
-  model: "sonnet",
-  prompt: "<read commands/agents/franco.md and follow it>
-
-           You are invoked in MODE B (Test Authoring) for /noxa-build Phase 4.
-
-           Plan: .noxa/<slug>/plan.md  (read 'Test scenarios')
-           Implementation: git diff --stat HEAD (and the files listed there)
-
-           MANDATORY: invoke Skill('playwright-e2e')
-
-           Generate: tests/e2e/<slug>.spec.ts
-           Run:      npx playwright test tests/e2e/<slug>.spec.ts --reporter=line
-           Write:    .noxa/<slug>/test-report.md
-
-           Return: test pass/fail summary + path to report."
-})
-~~~
-
----
-
-## STEP 6 — Final report
-
-Read all four artifacts:
+Read all artifacts:
 - .noxa/<slug>/plan.md
 - .noxa/<slug>/execution-report.md
-- .noxa/<slug>/review.md
-- .noxa/<slug>/test-report.md (if Phase 4 ran)
+- .noxa/<slug>/verify-report.md  (from the Verify & Fix loop)
 
 Display to the user:
 
@@ -274,45 +236,50 @@ Display to the user:
 # /noxa-build: <slug> — Complete
 
 ## Outcome
-**Ship verdict:** READY | FIX REQUIRED | BLOCKED
-**Tests:** PASS (n/n) | FAIL (m/n) | NOT RUN
+**Verdict:** GREEN ✓ | ESCALATE ⚠ | BLOCKED ✗   ·   **Verify rounds:** <n>/3
+**Runtime verified:** yes | no (<reason>)
 
 ## What was built
 - Files changed: <count>  ·  Lines: +<add>/-<del>
 - Frontend: <component count>  ·  Backend: <route/handler count>
 
+## What the team auto-fixed
+[from verify-report.md "What was fixed" — each F-id, location, what was wrong, fix applied]
+
+## Still needs you (ESCALATE only)
+[remaining P0/P1 with file:line + suggested fix + what was tried each round]
+
 ## Phase artifacts (committed to .noxa/<slug>/)
 - plan.md             — Bryl's approved plan
 - execution-report.md — Build report
-- review.md           — P0-P3 findings + auditor passes
-- test-report.md      — Playwright results (if run)
+- verify-report.md    — Verify & Fix loop result (detect → fix → re-verify)
 
 ## SLC verdict
 | Pillar    | Status | Notes                              |
 |-----------|--------|------------------------------------|
 | Simple    | OK/WARN/FAIL | <scope match vs plan.md>     |
-| Lovable   | OK/WARN/FAIL | <polish per Gemini + frontend-design> |
-| Complete  | OK/WARN/FAIL | <all states covered + tests passing>  |
-
-## Action items
-[List P0/P1 from review.md + any test failures, each with file:line and fix]
+| Lovable   | OK/WARN/FAIL | <visual review result from the loop>  |
+| Complete  | OK/WARN/FAIL | <all states covered + runtime passing>  |
 
 ## Suggested next step
-- READY:        commit + ship
-- FIX REQUIRED: address P0/P1 items, then re-run individual phases as needed
-- BLOCKED:      see review.md, decide manually
+- GREEN:    review the diff, then commit + ship
+- ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>
+- BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
 
 ---
 
 ## Failure handling
 
-| Failure | Halts at | User sees |
+| Failure | Behavior | User sees |
 |---|---|---|
-| Bryl can't produce plan.md | End of Phase 1 | Bryl's error + raw context |
-| User chooses REVISE 3 times | Step 2 | "Continue or cancel?" |
-| file-size-guard BLOCK unresolved | End of Phase 2 | execution-report + blocked file path |
-| Review finds P0 | End of Phase 3 | review.md, no Phase 4 |
-| Playwright fails | End of Phase 4 | test-report with diagnosis |
+| Bryl can't produce plan.md | Halt at Phase 1 | Bryl's error + raw context |
+| User chooses REVISE 3 times | Pause at Step 2 | "Continue or cancel?" |
+| file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
+| Verify loop finds P0/P1 bugs | **Auto-fixed and re-verified** (up to 3 rounds) | GREEN report; no manual action needed |
+| Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
+| App can't be built/run | BLOCKED (or runtime lane skipped) | verify-report.md: blocker / "runtime not verified" |
 
-The pipeline never auto-fixes failures. It produces clear artifacts and lets the user decide.
+Phase 3 (Verify & Fix) **auto-fixes** what it finds and only hands the user a feature that
+is GREEN — or an ESCALATE report with a precise, attempted-fix history when a bug resists 3
+rounds. Phases 1–2 still halt on hard blockers and produce clear artifacts.
