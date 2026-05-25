@@ -1,0 +1,247 @@
+---
+name: verify-and-fix-loop
+description: Closed-loop QA gate for Noxa's Dev Team. Detects bugs (static + runtime + visual + functional + security), triages them into a shared findings.json, dispatches the owning specialist to FIX them, then re-verifies — looping up to 3 rounds until the feature is GREEN or escalating with a precise report. Invoked by /noxa-build (Verify & Fix step) and /noxa-verify. This is the engine that makes the team "filter out bugs before the user sees them."
+---
+
+# Verify-and-Fix Loop
+
+The connective tissue of Noxa's Dev Team. Instead of reviewing code and **halting**,
+this loop **detects → triages → fixes → re-verifies** until the feature actually works.
+
+## When to invoke
+
+- `/noxa-build` — Verify & Fix step (after Execute), against the just-built feature.
+- `/noxa-verify` — against any existing feature, branch, or file set.
+- Any time you need the team to *guarantee* a feature works before handing it to the user.
+
+## Inputs the caller must provide
+
+- `slug` — feature slug; artifacts live under `.noxa/<slug>/`.
+- `target` — what to verify: changed files (`git diff --stat`), a branch, or a path set.
+- `plan` — path to `.noxa/<slug>/plan.md` **if it exists** (gives expected behavior, user
+  flow, test scenarios). If absent, the caller supplies a short "expected behavior" brief.
+- `cap` — max rounds (default **3**).
+
+## Outputs
+
+- `.noxa/<slug>/artifacts/findings.json` — the shared findings ledger (gitignored).
+- `.noxa/<slug>/artifacts/screens/*.png` — runtime screenshots (gitignored).
+- `.noxa/<slug>/verify-report.md` — final human-readable report (committed).
+- A **verdict**: `GREEN` | `ESCALATE` | `BLOCKED`.
+- Code fixes applied to the working tree (the loop edits; it does not commit).
+
+---
+
+## The `findings.json` ledger
+
+This file is the single source of truth every lane reads and writes. Initialize it at the
+start of round 1; update it every round.
+
+```json
+{
+  "slug": "<slug>",
+  "round": 1,
+  "cap": 3,
+  "verdict": "in_progress",
+  "runtime_available": true,
+  "findings": [
+    {
+      "id": "F-001",
+      "source": "gemini-visual",
+      "severity": "P1",
+      "category": "ui-visual",
+      "location": "src/components/Cart.tsx:42",
+      "evidence": ".noxa/<slug>/artifacts/screens/cart-empty-375.png",
+      "description": "Empty-cart message overflows container at 375px",
+      "suggested_fix": "max-width + truncate; wrap in flex-col",
+      "owner": "jazelei",
+      "status": "open",
+      "history": [{ "round": 1, "status": "open" }]
+    }
+  ]
+}
+```
+
+Field rules:
+- `source` — which lane found it: `static | runtime | gemini-visual | franco-qa | custodio-security`.
+- `category` — `ui-visual | ui-interaction | functional | backend | security | static`.
+- `severity` — `P0 | P1 | P2 | P3` (apply SLC escalation, see Triage).
+- `owner` — `jazelei | omhar` (the only two specialists who edit code in the loop).
+- `status` — `open | fixing | fixed | wontfix | reopened`.
+- `history` — append `{round, status}` every round so escalation can show what was tried.
+
+---
+
+## The loop
+
+Run rounds `1..cap`. Each round = VERIFY → TRIAGE → GATE → (FIX if needed).
+
+```
+ROUND N:
+  ① VERIFY  — run lanes, append findings.json
+  ② TRIAGE  — dedupe, severity (SLC), assign owner
+  ③ GATE    — green? → exit GREEN. else → ④
+  ④ FIX     — Jazelei ∥ Omhar fix-passes, update findings.json
+  → next round
+After cap rounds still not green → ESCALATE
+```
+
+### ① VERIFY — detection lanes
+
+Select lanes by what changed (reuse `/noxadevteam`'s relevance logic — don't run every
+lane for every change). All lanes append to `findings.json`.
+
+**Static lane** (always; cheap; run in the orchestrator, no subagent):
+- `tsc --noEmit` (if TS), lint, and the build command.
+- `Skill("dead-code-detector")` and `Skill("file-size-guard")`.
+- Each error → a finding (`category: static`, owner inferred from the file path).
+
+**Runtime lane** (the core new capability — see "Runtime protocol" below):
+- The **orchestrator owns the dev-server lifecycle** (start once, tear down once) so
+  parallel subagents don't fight over the port.
+- The **in-browser driving happens inside the Gemini and Franco subagents** — their
+  personas already declare Playwright MCP access (`mcp__plugin_playwright_playwright__*`).
+  They connect to the already-running URL; they do NOT start their own server.
+- Each broken interaction / console error / failed request → a finding
+  (`category: ui-interaction` or `functional`, `source: runtime` via Franco).
+
+**Visual review lane — Gemini (model: opus):**
+- Spawn Gemini with the running base URL + the routes/flows to inspect. Gemini uses
+  Playwright MCP to navigate, resize to 320/768/1440/2560, screenshot each state into
+  `.noxa/<slug>/artifacts/screens/`, then reviews the **rendered** UI (not source).
+- Read `commands/agents/gemini.md`, Mode A. Each issue → a finding (`source: gemini-visual`,
+  `category: ui-visual`) citing the screenshot in `evidence`.
+
+**Functional / QA lane — Franco (model: sonnet):**
+- Spawn Franco with the running base URL + diff + plan scenarios. Franco uses Playwright
+  MCP to drive interactions (click/fill/type), then captures `browser_console_messages` and
+  `browser_network_requests`, and verifies each flow completes. Read `commands/agents/franco.md`.
+- Verify flows behave correctly; enumerate edge cases (input/state/network). Each runtime
+  failure → a finding (`source: runtime`/`franco-qa`, `category: ui-interaction|functional`).
+
+**Security lane — Custodio (model: sonnet):** only if changed files warrant it (auth,
+data, payments, server input). Read `commands/agents/custodio.md`. Findings →
+`source: custodio-security`.
+
+Spawn the subagent lanes (Gemini / Franco / Custodio) **in a single message** so they run
+in parallel. Tell each to keep output under 500 words and to return findings as a list of
+`{severity, location, description, suggested_fix}` so you can merge them into the ledger.
+
+### Runtime protocol (how the app gets run and observed)
+
+**Orchestrator (this skill's context) — owns server lifecycle:**
+1. **Detect start command:** read `package.json` scripts — prefer `dev`, fall back to
+   `start`. Detect framework + port. If neither script exists → runtime unavailable.
+2. **Start dev server in background** (`Bash` with `run_in_background`). Poll the base URL
+   until ready (bounded, ~60s). If it never becomes ready → runtime unavailable.
+3. **Pick routes/flows:** from `plan.md` "User Flow" / "Test scenarios" if present; else
+   derive from the changed components/routes (and the caller's expected-behavior brief).
+4. **Spawn Gemini + Franco** with the base URL and the routes/flows (single message,
+   parallel). **Tear down** the dev server after both return.
+
+**Inside the Gemini + Franco subagents — Playwright MCP driving**
+(`mcp__plugin_playwright_playwright__*`), against the already-running URL, for each flow and
+each state — **initial / loading / empty / error / success** — at widths **320, 768, 1440, 2560**:
+   - `browser_navigate` → the route
+   - `browser_resize` → each width
+   - `browser_snapshot` (a11y tree) + `browser_take_screenshot` → `.noxa/<slug>/artifacts/screens/<flow>-<state>-<width>.png`
+   - `browser_click` / `browser_fill_form` / `browser_type` to drive interactions
+   - `browser_console_messages` → capture errors/warnings
+   - `browser_network_requests` → capture 4xx/5xx/failed requests
+
+**Graceful fallback (do NOT hard-fail):** if step 1 or 2 fails (no dev server, backend-only
+feature, missing env/secrets, port conflict), set `runtime_available: false` with a recorded
+`reason`, **skip the runtime + visual lanes**, and continue with static + QA + security.
+The final report must state clearly that runtime was not verified.
+
+### ② TRIAGE — Bryl
+
+Acting as Bryl (`commands/agents/bryl.md`), normalize the ledger:
+- **Dedupe** findings reported by multiple lanes (same `location` + same root cause).
+- **Severity** with the SLC pass: Lovable gaps (visual/polish from Gemini) and Complete
+  gaps (missing states) escalate from P2/P3 to **P1**. SLC never demotes.
+- **Assign owner**: frontend/visual/interaction → `jazelei`; backend/data/server → `omhar`.
+  Security findings → the owning engineer (attach Custodio's recommendation as guidance).
+- Update each finding's `history` for this round.
+
+### ③ GATE — deliver or keep fixing
+
+The feature is **GREEN** when ALL of:
+- Zero `P0` and zero `P1` findings remain `open`/`reopened`.
+- Static lane passes (typecheck + lint + build).
+- Runtime lane passes (no console errors, no failed requests, flows complete) — OR
+  `runtime_available: false` (then the report flags runtime as unverified).
+- Visual review has no `open` P0/P1 `ui-visual` findings — OR `runtime_available: false`.
+
+If GREEN → set `verdict: green`, write `verify-report.md`, exit.
+Else → proceed to FIX.
+
+### ④ FIX — Jazelei ∥ Omhar
+
+Group `open`/`reopened` P0/P1 findings (and P2 if cheap) by owner and dispatch **one
+fix-pass per owner**, both in a **single message** (parallel; they touch different files):
+
+- **Jazelei fix-pass** — all frontend findings. Read `commands/agents/jazelei.md`,
+  **Fix Mode**. Pass the findings (id, severity, `file:line`, `evidence` screenshot,
+  `suggested_fix`). Model: **opus** (UI craft).
+- **Omhar fix-pass** — all backend findings. Read `commands/agents/omhar.md`, **Fix Mode**.
+  Model: **sonnet**.
+
+Each fix-pass:
+- Applies **minimal, targeted** fixes only — no unrelated refactoring, no scope creep.
+- Re-runs `dead-code-detector` + `file-size-guard` on touched files.
+- Returns per-finding outcome: `fixed` (with the change) or `wontfix` (with a reason).
+
+Update `findings.json`: `open → fixing → fixed`/`wontfix`. Increment `round`. Loop to ①.
+A fix that breaks something else will surface next round as a new or `reopened` finding.
+
+---
+
+## Termination
+
+- **GREEN** — gate passed. Write `verify-report.md`, return verdict `GREEN`.
+- **ESCALATE** — `cap` rounds done, P0/P1 still open. Write `verify-report.md` listing each
+  remaining finding with `file:line`, `suggested_fix`, and its per-round `history` (what was
+  tried). Return verdict `ESCALATE`.
+- **BLOCKED** — build cannot be made to pass after fix attempts (app fundamentally won't
+  compile/start). Write `verify-report.md` with the blocker. Return verdict `BLOCKED`.
+
+## `verify-report.md` template
+
+```markdown
+# Verify & Fix Report — <slug>
+
+**Verdict:** GREEN ✓ | ESCALATE ⚠ | BLOCKED ✗
+**Rounds used:** <n>/<cap>
+**Runtime verified:** yes | no (<reason>)
+
+## SLC Verdict
+| Pillar | Status | Notes |
+|--------|--------|-------|
+| Simple | ✅/⚠️/❌ | <scope vs plan> |
+| Lovable | ✅/⚠️/❌ | <visual review result> |
+| Complete | ✅/⚠️/❌ | <all states covered> |
+
+## What was fixed (this run)
+- F-00x [Pn] <location> — <what was wrong> → <fix applied> (round <r>)
+
+## Remaining (ESCALATE only)
+- F-00y [Pn] <location> — <what's wrong> → <suggested fix>
+  - Attempts: round 1 <…>, round 2 <…>, round 3 <…>
+
+## Runtime evidence
+- Flows driven: <list>  ·  States captured: initial/loading/empty/error/success
+- Screenshots: .noxa/<slug>/artifacts/screens/ (gitignored)
+- Console errors at end: <none | list>  ·  Failed requests: <none | list>
+
+## Lanes run this round
+static · runtime · gemini-visual · franco-qa · custodio-security  (mark which ran)
+```
+
+## Reminders
+
+- The loop **edits the working tree; it never commits** — the calling command owns commits.
+- Hard cap at `cap` rounds (default 3). Never loop unbounded.
+- Bound the runtime lane to the feature's routes/flows — do not crawl the whole app.
+- Only Jazelei and Omhar edit code. Gemini/Franco/Custodio detect and advise only.
+- If a finding has no clear owner, Bryl assigns it in triage or flags it in the report.

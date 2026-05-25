@@ -1,6 +1,11 @@
 # Noxa's Dev Team
 
-A Claude Code plugin that spawns **9 senior specialist personas** to review your code — together as a coordinated team or individually as focused solo reviewers.
+A Claude Code plugin that spawns **9 senior specialist personas** to build, verify-and-fix,
+or review your code — together as a coordinated team or individually as focused solo reviewers.
+
+The team doesn't just *find* bugs and hand them back. Its **verify-and-fix loop** detects
+bugs (static + runtime + visual), **fixes them**, and re-verifies — up to 3 rounds — so a
+feature reaches you green, not broken.
 
 Built for Claude Code. Ships as an installable plugin.
 
@@ -37,26 +42,55 @@ Reviews include an SLC pass. Lovable/Complete gaps escalate to **P1 (fix before 
 
 ## Usage
 
-### End-to-end pipeline (Plan → Execute → Review → Test)
+Three commands cover the workflow. Two of them **fix** bugs; one is a read-only advisor.
+
+| Command | When | Builds? | Edits your code? |
+|---------|------|---------|------------------|
+| `/noxa-build "<feature>"` | Build something new | Yes | **Yes** — writes + auto-fixes (loop baked in) |
+| `/noxa-verify [target]` | QA code that already exists | No | **Yes** — auto-fixes only |
+| `/noxadevteam [target]` | Want a second opinion, no edits | No | No — read-only |
+
+`/noxa-build` and `/noxa-verify` share one engine: the **`verify-and-fix-loop` skill**.
+`/noxadevteam` is kept deliberately read-only — a safe "advisor that never touches my files."
+
+### Build a new feature (Plan → Execute → Verify & Fix)
 
 ~~~
 /noxa-build "add Stripe checkout for premium users"
 /noxa-build "build a settings page with profile + notifications tabs"
 ~~~
 
-`/noxa-build` runs a 4-phase pipeline:
+`/noxa-build` runs a 3-phase pipeline:
 
 1. **Plan** — Bryl (Opus 4.7) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios.
 2. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
 3. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code), `dead-code-detector` and `file-size-guard` after (no dead code, no >1000-line files).
-4. **Review** — Custodio (security), Franco (test plan), and Gemini (UI if frontend touched) review in parallel. Pipeline halts on P0 findings.
-5. **Test** — Franco generates and runs Playwright E2E tests covering the plan's scenarios.
+4. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify.
 
-Artifacts land in `.noxa/<slug>/`. Screenshots and logs are gitignored; the `.md` reports are committed.
+That last phase is the difference. Instead of reviewing the diff and halting, the team:
 
-**Cost shape:** ~140k tokens per typical feature (~30% Opus, ~70% Sonnet) — ~60-65% cheaper than running every agent on Opus.
+- **Detects** across lanes that all write one shared `findings.json`: static (typecheck/lint/build + dead-code/file-size), **runtime** (starts the app and drives it with Playwright — screenshots at 320/768/1440/2560 across loading/empty/error/success, plus console errors and failed requests), **visual** (Gemini reviews the rendered screenshots), **functional** (Franco), and **security** (Custodio).
+- **Triages** — Bryl dedupes, sets severity with the SLC pass, and assigns an owner.
+- **Fixes** — Jazelei (frontend) ∥ Omhar (backend) apply minimal targeted fixes, then the loop re-verifies. Repeats up to 3 rounds.
+- **Delivers GREEN** — or, if a bug resists 3 rounds, **escalates** with a precise report of what's left and what was tried each round.
 
-### Team review (coordinated multi-agent)
+Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.json` are gitignored (`.noxa/*/artifacts/`); the `.md` reports — including `verify-report.md` — are committed.
+
+> **Runtime gracefully degrades.** If the app can't be started (backend-only, missing env), the loop skips the runtime + visual lanes, runs the rest, and clearly flags that runtime was not verified — it never hard-fails because the app couldn't run.
+
+**Cost shape:** the verify-and-fix loop can run multiple rounds, so cost scales with how many bugs need fixing (~140k+ tokens per feature; clean features finish in one round, buggy ones cost more as they loop).
+
+### Verify & fix existing code
+
+```
+/noxa-verify
+/noxa-verify src/pages/CheckoutPage.tsx
+/noxa-verify the settings feature
+```
+
+Runs the **same verify-and-fix loop** on code that already exists — handwritten, an older feature, or a branch that never went through `/noxa-build`. Detects bugs, fixes them, re-verifies, and hands you a green feature (or an escalation report). It edits your working tree but does **not** commit — review the diff and commit yourself.
+
+### Team review — read-only second opinion (coordinated multi-agent)
 
 ```
 /noxadevteam
@@ -64,7 +98,7 @@ Artifacts land in `.noxa/<slug>/`. Screenshots and logs are gitignored; the `.md
 /noxadevteam the new auth middleware
 ```
 
-Bryl picks only the relevant specialists for the change, spawns them in parallel, then synthesizes a unified P0–P3 prioritized review with a ship/no-ship call.
+Bryl picks only the relevant specialists for the change, spawns them in parallel, then synthesizes a unified P0–P3 prioritized review with a ship/no-ship call. **Read-only by design** — it never edits your code. Reach for this when you want findings without changes (e.g. reviewing a PR, or deciding whether something's worth fixing). Want it to *also* fix? Use `/noxa-verify` instead.
 
 ### Solo review (any single specialist)
 
@@ -95,10 +129,20 @@ Each solo command runs just that specialist against the target and reports findi
   plugin.json           # Plugin manifest
   marketplace.json      # Single-plugin marketplace (for /plugin install)
 commands/
-  noxadevteam.md        # Team coordinator
+  noxa-build.md         # Build pipeline: Plan → Execute → Verify & Fix
+  noxa-verify.md        # Verify & fix existing code (same loop, no build)
+  noxadevteam.md        # Team coordinator (read-only review)
   {name}.md             # Solo-review wrapper for each specialist
   agents/
     {name}.md           # Full persona definition for each specialist
+skills/
+  verify-and-fix-loop.md  # The closed-loop QA engine (detect → fix → re-verify)
+  code-reuse-auditor.md   # Pre-write dedup check
+  dead-code-detector.md   # Post-write dead-code scan
+  file-size-guard.md      # Post-write file-size guard
+  playwright-e2e.md       # E2E spec authoring
+  system-design-patterns.md  # Architecture decisions (Bryl)
+  {react,typescript}-best-practices.md
 ```
 
 ## License

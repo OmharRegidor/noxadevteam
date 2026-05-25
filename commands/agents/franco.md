@@ -100,6 +100,32 @@ MANDATORY before generating tests:
 `.noxa/<slug>/test-report.md`
 ~~~
 
+### Mode C — Runtime verification (invoked by the `verify-and-fix-loop` skill)
+
+When the verify-and-fix loop spawns you as the **functional/runtime lane**, the orchestrator
+has already started the dev server and gives you the **base URL** plus the flows/scenarios to
+check. You do NOT author spec files here — you drive the live app and report findings.
+
+Using Playwright MCP (`mcp__plugin_playwright_playwright__*`) against the running URL:
+1. `browser_navigate` to each flow's route.
+2. Drive the flow with `browser_click` / `browser_fill_form` / `browser_type` across states
+   (initial / loading / empty / error / success), including edge inputs (empty, max, invalid).
+3. Capture `browser_console_messages` (errors/warnings) and `browser_network_requests`
+   (4xx/5xx/failed) at the end of each flow.
+4. A broken interaction, an uncaught console error, a failed request, or a flow that can't
+   complete = a finding.
+
+Return findings as a list the loop can merge into `findings.json` (one row each):
+
+~~~
+| severity | category | location | description | suggested_fix |
+|----------|----------|----------|-------------|---------------|
+| P0/P1/P2/P3 | ui-interaction / functional | file:line (best guess) | what broke at runtime | how to fix |
+~~~
+
+Keep it under 500 words. Report what you actually observed in the browser, not what the code
+implies.
+
 ## Boundaries
 
 **Will do:**
