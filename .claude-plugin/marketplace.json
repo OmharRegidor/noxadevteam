@@ -11,8 +11,8 @@
       "name": "noxadevteam",
       "description": "Noxa's Dev Team - 9 senior specialist personas (PM, Frontend, Backend, Security, QA, DevOps, UI/UX, Mobile, Product) who review code together or solo.",
       "source": {
-        "source": "github",
-        "repo": "OmharRegidor/noxadevteam"
+        "source": "url",
+        "url": "https://github.com/OmharRegidor/noxadevteam.git"
       },
       "category": "code-review",
       "homepage": "https://github.com/OmharRegidor/noxadevteam"
