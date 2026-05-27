@@ -21,6 +21,11 @@ this loop **detects → triages → fixes → re-verifies** until the feature ac
 - `plan` — path to `.noxa/<slug>/plan.md` **if it exists** (gives expected behavior, user
   flow, test scenarios). If absent, the caller supplies a short "expected behavior" brief.
 - `cap` — max rounds (default **3**).
+- `regression_flows` *(optional)* — list of critical existing user flows that must continue
+  to work after the new code lands. Each entry is a short name + entry route (e.g.
+  `"login: /auth/sign-in"`). Sourced from `codebase-map.md` when invoked by `/noxa-extend`.
+  If empty/omitted, the runtime lane runs only the new-feature flows (the default for
+  `/noxa-build` and `/noxa-verify`).
 
 ## Outputs
 
@@ -64,7 +69,7 @@ start of round 1; update it every round.
 
 Field rules:
 - `source` — which lane found it: `static | runtime | gemini-visual | franco-qa | custodio-security`.
-- `category` — `ui-visual | ui-interaction | functional | backend | security | static`.
+- `category` — `ui-visual | ui-interaction | functional | backend | security | static | regression`.
 - `severity` — `P0 | P1 | P2 | P3` (apply SLC escalation, see Triage).
 - `owner` — `jazelei | omhar` (the only two specialists who edit code in the loop).
 - `status` — `open | fixing | fixed | wontfix | reopened`.
@@ -116,8 +121,14 @@ lane for every change). All lanes append to `findings.json`.
 - Spawn Franco with the running base URL + diff + plan scenarios. Franco uses Playwright
   MCP to drive interactions (click/fill/type), then captures `browser_console_messages` and
   `browser_network_requests`, and verifies each flow completes. Read `commands/agents/franco.md`.
-- Verify flows behave correctly; enumerate edge cases (input/state/network). Each runtime
-  failure → a finding (`source: runtime`/`franco-qa`, `category: ui-interaction|functional`).
+- Franco drives **two test groups**:
+  - **Group A — New feature flows** (always): from `plan.md` "User Flow" / "Test scenarios"
+    and the changed components/routes. Failures → `category: ui-interaction|functional`.
+  - **Group B — Regression flows** (only when `regression_flows` is non-empty): drive each
+    entry through its happy path. Any console error, failed network request (4xx/5xx), or
+    broken interaction → finding with `category: regression` and **severity P1 minimum**.
+    A regression escalates above any same-evidence non-regression issue because it means
+    we broke something users already trusted.
 
 **Security lane — Custodio (model: sonnet):** only if changed files warrant it (auth,
 data, payments, server input). Read `commands/agents/custodio.md`. Findings →
@@ -163,6 +174,9 @@ Acting as Bryl (`commands/agents/bryl.md`), normalize the ledger:
 - **Assign owner**: frontend/visual/interaction → `jazelei`; backend/data/server → `omhar`.
   Security findings → the owning engineer (attach Custodio's recommendation as guidance).
 - Update each finding's `history` for this round.
+- **Regression floor:** any finding with `category: regression` has minimum severity **P1**.
+  If a lane reported it lower, Bryl raises it. SLC never demotes; the regression rule is the
+  same — only ever escalates.
 
 ### ③ GATE — deliver or keep fixing
 
@@ -172,6 +186,9 @@ The feature is **GREEN** when ALL of:
 - Runtime lane passes (no console errors, no failed requests, flows complete) — OR
   `runtime_available: false` (then the report flags runtime as unverified).
 - Visual review has no `open` P0/P1 `ui-visual` findings — OR `runtime_available: false`.
+- **Zero `open` findings with `category: regression`** — a regression keeps the feature
+  red even if all new-feature findings are clean. Only applies when `regression_flows`
+  was provided.
 
 If GREEN → set `verdict: green`, write `verify-report.md`, exit.
 Else → proceed to FIX.
@@ -224,6 +241,10 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 
 ## What was fixed (this run)
 - F-00x [Pn] <location> — <what was wrong> → <fix applied> (round <r>)
+
+## Regressions caught (only when regression_flows provided)
+- F-00x [P1] <flow name> @ <location> — <what broke> → <fix applied> (round <r>)
+- (or: "None — all regression flows passed.")
 
 ## Remaining (ESCALATE only)
 - F-00y [Pn] <location> — <what's wrong> → <suggested fix>
