@@ -46,11 +46,12 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 
 | Command | When | Builds? | Edits your code? |
 |---------|------|---------|------------------|
-| `/noxa-build "<feature>"` | Build something new | Yes | **Yes** — writes + auto-fixes (loop baked in) |
+| `/noxa-build "<feature>"` | Build something new from scratch | Yes | **Yes** — writes + auto-fixes (loop baked in) |
+| `/noxa-extend "<feature>"` | Add a feature to an EXISTING codebase | Yes | **Yes** — writes + auto-fixes (with strict reuse + regression sweep) |
 | `/noxa-verify [target]` | QA code that already exists | No | **Yes** — auto-fixes only |
 | `/noxadevteam [target]` | Want a second opinion, no edits | No | No — read-only |
 
-`/noxa-build` and `/noxa-verify` share one engine: the **`verify-and-fix-loop` skill**.
+`/noxa-build`, `/noxa-extend`, and `/noxa-verify` share one engine: the **`verify-and-fix-loop` skill**.
 `/noxadevteam` is kept deliberately read-only — a safe "advisor that never touches my files."
 
 ### Build a new feature (Plan → Execute → Verify & Fix)
@@ -79,6 +80,24 @@ Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.
 > **Runtime gracefully degrades.** If the app can't be started (backend-only, missing env), the loop skips the runtime + visual lanes, runs the rest, and clearly flags that runtime was not verified — it never hard-fails because the app couldn't run.
 
 **Cost shape:** the verify-and-fix loop can run multiple rounds, so cost scales with how many bugs need fixing (~140k+ tokens per feature; clean features finish in one round, buggy ones cost more as they loop).
+
+### Add to an existing codebase (Map → Plan → Execute → Verify & Fix + Regression sweep)
+
+~~~
+/noxa-extend "add team invitations to the org settings page"
+/noxa-extend "wire Stripe Connect into the existing payouts flow"
+~~~
+
+When you already have a working app and want to add a feature *into* it (not from scratch), `/noxa-extend` runs a 4-phase pipeline:
+
+1. **Map** — Bryl (Opus) scans the codebase and writes `.noxa/<slug>/codebase-map.md`: stack, existing schemas, reusable components, design tokens, critical user flows, and protected files (middleware, auth, migrations).
+2. **Gate #1** — you approve / revise / cancel the map. If Bryl misread something, fix it here before it taints planning.
+3. **Plan** — Bryl writes `plan.md` with two extra sections vs `/noxa-build`: a **Reuse plan** (what we will NOT build) and an **Extension contract** (new files, files-to-modify, files-not-touched). Protected files are blocked at this stage — if the plan tries to touch one, the orchestrator rejects it before you ever see it.
+4. **Gate #2** — you approve / revise / cancel the plan.
+5. **Execute** — Jazelei + Omhar build with `code-reuse-auditor` running mandatorily before every file write. Bypassing the auditor or touching a Protected file is a halt condition.
+6. **Verify & Fix** — the same loop as `/noxa-build`, plus a **regression sweep**: Franco drives the critical existing flows from the codebase map through Playwright. Any regression auto-escalates to P1 minimum severity. GREEN requires zero open regressions.
+
+> **When to use which:** `/noxa-build` for empty/greenfield. `/noxa-extend` for "I have a working app, add this feature without breaking what's there." `/noxa-verify` for "I have code that already exists, just QA + fix it."
 
 ### Verify & fix existing code
 
