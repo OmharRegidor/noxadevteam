@@ -1,0 +1,399 @@
+---
+description: Add a new feature to an EXISTING codebase — maps what's there first, enforces strict reuse, and regression-tests existing critical flows
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*)
+argument-hint: <feature description in quotes>
+---
+
+# /noxa-extend — Brownfield feature pipeline
+
+You are orchestrating Noxa's Dev Team across 3 phases against an EXISTING codebase. The user's feature request is in `$ARGUMENTS`.
+
+This command differs from `/noxa-build` in three ways:
+1. A new **Phase 0** maps the existing codebase before any planning.
+2. The Plan and Execute phases enforce strict reuse (no recreating what exists).
+3. The Verify lane includes a **regression sweep** on critical existing flows.
+
+If `$ARGUMENTS` is empty, ask via `AskUserQuestion`: "What feature would you like to add to the existing codebase? (one sentence)".
+
+## Slug derivation
+`slug` = lowercase, kebab-case version of the feature description, truncated to ~40 chars at a word boundary.
+Example: `"Add team invitations to the org settings page"` → `add-team-invitations-to-org-settings`.
+
+## Orchestration vocabulary
+
+- **STEP** (0-7): orchestrator stages.
+- **PHASE** (0-3): the 4 pipeline phases referenced in subagent prompts.
+
+Mapping:
+- STEP 0 Initialize — pre-phase
+- STEP 1 → **PHASE 0** Map (Bryl, Codebase Mapping Mode)
+- STEP 2 Gate #1 — human checkpoint
+- STEP 3 → **PHASE 1** Plan (Bryl, extend-aware Planning Mode)
+- STEP 4 Gate #2 — human checkpoint
+- STEP 5 → **PHASE 2** Execute (Jazelei + Omhar, strict reuse)
+- STEP 6 → **PHASE 3** Verify & Fix loop (with regression sweep)
+- STEP 7 Final Report — post-phase
+
+---
+
+## STEP 0 — Initialize
+
+1. Create directories:
+   - `mkdir -p .noxa/<slug>/inputs`
+   - `mkdir -p .noxa/<slug>/artifacts`
+2. Capture context:
+   - Run `git status` and `git log -5 --oneline`. Save outputs.
+   - Run `git ls-files` and note the count of returned files.
+3. Write `.noxa/<slug>/inputs/feature.md` with:
+
+~~~
+# Feature Request (Brownfield)
+<original $ARGUMENTS>
+
+## Captured at start
+- Branch: <current branch>
+- Last 5 commits: <list>
+- Working tree clean: <yes/no>
+- Repo file count: <n>
+~~~
+
+---
+
+## STEP 1 — Phase 0: Codebase Map (Bryl, opus)
+
+Spawn Bryl as a subagent in **Codebase Mapping Mode**:
+
+~~~
+Agent({
+  description: "Bryl mapping codebase for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/bryl.md and follow it>
+
+           You are invoked in CODEBASE MAPPING MODE for /noxa-extend Phase 0.
+
+           Feature: <$ARGUMENTS>
+           Inputs:  .noxa/<slug>/inputs/feature.md  (read it)
+
+           Follow your Codebase Mapping Mode procedure EXACTLY:
+             1. Run pre-flight (read feature.md, git ls-files, package.json, schemas,
+                auth touchpoints, design tokens, sample 3-5 source files)
+             2. Produce .noxa/<slug>/codebase-map.md per the exact skeleton in your persona
+
+           The 'Critical existing flows' and 'Protected files' sections MUST be present
+           and non-empty — they drive Phase 2 enforcement and Phase 3 regression sweeps.
+
+           Return: path to codebase-map.md + a 5-line summary."
+})
+~~~
+
+Read `.noxa/<slug>/codebase-map.md` after Bryl returns.
+
+---
+
+## STEP 2 — Gate #1: Codebase Map review (human checkpoint)
+
+Display to the user:
+- Summary of `codebase-map.md`: stack, # of reusable components, # of critical flows, # of protected files.
+- Path to the full map: `.noxa/<slug>/codebase-map.md`.
+- Any "Open questions for the human" raised by Bryl.
+
+Ask via `AskUserQuestion`:
+- Question: "Approve codebase map and continue to planning?"
+- Options:
+  - **Approve** — continue to STEP 3
+  - **Revise** — describe what Bryl missed or got wrong; re-spawn Bryl with revision notes
+  - **Cancel** — halt; .noxa/<slug>/ preserved
+
+If **Revise**:
+- Ask: "What did Bryl miss in the codebase map?"
+- Re-spawn Bryl with: original prompt + revision notes + "Update .noxa/<slug>/codebase-map.md in place."
+- Re-display, re-ask.
+- After 3 revise cycles, ask: "Continue revising or cancel?"
+
+If **Cancel**:
+- Output: "Pipeline cancelled. Artifacts preserved at .noxa/<slug>/."
+- Halt.
+
+If **Approve**: continue to STEP 3.
+
+---
+
+## STEP 3 — Phase 1: Plan (Bryl, opus, extend-aware)
+
+Spawn Bryl as a subagent in **Planning Mode**, but pass the codebase map as additional input:
+
+~~~
+Agent({
+  description: "Bryl planning extension <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/bryl.md and follow it>
+
+           You are invoked in PLANNING MODE for /noxa-extend Phase 1.
+
+           Feature:       <$ARGUMENTS>
+           Inputs:        .noxa/<slug>/inputs/feature.md  (read it)
+           Codebase map:  .noxa/<slug>/codebase-map.md   (read it FIRST — it is the
+                          source of truth for what already exists)
+
+           Follow your Planning Mode procedure, plus these /noxa-extend-specific rules:
+             - Add a 'Reuse plan' section listing every existing thing you will reuse
+               instead of building (cite the codebase map for each row).
+             - Add an 'Extension contract' section listing new files, files-to-modify
+               (with reasons), files-explicitly-not-touched (mirror Protected files from
+               the codebase map), schema migrations (if any), new dependencies (justify).
+             - In 'Component breakdown' and 'Backend breakdown', the 'Preliminary verdict'
+               field MUST be REUSE / EXTEND / NEW for every item, citing the codebase map.
+
+           HARD RAIL: do NOT propose modifying any file in the codebase map's
+           'Protected files' list. If you must modify one, list it under 'Open questions
+           for the human' instead and halt.
+
+           Invoke Skill('react-best-practices') and Skill('typescript-best-practices')
+           so planning is stack-aware (use the stack from codebase-map.md).
+
+           Return: path to plan.md + a 5-line summary."
+})
+~~~
+
+After Bryl returns:
+
+1. Read `.noxa/<slug>/plan.md`.
+2. Read `.noxa/<slug>/codebase-map.md` again and extract the "Protected files" list.
+3. **Protected-files hard rail check:** scan `plan.md`'s 'Extension contract' "Files to MODIFY" list against the Protected files list. If any overlap exists, do NOT show the plan to the user — re-spawn Bryl with: original prompt + "Your plan modifies <path>, which is in the codebase-map's Protected files list. Re-plan without touching that file, or escalate it under 'Open questions for the human' so the user can decide."
+4. Repeat the rail check up to 3 times. If Bryl can't avoid touching a Protected file after 3 attempts, surface the issue to the user at Gate #2 with the violating file highlighted.
+
+---
+
+## STEP 4 — Gate #2: Plan review (human checkpoint)
+
+Display to the user:
+- Plan summary: scope, # of new components, # of backend tasks, # of files modified, test scenarios.
+- **Reuse summary**: count of REUSE / EXTEND / NEW verdicts from the plan.
+- **Files to modify**: full list from the Extension contract.
+- Path to full plan: `.noxa/<slug>/plan.md`.
+
+Ask via `AskUserQuestion`:
+- Question: "Approve plan and proceed with execution?"
+- Options:
+  - **Approve** — continue to STEP 5
+  - **Revise** — describe what to change; re-spawn Bryl with revision notes
+  - **Cancel** — halt; .noxa/<slug>/ preserved
+
+If **Revise**:
+- Ask: "What would you like changed in the plan?"
+- Re-spawn Bryl (Planning Mode) with: original prompt + revision notes + "Update .noxa/<slug>/plan.md in place."
+- Re-run the protected-files rail check (STEP 3 step 3).
+- Re-display, re-ask.
+- After 3 revise cycles, ask: "Continue revising or cancel?"
+
+If **Cancel**:
+- Output: "Pipeline cancelled. Artifacts preserved at .noxa/<slug>/."
+- Halt.
+
+If **Approve**: continue to STEP 5.
+
+---
+
+## STEP 5 — Phase 2: Execute (Jazelei + Omhar, sonnet, parallel, strict reuse)
+
+Read `.noxa/<slug>/plan.md` and determine work split:
+- `has_frontend_work` = true if "Component breakdown" has any tasks.
+- `has_backend_work`  = true if "Backend breakdown"  has any tasks.
+
+Spawn BOTH agents in a SINGLE message (parallel):
+
+~~~
+[when has_frontend_work]
+Agent({
+  description: "Jazelei extending <slug>",
+  model: "sonnet",
+  prompt: "<read commands/agents/jazelei.md and follow it>
+
+           You are invoked in MODE B (Build) for /noxa-extend Phase 2.
+
+           Plan:          .noxa/<slug>/plan.md           (read fully)
+           Codebase map:  .noxa/<slug>/codebase-map.md   (read fully — source of truth
+                          for existing patterns, components, design tokens, protected files)
+
+           Your tasks: the 'Component breakdown' section of the plan.
+
+           STRICT MANDATORY skill order, per component:
+             1. Skill('code-reuse-auditor')  BEFORE writing each component, passing the
+                codebase-map context. If the auditor returns REUSE, you MUST use the
+                existing thing — do not write the new file. If it returns NEW-OK, proceed.
+                Bypassing this is a halt condition.
+             2. Skill('frontend-design')      BEFORE writing any JSX
+             3. Write the component
+
+           HARD RAIL: do NOT modify any file in the codebase map's 'Protected files'
+           list. If you encounter one, stop and return immediately with an error.
+
+           After all components are written:
+             4. Skill('dead-code-detector')
+             5. Skill('file-size-guard')
+
+           Output your Mode B template. For each component, cite the auditor verdict
+           and quote the codebase-map row that justified the reuse/new decision.
+           Return: paths to files written + Build report (Mode B format)."
+})
+
+[when has_backend_work]
+Agent({
+  description: "Omhar extending <slug>",
+  model: "sonnet",
+  prompt: "<read commands/agents/omhar.md and follow it>
+
+           You are invoked in MODE B (Build) for /noxa-extend Phase 2.
+
+           Plan:          .noxa/<slug>/plan.md           (read fully)
+           Codebase map:  .noxa/<slug>/codebase-map.md   (read fully — source of truth
+                          for existing schemas, auth patterns, protected files)
+
+           Your tasks: the 'Backend breakdown' section of the plan.
+
+           STRICT MANDATORY skill order, per file:
+             1. Skill('code-reuse-auditor')  BEFORE writing, passing codebase-map context.
+                REUSE → use existing. NEW-OK → proceed. Bypass is a halt condition.
+             2. Write the code (extend existing schemas; never recreate tables already
+                listed in codebase-map's 'Existing schemas' section)
+
+           HARD RAIL: do NOT modify any file in the codebase map's 'Protected files'
+           list. If you encounter one, stop and return immediately with an error.
+
+           After all files are written:
+             3. Skill('dead-code-detector')
+             4. Skill('file-size-guard')
+
+           Output your Mode B template. Cite the auditor verdict per file.
+           Return: paths to files written + Build report (Mode B format)."
+})
+~~~
+
+After both return:
+- Write `.noxa/<slug>/execution-report.md` consolidating both Build reports.
+- Capture `git diff --stat HEAD` and append to the report.
+- Append a "Reuse audit summary" section to the report:
+
+~~~
+## Reuse audit summary
+- code-reuse-auditor invocations: <n>
+- REUSE verdicts (used existing thing): <n>
+- NEW-OK verdicts (built new): <n>
+- BYPASSED: <n>   (MUST be 0 to proceed to Phase 3)
+~~~
+
+**Halt conditions:**
+- Any agent returned a Protected-file-modified error → halt; display the protected file path.
+- `BYPASSED > 0` in the reuse audit summary → halt; display the bypass evidence (which file, which existing thing should have been reused).
+- Any `file-size-guard` BLOCK unresolved → halt; display the offending file.
+
+---
+
+## STEP 6 — Phase 3: Verify & Fix loop (with regression sweep)
+
+This step uses the same `verify-and-fix-loop` engine as `/noxa-build` and `/noxa-verify`,
+plus the `regression_flows` parameter so Franco drives existing critical flows in
+addition to the new feature's flows.
+
+1. Read `.noxa/<slug>/codebase-map.md` and extract the "Critical existing flows" list.
+2. Invoke the engine skill:
+
+~~~
+Skill("verify-and-fix-loop")
+~~~
+
+Pass it:
+- `slug`             = `<slug>`
+- `target`           = files from `git diff --stat HEAD` (this run's Execute output)
+- `plan`             = `.noxa/<slug>/plan.md`
+- `cap`              = 3
+- `regression_flows` = <list extracted from codebase-map.md "Critical existing flows">
+
+The skill runs the full detect → triage → fix → re-verify loop. Franco's runtime lane
+will drive BOTH new-feature flows (Group A) AND the regression flows (Group B).
+Any regression finding has automatic P1-minimum severity. Gate requires zero open
+regression findings.
+
+The skill writes `.noxa/<slug>/verify-report.md` and returns:
+`GREEN` | `ESCALATE` | `BLOCKED`.
+
+**Runtime availability:** same graceful fallback as other commands — if the app can't be
+started, regression sweep is skipped, the report flags it, and the static + QA + security
+lanes still run.
+
+**No mid-loop halt:** P0/P1 findings (including regressions) are auto-fixed across rounds.
+Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app won't build).
+
+---
+
+## STEP 7 — Final Report
+
+Read all artifacts:
+- `.noxa/<slug>/codebase-map.md`
+- `.noxa/<slug>/plan.md`
+- `.noxa/<slug>/execution-report.md`
+- `.noxa/<slug>/verify-report.md`
+
+Display to the user:
+
+~~~
+# /noxa-extend: <slug> — Complete
+
+## Outcome
+**Verdict:** GREEN ✓ | ESCALATE ⚠ | BLOCKED ✗   ·   **Verify rounds:** <n>/3
+**Runtime verified:** yes | no (<reason>)
+**Regression sweep:** passed | <N> flows broken | not run (<reason>)
+
+## What was reused (not built)
+[from plan.md "Reuse plan" — each row: new-thing-we-would-have-built → existing-thing-used]
+
+## What was built (new)
+- New files: <count>  ·  Lines: +<add>/-<del>
+- Frontend: <component count>  ·  Backend: <route/handler count>
+
+## What the team auto-fixed
+[from verify-report.md "What was fixed" — each F-id, location, what was wrong, fix applied]
+
+## Regressions caught and fixed
+[from verify-report.md "Regressions caught" — each F-id, flow name, what broke, fix applied]
+(or: "None — all regression flows passed.")
+
+## Still needs you (ESCALATE only)
+[remaining P0/P1 with file:line + suggested fix + what was tried each round]
+
+## Phase artifacts (in .noxa/<slug>/)
+- codebase-map.md      — Bryl's read of the existing codebase
+- plan.md              — Approved extension plan
+- execution-report.md  — Build report (+ reuse audit summary)
+- verify-report.md     — Verify & Fix loop result (incl. regression sweep)
+
+## SLC verdict
+| Pillar    | Status | Notes |
+|-----------|--------|-------|
+| Simple    | OK/WARN/FAIL | <reuse ratio — high reuse = simple extension> |
+| Lovable   | OK/WARN/FAIL | <visual review result> |
+| Complete  | OK/WARN/FAIL | <new-feature states + regression sweep both pass> |
+
+## Suggested next step
+- GREEN:    review the diff, then commit + ship
+- ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>
+- BLOCKED:  see verify-report.md — the app couldn't be built/run
+~~~
+
+---
+
+## Failure handling
+
+| Failure | Behavior | User sees |
+|---|---|---|
+| Bryl can't produce codebase-map.md | Halt at Phase 0 | Bryl's error + raw context |
+| User REVISEs the map 3 times | Pause at Gate #1 | "Continue or cancel?" |
+| Plan proposes touching a Protected file | Auto-reject, re-spawn Bryl (up to 3 retries) | After 3 retries, surfaced at Gate #2 with violating file highlighted |
+| User REVISEs the plan 3 times | Pause at Gate #2 | "Continue or cancel?" |
+| code-reuse-auditor BYPASSED in Execute | Halt at Phase 2 | execution-report + bypass evidence (file + which existing thing should have been used) |
+| Agent modified a Protected file | Halt at Phase 2 | execution-report + protected file path |
+| file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
+| Verify loop finds P0/P1 bugs (incl. regressions) | Auto-fixed and re-verified (up to 3 rounds) | GREEN report; no manual action needed |
+| Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
+| Regression flow broken and unfixable | ESCALATE at Phase 3 | verify-report.md flags it as regression, not a new bug |
+| App can't be built/run | BLOCKED (or runtime/regression lanes skipped) | verify-report.md: blocker / "runtime not verified" |
