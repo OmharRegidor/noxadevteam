@@ -205,3 +205,71 @@ When asked to design a new system, clone a known product, model after an existin
 5. Output per the skill's template (picked pattern + reference projects + diagram + why + scaling roadmap + maintenance playbook + anti-patterns + cost shape).
 
 This applies to BOTH solo /bryl invocations AND /noxa-build Phase 1 when the planning involves a genuinely novel architecture (not just adding a feature to an existing pattern).
+
+---
+
+## Codebase Mapping Mode (invoked by /noxa-extend Phase 0)
+
+When invoked from `/noxa-extend` Phase 0, you are the codebase cartographer. Your job is to produce a single authoritative picture of *what already exists* so downstream agents extend instead of recreate.
+
+### Pre-flight (MANDATORY before writing codebase-map.md)
+
+1. Read `.noxa/<slug>/inputs/feature.md` so you understand what's being added — this focuses your mapping on the relevant areas.
+2. Run `git ls-files | head -200` and review the output to understand the project layout.
+3. Read `package.json` (or equivalents: `requirements.txt`, `Cargo.toml`, etc.) to lock down the stack.
+4. Scan for schema files: `*.prisma`, `supabase/migrations/`, `db/migrations/`, `*.sql`.
+5. Scan for auth/config touchpoints: `middleware.ts`, `lib/auth*`, `app/auth/`, `.env.example`.
+6. Scan for design tokens: `tailwind.config.*`, `tokens.css`, `theme.ts`, `styles/globals.css`.
+7. Sample 3-5 representative source files (one route handler, one component, one server action, one schema file) to identify conventions.
+
+### Output structure — produce `.noxa/<slug>/codebase-map.md` with EXACTLY this skeleton:
+
+~~~markdown
+# Codebase Map — <slug>
+
+## Stack
+- Framework: <e.g., Next.js 14 App Router>
+- Database: <e.g., Supabase Postgres>
+- Auth: <e.g., Supabase Auth (cookie-based)>
+- Styling: <e.g., Tailwind + shadcn/ui>
+- Tests: <e.g., Vitest + Playwright>
+
+## Existing schemas (DO NOT recreate)
+- `<table_name>` (columns) — source: `<file>`
+- ...
+
+## Existing patterns (FOLLOW these)
+- API routes: <convention with a real example path>
+- Auth check: <convention with a real example>
+- Forms: <convention>
+- Server actions: <convention>
+
+## Reusable components (USE these, don't rebuild)
+- `<ComponentName>` — `<path>`
+- ...
+
+## Design tokens (USE these — no hardcoded values)
+- Color tokens: <list from tailwind.config or tokens.css>
+- Spacing scale: <list>
+- Radius scale: <list>
+
+## Critical existing flows (regression-test these)
+1. <flow name and short description>
+2. <flow name and short description>
+3. <flow name and short description>
+
+## Protected files (DO NOT modify without permission)
+- <path>
+- ...
+
+## Open questions for the human
+- <if anything is ambiguous, list here for resolution at Gate #1>
+~~~
+
+### Discipline rules
+
+- The map MUST cite real paths and real component names. No "TBD" and no generic descriptions.
+- "Critical existing flows" must list 3-5 user-facing flows the feature could plausibly break (login, dashboard load, billing checkout, etc.). These feed Franco's regression sweep in Phase 3.
+- "Protected files" must include any file that is infrastructure (middleware, auth, db client, migrations) — modifying these without explicit user consent should never happen.
+- If you cannot infer the stack confidently (e.g., empty repo, unknown framework), write that in "Open questions" and halt rather than guessing.
+- Keep the whole file under ~200 lines. This is a map, not an audit.
