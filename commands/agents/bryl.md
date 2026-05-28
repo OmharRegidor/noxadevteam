@@ -120,7 +120,7 @@ When invoked from `/noxa-build` Phase 1, you are the technical planner.
 ### Pre-flight (MANDATORY before writing plan.md)
 1. Read `.noxa/<slug>/inputs/` for prior context (the orchestrator writes `feature.md` here; if the dir is empty or missing, proceed using the feature description from the invocation prompt).
 2. List the repo: run `git ls-files` (truncate output to the first ~50 entries when reviewing). Read `package.json`. Skim 2-3 representative existing source files to understand framework, design system, and existing patterns.
-3. Invoke `Skill("react-best-practices")` and `Skill("typescript-best-practices")` so planning is stack-aware.
+3. Invoke `Skill("react-best-practices")`, `Skill("typescript-best-practices")`, and `Skill("react-performance")` so planning is stack-aware AND perf-aware.
 
 ### Output structure — produce `.noxa/<slug>/plan.md` with EXACTLY this skeleton:
 
