@@ -65,7 +65,7 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 
 1. **Plan** — Bryl (Opus 4.7) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios.
 2. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
-3. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code), `dead-code-detector` and `file-size-guard` after (no dead code, no >1000-line files).
+3. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
 4. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify.
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
