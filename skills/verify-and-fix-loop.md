@@ -26,6 +26,10 @@ this loop **detects → triages → fixes → re-verifies** until the feature ac
   `"login: /auth/sign-in"`). Sourced from `codebase-map.md` when invoked by `/noxa-extend`.
   If empty/omitted, the runtime lane runs only the new-feature flows (the default for
   `/noxa-build` and `/noxa-verify`).
+- `ux_directive` *(optional)* — path to `.noxa/<slug>/inputs/ux-directive.md` (the target-user
+  profile + journey + per-goal acceptance criteria, from `/noxa-build` Phase 0). When present,
+  Franco adds a **Simplicity walk** (Mode E) to the functional lane and the gate requires zero
+  open P0/P1 `clarity` findings. If omitted, the simplicity lane does not run.
 
 ## Outputs
 
@@ -69,7 +73,7 @@ start of round 1; update it every round.
 
 Field rules:
 - `source` — which lane found it: `static | runtime | gemini-visual | franco-qa | custodio-security`.
-- `category` — `ui-visual | ui-interaction | functional | backend | security | static | regression`.
+- `category` — `ui-visual | ui-interaction | functional | backend | security | static | regression | clarity`.
 - `severity` — `P0 | P1 | P2 | P3` (apply SLC escalation, see Triage).
 - `owner` — `jazelei | omhar` (the only two specialists who edit code in the loop).
 - `status` — `open | fixing | fixed | wontfix | reopened`.
@@ -129,6 +133,11 @@ lane for every change). All lanes append to `findings.json`.
     broken interaction → finding with `category: regression` and **severity P1 minimum**.
     A regression escalates above any same-evidence non-regression issue because it means
     we broke something users already trusted.
+  - **Group C — Simplicity walk** (only when `ux_directive` is provided): Franco runs his
+    **Mode E — Simplicity QA** — role-plays the target persona from `ux_directive` and
+    task-walks the journey, scoring each step against the clarity rubric. Each confusion point
+    → finding with `category: clarity`, `source: franco-qa`, severity by how badly it blocks
+    the goal (blocking = P0/P1; non-blocking friction = P2/P3).
 
 **Security lane — Custodio (model: sonnet):** only if changed files warrant it (auth,
 data, payments, server input). Read `commands/agents/custodio.md`. Findings →
@@ -189,6 +198,9 @@ The feature is **GREEN** when ALL of:
 - **Zero `open` findings with `category: regression`** — a regression keeps the feature
   red even if all new-feature findings are clean. Only applies when `regression_flows`
   was provided.
+- **Zero `open` P0/P1 findings with `category: clarity`** — the feature stays red until the
+  target persona can complete the journey unaided. Only applies when `ux_directive` was
+  provided.
 
 If GREEN → set `verdict: green`, write `verify-report.md`, exit.
 Else → proceed to FIX.
