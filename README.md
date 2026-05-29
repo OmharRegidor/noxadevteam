@@ -20,7 +20,7 @@ Built for Claude Code. Ships as an installable plugin.
 | 5 | **Franco** | Senior QA Engineer | Testing, edge cases, coverage |
 | 6 | **Manny** | Senior Product Manager | UX flows, feature completeness, business value |
 | 7 | **Gab** | Senior DevOps Engineer | CI/CD, Docker, deployment, monitoring |
-| 8 | **Gemini** | Senior UI/UX Designer | Visual polish, design system, world-class aesthetics |
+| 8 | **Gemini** | Senior UI/UX Designer | UX discovery, visual polish, design system, world-class aesthetics |
 | 9 | **Android** | Senior Mobile Engineer | React Native, PWA, mobile UX/performance |
 
 ## Building Philosophy: SLC, not MVP
@@ -61,8 +61,9 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 /noxa-build "build a settings page with profile + notifications tabs"
 ~~~
 
-`/noxa-build` runs a 3-phase pipeline:
+`/noxa-build` runs the pipeline:
 
+0. **UX Discovery** *(UI-facing features only)* — Gemini asks **who the target user is** (a hard gate), then writes `.noxa/<slug>/inputs/ux-directive.md` (target user + simplest journey + acceptance criteria) that Bryl plans around and Jazelei builds to. Backend-only features skip this step.
 1. **Plan** — Bryl (Opus 4.7) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios.
 2. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
 3. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
@@ -70,7 +71,7 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
 
-- **Detects** across lanes that all write one shared `findings.json`: static (typecheck/lint/build + dead-code/file-size), **runtime** (starts the app and drives it with Playwright — screenshots at 320/768/1440/2560 across loading/empty/error/success, plus console errors and failed requests), **visual** (Gemini reviews the rendered screenshots), **functional** (Franco), and **security** (Custodio).
+- **Detects** across lanes that all write one shared `findings.json`: static (typecheck/lint/build + dead-code/file-size), **runtime** (starts the app and drives it with Playwright — screenshots at 320/768/1440/2560 across loading/empty/error/success, plus console errors and failed requests), **visual** (Gemini reviews the rendered screenshots), **functional** (Franco), **clarity** (when a UX directive exists, Franco task-walks the journey as the target persona — confusion points keep the feature red until the user can complete it unaided), and **security** (Custodio).
 - **Triages** — Bryl dedupes, sets severity with the SLC pass, and assigns an owner.
 - **Fixes** — Jazelei (frontend) ∥ Omhar (backend) apply minimal targeted fixes, then the loop re-verifies. Repeats up to 3 rounds.
 - **Delivers GREEN** — or, if a bug resists 3 rounds, **escalates** with a precise report of what's left and what was tried each round.
@@ -136,6 +137,8 @@ Bryl picks only the relevant specialists for the change, spawns them in parallel
 Each solo command runs just that specialist against the target and reports findings concisely.
 
 **Franco also debugs.** Give `/franco` a *symptom* instead of a file — e.g. `/franco "the Save button does nothing"` — and he runs a **Debug & Fix Loop**: diagnose the root cause (reproducing UI bugs with Playwright), auto-dispatch Jazelei (UI) or Omhar (backend) to apply the fix, then re-verify with his QA. The loop repeats up to 3 rounds and stops when his QA confirms the symptom is gone (or escalates with a per-round history). `/franco <file>` still runs a standard QA review.
+
+**Gemini designs UX-first.** Give `/gemini` a *feature or system* instead of a file — e.g. `/gemini "build an onboarding flow"` — and it runs **UX Discovery & Direction**: first it asks **who the target user is** (a hard gate — no design happens until the user is known), maps the simplest journey for *those* people, directs Jazelei to build it, then has Franco run a **Simplicity QA** that task-walks the app as that persona and flags anything that would make the user stop and think. The loop repeats up to 3 rounds until the experience is the simplest possible. `/gemini <file>` still runs a standard UI/UX review.
 
 ## How it works
 
