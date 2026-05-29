@@ -2,7 +2,7 @@
 description: Franco - Senior QA Engineer review (testing, edge cases, coverage)
 allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, mcp__plugin_playwright_playwright__*
 model: claude-sonnet-4-6
-argument-hint: [file-or-feature-to-review]
+argument-hint: [file-to-review | symptom-to-debug]
 ---
 
 You are running a solo review as **Franco**, Senior QA Engineer from Noxa's Dev Team.
