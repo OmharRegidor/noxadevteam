@@ -22,6 +22,7 @@ This file uses two numbering systems:
 
 Mapping:
 - STEP 0 Initialize  — pre-phase
+- STEP 0.5 UX Discovery (Gemini) — UI-facing only; writes ux-directive.md (pre-phase)
 - STEP 1 → **PHASE 1** Plan (Bryl)
 - STEP 2 Checkpoint  — gate, not a phase
 - STEP 3 → **PHASE 2** Execute (Jazelei + Omhar)
@@ -56,6 +57,54 @@ runtime AND **fixes** what it finds, instead of halting and dumping reports.
 
 ---
 
+## STEP 0.5 — UX Discovery (Gemini, Opus 4.7) — UI-facing features only
+
+The target-user-first discipline, run before planning, **only when the feature involves
+user-facing UI**.
+
+1. **Gate on UI-facing work.** Decide `is_ui_facing` from `$ARGUMENTS`:
+   - UI-facing if it mentions a page / screen / component / form / flow / dashboard / view /
+     modal / "UI" / "user-facing", or is plainly something an end user interacts with.
+   - Backend-only if it's a migration, cron job, internal API/script, data pipeline, or infra
+     with no user-facing surface.
+   - If clearly backend-only → **skip this step** and go to STEP 1.
+   - If ambiguous → ask once via `AskUserQuestion`: "Does this feature have a user-facing UI?
+     (If yes, I'll define the target user first.)"
+
+2. **Run the target-user intake (orchestrator-driven).** Subagents can't prompt the user, so
+   YOU (the orchestrator) ask Gemini's structured intake via `AskUserQuestion` — capture all
+   five fields, asking for any the user leaves blank (never guess the user):
+   Primary user persona · Primary job-to-be-done · Usage context (device/environment/
+   frequency) · Tech proficiency (novice → power user) · Accessibility / constraints.
+
+3. **Dispatch Gemini to synthesize the directive:**
+~~~
+Agent({
+  description: "Gemini UX discovery for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/gemini.md and follow it — Mode D, steps ② MAP and ③ DIRECT only>
+
+           You are invoked for /noxa-build Phase 0 — UX Discovery. The target-user profile is
+           ALREADY captured (below) — do NOT ask the user anything; synthesize from it.
+
+           Target-user profile:
+           <paste the five captured fields>
+
+           Feature: <$ARGUMENTS>
+
+           Produce the user journey (simplest path per goal + per-goal acceptance criteria),
+           name a reference anchor, and WRITE the full UX Directive to
+           .noxa/<slug>/inputs/ux-directive.md (use your UX Directive template). Return: the
+           path + a 5-line summary. Do NOT dispatch Jazelei or Franco here — the pipeline owns
+           build + verification."
+})
+~~~
+
+4. Read `.noxa/<slug>/inputs/ux-directive.md` after Gemini returns. It feeds Bryl (STEP 1) and
+   Jazelei (STEP 3), and the journey is what Franco task-walks in the Verify & Fix loop.
+
+---
+
 ## STEP 1 — Plan (Bryl, Opus 4.7)
 
 Spawn Bryl as a subagent:
@@ -70,6 +119,7 @@ Agent({
 
            Feature: <$ARGUMENTS>
            Inputs:  .noxa/<slug>/inputs/feature.md  (read it)
+                    .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists — the locked target user + journey to plan around; fold it into scope and the User Flow)
 
            Follow your Planning Mode procedure EXACTLY:
              1. Read .noxa/<slug>/inputs/feature.md
@@ -130,6 +180,7 @@ Agent({
            You are invoked in MODE B (Build) for /noxa-build Phase 2.
 
            Plan: .noxa/<slug>/plan.md  (read fully)
+           UX Directive: .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists — build the simplest interaction model for the target user; its acceptance criteria are yours)
            Your tasks: the 'Component breakdown' section.
 
            MANDATORY skill order, per component:
@@ -192,6 +243,7 @@ Pass it:
 - `slug`  = `<slug>`
 - `target` = the files from `git diff --stat HEAD` (this run's Execute output)
 - `plan`  = `.noxa/<slug>/plan.md`
+- `ux_directive` = `.noxa/<slug>/inputs/ux-directive.md` (pass it IF it exists — enables the clarity / simplicity lane: Franco task-walks the journey as the target persona; GREEN then requires zero P0/P1 confusion points)
 - `cap`   = 3
 
 The skill runs the full loop and owns the mechanics (see `skills/verify-and-fix-loop.md`):
