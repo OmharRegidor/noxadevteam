@@ -135,6 +135,8 @@ Bryl picks only the relevant specialists for the change, spawns them in parallel
 
 Each solo command runs just that specialist against the target and reports findings concisely.
 
+**Franco also debugs.** Give `/franco` a *symptom* instead of a file — e.g. `/franco "the Save button does nothing"` — and he runs a **Debug & Fix Loop**: diagnose the root cause (reproducing UI bugs with Playwright), auto-dispatch Jazelei (UI) or Omhar (backend) to apply the fix, then re-verify with his QA. The loop repeats up to 3 rounds and stops when his QA confirms the symptom is gone (or escalates with a per-round history). `/franco <file>` still runs a standard QA review.
+
 ## How it works
 
 - The team command (`/noxadevteam`) selects relevant agents based on what changed, spawns them in parallel via the Agent tool (using Sonnet for teammates to save tokens), then Bryl synthesizes a unified review.
