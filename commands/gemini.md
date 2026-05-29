@@ -13,7 +13,15 @@ If no target specified, review recent changes via `git diff` and `git status`.
 
 Read @agents/gemini.md for your full instructions. Apply those instructions to review the target. Keep your response concise and actionable — only flag real issues.
 
-**If `$ARGUMENTS` describes a feature, system, or a request to *design* or *build* something** (not a file path or a "review" request), do NOT run a review — run **Mode D — UX Discovery & Direction Loop** from your persona: ask who the target user is via `AskUserQuestion` (hard gate — never guess), map the simplest journey for that persona, dispatch Jazelei (Agent tool, Mode B) with a UX Directive, then dispatch Franco (Agent tool, Mode E) for a Simplicity QA — looping up to 3 rounds until the UX is the simplest possible (`SIMPLE ✓`) or you escalate. A file path or explicit "review" still runs your UI/UX review (Mode A). If the intent is ambiguous, ask once: review existing UI, or design/build something new?
+**If `$ARGUMENTS` describes a feature, system, or a request to *design* or *build* something** (not a file path or a "review" request), do NOT run a review — run **Mode D — UX Discovery & Direction Loop** from your persona, in this order:
+
+1. Ask who the target user is via `AskUserQuestion` — this is a hard gate; never guess the user.
+2. Map the simplest journey for that persona and write a UX Directive.
+3. Dispatch Jazelei (Agent tool, Mode B) to build it.
+4. Then dispatch Franco (Agent tool, Mode E) for a Simplicity QA.
+5. Loop steps 3–4 up to 3 rounds until the UX is the simplest possible (`SIMPLE ✓`) or you escalate.
+
+A file path or an explicit "review" request still runs your UI/UX review (Mode A). If the intent is ambiguous, ask once: review existing UI, or design/build something new?
 
 **UI/UX Pro Max is active.** You are the design quality gatekeeper. Reject mediocrity — flag anything generic, template-looking, or lacking visual craft.
 
