@@ -180,7 +180,7 @@ Acting as Bryl (`commands/agents/bryl.md`), normalize the ledger:
 - **Dedupe** findings reported by multiple lanes (same `location` + same root cause).
 - **Severity** with the SLC pass: Lovable gaps (visual/polish from Gemini) and Complete
   gaps (missing states) escalate from P2/P3 to **P1**. SLC never demotes.
-- **Assign owner**: frontend/visual/interaction → `jazelei`; backend/data/server → `omhar`.
+- **Assign owner**: frontend/visual/interaction/clarity → `jazelei`; backend/data/server → `omhar`.
   Security findings → the owning engineer (attach Custodio's recommendation as guidance).
 - Update each finding's `history` for this round.
 - **Regression floor:** any finding with `category: regression` has minimum severity **P1**.
@@ -257,6 +257,10 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 ## Regressions caught (only when regression_flows provided)
 - F-00x [P1] <flow name> @ <location> — <what broke> → <fix applied> (round <r>)
 - (or: "None — all regression flows passed.")
+
+## Clarity / Simplicity walk (only when ux_directive provided)
+- F-00x [Pn] <journey step> @ <location> — <confusion point> → <simplification applied> (round <r>)
+- (or: "None — the target persona completed the journey unaided.")
 
 ## Remaining (ESCALATE only)
 - F-00y [Pn] <location> — <what's wrong> → <suggested fix>
