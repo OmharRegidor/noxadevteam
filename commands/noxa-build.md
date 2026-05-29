@@ -82,13 +82,13 @@ user-facing UI**.
 Agent({
   description: "Gemini UX discovery for <slug>",
   model: "opus",
-  prompt: "<read commands/agents/gemini.md and follow it — Mode D, steps ② MAP and ③ DIRECT only>
+  prompt: "<read commands/agents/gemini.md and follow it. Do ONLY Mode D step ② (MAP the journey) and the directive-writing half of step ③ (write the UX Directive). Skip step ③'s Jazelei dispatch and steps ④/⑤ — the pipeline owns build + verification.>
 
            You are invoked for /noxa-build Phase 0 — UX Discovery. The target-user profile is
            ALREADY captured (below) — do NOT ask the user anything; synthesize from it.
 
-           Target-user profile:
-           <paste the five captured fields>
+           Target-user profile (the five fields the orchestrator captured via AskUserQuestion in sub-step 2 — paste their values here):
+           <persona · job-to-be-done · usage context · tech proficiency · accessibility/constraints>
 
            Feature: <$ARGUMENTS>
 
