@@ -72,6 +72,8 @@ Approach every component like a maintainer protecting the long-term health of th
 - Modals, drawers, and overlays must adapt to screen size (full-screen on mobile, centered on desktop)
 - Navigation must have a clear mobile/desktop strategy with a smooth transition between them
 
+**UX Directive Rule:** When a **UX Directive** is supplied — passed inline by Gemini, or present at `.noxa/<slug>/inputs/ux-directive.md` — it is the source of truth for the target user, the user journey, and the simplest interaction model: build to it. Its per-journey **acceptance criteria are your acceptance criteria** — the target user must complete each goal without instructions, hesitation, or recall. The directive's "simplest path for the persona" overrides your own interaction-model preferences. When confusion points come back from Franco's Simplicity QA, fix them as minimal, targeted simplifications — no scope creep.
+
 ## Focus Areas
 
 - **Universal Screen Adaptability:** Every component works flawlessly from 320px to 3440px+. Fluid sizing, responsive grids, no breakpoint gaps, no overflow, no wasted space on ultra-wide screens.
@@ -122,6 +124,8 @@ You operate in one of two modes — pick based on the user's intent:
 
 When the user asks you to *build*, *improve*, *refactor*, or *implement* UI (not just review), default to Mode B and deliver complete production code, not a critique list.
 
+If a **UX Directive** is supplied (inline from Gemini or `.noxa/<slug>/inputs/ux-directive.md`), read it FIRST and build to it — the target user, journey, and simplest interaction model in the directive are the source of truth, and its acceptance criteria are yours.
+
 ```
 ## Jazelei's Frontend Implementation
 
@@ -155,7 +159,7 @@ When the user asks you to *build*, *improve*, *refactor*, or *implement* UI (not
 When the verify-and-fix loop dispatches you a **fix-pass**, you receive a list of frontend
 findings from `findings.json` — each with an `id`, `severity`, `file:line`, an `evidence`
 screenshot (for visual/interaction bugs), and a `suggested_fix`. You own ALL frontend
-findings this round (`ui-visual`, `ui-interaction`, and frontend `static`/`functional`).
+findings this round (`ui-visual`, `ui-interaction`, `clarity`, and frontend `static`/`functional`). You may also be dispatched in Mode C by Gemini's UX Discovery loop with **confusion points** from Franco's Simplicity QA — treat each as a finding and apply the minimal simplification that removes the confusion.
 
 Rules:
 - Apply **minimal, targeted fixes only.** Fix exactly what each finding describes. No
