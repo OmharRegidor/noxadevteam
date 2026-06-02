@@ -57,6 +57,11 @@ Mapping:
 - Repo file count: <n>
 ~~~
 
+4. **Load project memory.** Invoke `Skill("noxa-memory")` with `mode=read`. If
+   `.noxa/memory/codebase-map.md` exists, it becomes the **base** for Phase 0 mapping — Bryl
+   verifies and delta-maps it rather than re-discovering the whole repo from scratch. If it
+   is missing, the skill runs `init`, and Phase 0 produces it for the first time.
+
 ---
 
 ## STEP 1 — Phase 0: Codebase Map (Bryl, opus)
@@ -73,10 +78,11 @@ Agent({
 
            Feature: <$ARGUMENTS>
            Inputs:  .noxa/<slug>/inputs/feature.md  (read it)
+                    .noxa/memory/codebase-map.md  (read it IF it exists — the durable project map. Treat it as your STARTING POINT: verify it still matches the repo, correct anything stale, and extend it for the area this feature touches. Do not re-map sections it already covers accurately.)
 
            Follow your Codebase Mapping Mode procedure EXACTLY:
-             1. Run pre-flight (read feature.md, git ls-files, package.json, schemas,
-                auth touchpoints, design tokens, sample 3-5 source files)
+             1. Run pre-flight (read feature.md + the durable map above, git ls-files,
+                package.json, schemas, auth touchpoints, design tokens, sample 3-5 source files)
              2. Produce .noxa/<slug>/codebase-map.md per the exact skeleton in your persona
 
            The 'Critical existing flows' and 'Protected files' sections MUST be present
@@ -379,6 +385,13 @@ Display to the user:
 - ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>
 - BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
+
+**On GREEN, refresh project memory.** Invoke `Skill("noxa-memory")` with `mode=refresh`,
+passing this run's `.noxa/<slug>/codebase-map.md` as the source of any corrections. New
+reusable components, new critical flows, and the run's key decision are folded into
+`.noxa/memory/codebase-map.md` (and `decisions.md`). Because `/noxa-extend` already verified
+and extended the durable map in Phase 0, this keeps it accurate for the next run. (Skip on
+BLOCKED.)
 
 ---
 

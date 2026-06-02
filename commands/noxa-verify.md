@@ -30,6 +30,11 @@ The target is in `$ARGUMENTS`.
 2. **Derive `slug`** — lowercase kebab-case of the target description, ~40 chars.
 3. **Create dirs:** `mkdir -p .noxa/<slug>/inputs` and `mkdir -p .noxa/<slug>/artifacts`.
 4. **Capture context:** `git status`, `git diff --stat`, `git log -5 --oneline`.
+5. **Load project memory.** Invoke `Skill("noxa-memory")` with `mode=read`. If
+   `.noxa/memory/codebase-map.md` exists, use it to ground the expected-behavior brief
+   (conventions, design tokens, states the app uses) and to source candidate
+   `regression_flows` from its "Critical flows" section. If it is missing, do NOT block on
+   `init` here — verify can proceed without it; just note the map is absent.
 
 ---
 
@@ -40,7 +45,8 @@ The verify lanes need to know what "correct" means.
 - If `.noxa/<slug>/plan.md` already exists (e.g. this feature went through `/noxa-build`
   earlier) → use it as the source of expected behavior.
 - Otherwise, write a short `.noxa/<slug>/inputs/expected.md`:
-  - What the feature is supposed to do (from `$ARGUMENTS` + reading the target code).
+  - What the feature is supposed to do (from `$ARGUMENTS` + reading the target code, grounded
+    in `.noxa/memory/codebase-map.md` if present).
   - The user flow(s) and the states that should exist (initial/loading/empty/error/success).
   - Any acceptance criteria you can infer.
   - Keep it tight — this is a brief, not a plan. Do not redesign the feature.
@@ -54,6 +60,9 @@ Invoke `Skill("verify-and-fix-loop")` with:
 - `target` = the resolved files/diff from STEP 0
 - `plan` = `.noxa/<slug>/plan.md` if it exists, else `.noxa/<slug>/inputs/expected.md`
 - `cap` = 3
+- `regression_flows` *(optional)* = the "Critical flows" from `.noxa/memory/codebase-map.md`
+  whose entry routes the target touches. Pass them so Franco also re-drives the existing flows
+  this change could break. Omit if the memory map is absent or no flow is adjacent to the target.
 
 Let the skill run its full loop (detect → triage → fix → re-verify). It writes
 `.noxa/<slug>/artifacts/findings.json`, screenshots under `.noxa/<slug>/artifacts/screens/`,

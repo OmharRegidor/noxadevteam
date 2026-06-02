@@ -55,6 +55,11 @@ runtime AND **fixes** what it finds, instead of halting and dumping reports.
 - Working tree clean: <yes/no>
 ~~~
 
+4. **Load project memory.** Invoke `Skill("noxa-memory")` with `mode=read`. If
+   `.noxa/memory/codebase-map.md` exists, it is your fast-start context (stack, reusable
+   components, design tokens, conventions, critical flows) — Bryl and the executors use it
+   instead of re-scanning the repo. If it is missing, the skill runs `init` to create it.
+
 ---
 
 ## STEP 0.5 — UX Discovery (Gemini, Opus 4.8) — UI-facing features only
@@ -119,6 +124,7 @@ Agent({
 
            Feature: <$ARGUMENTS>
            Inputs:  .noxa/<slug>/inputs/feature.md  (read it)
+                    .noxa/memory/codebase-map.md  (read it IF it exists — the durable project map: stack, reusable components, design tokens, conventions, critical flows. Plan around what already exists; prefer reuse over net-new.)
                     .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists — the locked target user + journey to plan around; fold it into scope and the User Flow)
 
            Follow your Planning Mode procedure EXACTLY:
@@ -318,6 +324,12 @@ Display to the user:
 - ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>
 - BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
+
+**On GREEN, refresh project memory.** Invoke `Skill("noxa-memory")` with `mode=refresh`
+so the new components, flows, env vars, and the key decision from this run are folded into
+`.noxa/memory/codebase-map.md` and appended to `.noxa/memory/decisions.md`. The next build
+starts from this updated map instead of re-learning the repo. (Skip on BLOCKED — nothing
+durable was produced.)
 
 ---
 
