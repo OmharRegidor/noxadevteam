@@ -64,7 +64,7 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 `/noxa-build` runs the pipeline:
 
 0. **UX Discovery** *(UI-facing features only)* — Gemini asks **who the target user is** (a hard gate), then writes `.noxa/<slug>/inputs/ux-directive.md` (target user + simplest journey + acceptance criteria) that Bryl plans around and Jazelei builds to. Backend-only features skip this step.
-1. **Plan** — Bryl (Opus 4.7) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios.
+1. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios.
 2. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
 3. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
 4. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify.

@@ -1,7 +1,7 @@
 ---
 description: Gemini - Senior UI/UX Designer with UI/UX Pro Max (design excellence, visual polish, world-class aesthetics)
 allowed-tools: Agent, AskUserQuestion, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, WebFetch, mcp__plugin_playwright_playwright__*
-model: claude-opus-4-7
+model: claude-opus-4-8
 argument-hint: [file-or-feature-to-review]
 ---
 

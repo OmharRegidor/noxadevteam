@@ -57,7 +57,7 @@ runtime AND **fixes** what it finds, instead of halting and dumping reports.
 
 ---
 
-## STEP 0.5 — UX Discovery (Gemini, Opus 4.7) — UI-facing features only
+## STEP 0.5 — UX Discovery (Gemini, Opus 4.8) — UI-facing features only
 
 The target-user-first discipline, run before planning, **only when the feature involves
 user-facing UI**.
@@ -105,7 +105,7 @@ Agent({
 
 ---
 
-## STEP 1 — Plan (Bryl, Opus 4.7)
+## STEP 1 — Plan (Bryl, Opus 4.8)
 
 Spawn Bryl as a subagent:
 
