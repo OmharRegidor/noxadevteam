@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+// Structural validator for the Noxa Dev Team plugin.
+//
+// Catches the classes of mistake that otherwise ship silently:
+//   - a command frontmatter with a missing/unknown model id
+//   - a stale model reference (e.g. "Opus 4.7" left behind after a bump)
+//   - an @agents/<name>.md link that points at a file that doesn't exist
+//   - a Skill("<name>") call with no matching skills/<name>.md
+//   - a read-only review command that can secretly Edit/Write
+//   - malformed plugin.json / marketplace.json or a non-semver version
+//
+// Zero dependencies. Node >= 18. Run: node scripts/validate.mjs
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const errors = [];
+const warnings = [];
+const fail = (m) => errors.push(m);
+const warn = (m) => warnings.push(m);
+
+// Model ids the plugin is allowed to pin. Update this list when a new model ships.
+const VALID_MODELS = new Set([
+  "claude-opus-4-8",
+  "claude-sonnet-4-6",
+  "claude-haiku-4-5-20251001",
+]);
+
+// Commands that legitimately edit the working tree. Everything else under
+// commands/ is a read-only reviewer/orchestrator and must NOT list Edit/Write.
+const WRITE_ALLOWED = new Set([
+  "jazelei",      // builds when asked
+  "gemini",       // builds when asked (Mode D)
+  "franco",       // debug & fix loop (Mode D)
+  "noxa-build",
+  "noxa-extend",
+  "noxa-verify",
+]);
+
+// Stale strings that should never survive a model bump.
+const STALE_PATTERNS = [/claude-opus-4-7/i, /Opus\s*4\.7/i];
+
+const read = (p) => readFileSync(join(ROOT, p), "utf8");
+const lsMd = (dir) =>
+  existsSync(join(ROOT, dir))
+    ? readdirSync(join(ROOT, dir)).filter((f) => f.endsWith(".md"))
+    : [];
+
+// --- frontmatter parser (between the first two `---` fences) ---------------
+function parseFrontmatter(text) {
+  const lines = text.split(/\r?\n/);
+  if (lines[0]?.trim() !== "---") return null;
+  const end = lines.indexOf("---", 1);
+  if (end === -1) return null;
+  const fm = {};
+  for (const line of lines.slice(1, end)) {
+    const i = line.indexOf(":");
+    if (i === -1) continue;
+    fm[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return fm;
+}
+
+// --- 1. manifests ----------------------------------------------------------
+let pluginVersion = null;
+try {
+  const plugin = JSON.parse(read(".claude-plugin/plugin.json"));
+  pluginVersion = plugin.version;
+  if (!plugin.name) fail("plugin.json: missing name");
+  if (!/^\d+\.\d+\.\d+$/.test(plugin.version || ""))
+    fail(`plugin.json: version "${plugin.version}" is not semver (x.y.z)`);
+} catch (e) {
+  fail(`plugin.json: ${e.message}`);
+}
+try {
+  const market = JSON.parse(read(".claude-plugin/marketplace.json"));
+  const entry = (market.plugins || []).find((p) => p.name === "noxadevteam");
+  if (!entry) warn("marketplace.json: no plugin entry named 'noxadevteam'");
+} catch (e) {
+  fail(`marketplace.json: ${e.message}`);
+}
+
+// --- 2. commands -----------------------------------------------------------
+const personaFiles = new Set(lsMd("commands/agents").map((f) => f.replace(/\.md$/, "")));
+const skillFiles = new Set(lsMd("skills").map((f) => f.replace(/\.md$/, "")));
+
+for (const file of lsMd("commands")) {
+  const rel = `commands/${file}`;
+  const text = read(rel);
+  const slug = file.replace(/\.md$/, "");
+  const fm = parseFrontmatter(text);
+
+  if (!fm) {
+    fail(`${rel}: missing or malformed frontmatter`);
+    continue;
+  }
+  if (!fm.description) fail(`${rel}: frontmatter missing 'description'`);
+  if (!fm["allowed-tools"]) fail(`${rel}: frontmatter missing 'allowed-tools'`);
+
+  // model is optional (pipelines omit it), but if present it must be known
+  if (fm.model && !VALID_MODELS.has(fm.model))
+    fail(`${rel}: unknown model "${fm.model}" (allowed: ${[...VALID_MODELS].join(", ")})`);
+
+  // read-only commands must not be able to edit files
+  const tools = fm["allowed-tools"] || "";
+  if (!WRITE_ALLOWED.has(slug) && /\b(Edit|Write)\b/.test(tools))
+    fail(`${rel}: read-only command lists Edit/Write in allowed-tools (remove them, or add "${slug}" to WRITE_ALLOWED)`);
+}
+
+// --- 3. cross-references ----------------------------------------------------
+const allText = [...lsMd("commands"), ...lsMd("commands/agents")].map((f) =>
+  f.includes("/") ? null : read(`commands/${f}`)
+);
+// re-collect with proper paths so @agents refs in subdir files are scanned too
+const scanFiles = [
+  ...lsMd("commands").map((f) => `commands/${f}`),
+  ...lsMd("commands/agents").map((f) => `commands/agents/${f}`),
+  ...lsMd("skills").map((f) => `skills/${f}`),
+];
+
+for (const rel of scanFiles) {
+  const text = read(rel);
+
+  // @agents/<name>.md must resolve
+  for (const m of text.matchAll(/@agents\/([a-z0-9-]+)\.md/g)) {
+    if (!personaFiles.has(m[1]))
+      fail(`${rel}: @agents/${m[1]}.md references a persona that does not exist`);
+  }
+
+  // Skill("<name>") must resolve
+  for (const m of text.matchAll(/Skill\("([a-z0-9-]+)"\)/g)) {
+    if (!skillFiles.has(m[1]))
+      fail(`${rel}: Skill("${m[1]}") references a skill with no skills/${m[1]}.md`);
+  }
+
+  // no stale model strings
+  for (const pat of STALE_PATTERNS) {
+    if (pat.test(text))
+      fail(`${rel}: contains stale model reference matching ${pat} (should be Opus 4.8 / claude-opus-4-8)`);
+  }
+}
+
+// --- 4. persona parity ------------------------------------------------------
+const EXPECTED_PERSONAS = [
+  "android", "bryl", "custodio", "franco", "gab",
+  "gemini", "jazelei", "manny", "omhar",
+];
+for (const p of EXPECTED_PERSONAS) {
+  if (!personaFiles.has(p)) fail(`commands/agents/${p}.md is missing (expected 9 personas)`);
+  const persona = `commands/agents/${p}.md`;
+  if (existsSync(join(ROOT, persona)) && !/Cognitive standard/i.test(read(persona)))
+    warn(`${persona}: missing the "Cognitive standard" line (persona parity)`);
+}
+
+// --- report -----------------------------------------------------------------
+for (const w of warnings) console.log(`  warn  ${w}`);
+if (errors.length === 0) {
+  console.log(`\n  OK  noxadevteam v${pluginVersion ?? "?"} — ${scanFiles.length} files validated, 0 errors${warnings.length ? `, ${warnings.length} warning(s)` : ""}`);
+  process.exit(0);
+}
+console.error(`\n  FAIL  ${errors.length} error(s):`);
+for (const e of errors) console.error(`   ✗ ${e}`);
+process.exit(1);

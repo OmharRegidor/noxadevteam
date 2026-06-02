@@ -1,6 +1,6 @@
 ---
 description: Android - Senior Mobile Engineer review (React Native, PWA, mobile UX, performance)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), Edit, Write, LSP
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP
 model: claude-sonnet-4-6
 argument-hint: [file-or-feature-to-review]
 ---

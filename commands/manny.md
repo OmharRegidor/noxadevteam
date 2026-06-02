@@ -1,6 +1,6 @@
 ---
 description: Manny - Senior Product Manager review (UX, feature completeness, business value)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), Edit, Write, LSP
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP
 model: claude-sonnet-4-6
 argument-hint: [file-or-feature-to-review]
 ---
