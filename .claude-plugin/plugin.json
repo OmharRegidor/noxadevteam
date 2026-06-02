@@ -9,6 +9,7 @@
   "homepage": "https://github.com/OmharRegidor/noxadevteam",
   "repository": "https://github.com/OmharRegidor/noxadevteam",
   "license": "MIT",
+  "hooks": "./hooks/hooks.json",
   "keywords": [
     "code-review",
     "multi-agent",

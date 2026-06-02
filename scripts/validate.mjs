@@ -153,6 +153,31 @@ for (const p of EXPECTED_PERSONAS) {
     warn(`${persona}: missing the "Cognitive standard" line (persona parity)`);
 }
 
+// --- 5. hooks --------------------------------------------------------------
+try {
+  const plugin = JSON.parse(read(".claude-plugin/plugin.json"));
+  if (plugin.hooks) {
+    const hooksRel = plugin.hooks.replace(/^\.\//, "");
+    if (!existsSync(join(ROOT, hooksRel))) {
+      fail(`plugin.json: hooks "${plugin.hooks}" points at a file that does not exist`);
+    } else {
+      const hooksJson = JSON.parse(read(hooksRel));
+      const cmds = [];
+      for (const group of Object.values(hooksJson.hooks || {}))
+        for (const m of group)
+          for (const h of m.hooks || []) if (h.command) cmds.push(h.command);
+      // every referenced hook script under hooks/ must exist
+      for (const cmd of cmds) {
+        const m = cmd.match(/hooks\/([A-Za-z0-9._-]+\.c?js)/);
+        if (m && !existsSync(join(ROOT, "hooks", m[1])))
+          fail(`hooks.json: references hooks/${m[1]} which does not exist`);
+      }
+    }
+  }
+} catch (e) {
+  fail(`hooks wiring: ${e.message}`);
+}
+
 // --- report -----------------------------------------------------------------
 for (const w of warnings) console.log(`  warn  ${w}`);
 if (errors.length === 0) {
