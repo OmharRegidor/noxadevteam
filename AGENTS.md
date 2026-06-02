@@ -1,0 +1,77 @@
+# Noxa's Dev Team — Agent Registry
+
+Cross-tool discovery file. On **Claude Code**, this plugin runs natively — the slash
+commands (`/noxadevteam`, `/noxa-build`, …) and the `Skill` / `Agent` tools drive everything.
+On other `AGENTS.md`-aware assistants (Codex, Cursor, and similar), this file makes the team's
+personas, commands, and skills **discoverable as instructions** so you can adopt a persona or
+follow a pipeline manually.
+
+> Scope note: full pipeline orchestration (parallel subagent dispatch, the verify-and-fix
+> loop, model-per-persona routing) depends on Claude Code's `Agent`/`Skill` tools. On other
+> tools, use the personas and skills below as structured guidance rather than automated steps.
+
+## The team (9 personas)
+
+Each persona is defined in `commands/agents/<name>.md` — read that file for the full
+behavioral spec. All personas carry a "Cognitive standard": reason with Opus-4.8-level depth
+even when executing on a smaller model.
+
+| Persona | Role | Definition | Reasoning model (Claude Code) |
+|---------|------|------------|-------------------------------|
+| **Bryl** | Senior PM / Team Lead — scope, risk, planning, synthesis | `commands/agents/bryl.md` | opus when planning/orchestrating |
+| **Jazelei** | Senior Frontend Engineer — React/TS/Tailwind/a11y, UI quality | `commands/agents/jazelei.md` | opus |
+| **Omhar** | Senior Backend Engineer — API, DB, system design, caching, infra | `commands/agents/omhar.md` | sonnet |
+| **Custodio** | Senior Security Engineer — OWASP, auth, data protection | `commands/agents/custodio.md` | sonnet |
+| **Franco** | Senior QA Engineer — testing, edge cases, debug & fix | `commands/agents/franco.md` | sonnet |
+| **Manny** | Senior Product Manager — UX, completeness, business value | `commands/agents/manny.md` | sonnet |
+| **Gab** | Senior DevOps Engineer — CI/CD, Docker, monitoring, infra | `commands/agents/gab.md` | sonnet |
+| **Gemini** | Senior UI/UX Designer — visual polish, design system, UX discovery | `commands/agents/gemini.md` | opus |
+| **Android** | Senior Mobile Engineer — React Native, PWA, mobile UX | `commands/agents/android.md` | sonnet (excluded for web-only) |
+
+Operating philosophy: **SLC** (Simple / Lovable / Complete) over MVP, **UX-first** (define the
+target user before building UI), and a **verify-and-fix loop** that fixes bugs instead of just
+reporting them. See `SLC.md` and `README.md`.
+
+## Commands
+
+| Command | What it does | Edits files? |
+|---------|--------------|--------------|
+| `/noxadevteam` | Coordinated multi-persona review, synthesized by Bryl | No (read-only) |
+| `/noxa-build` | Greenfield pipeline: UX Discovery → Pressure-test → Plan → Execute → Verify & Fix | Yes |
+| `/noxa-extend` | Brownfield pipeline: map existing code → Pressure-test → Plan (strict reuse) → Execute → Verify & Fix + regression sweep | Yes |
+| `/noxa-verify` | Verify-and-fix loop on existing code (no build phase) | Yes (fixes only) |
+| `/bryl` `/jazelei` `/omhar` `/custodio` `/franco` `/manny` `/gab` `/gemini` `/android` | Run one specialist solo | Mostly read-only (jazelei/gemini build, franco debugs) |
+
+The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `/gab`,
+`/manny`, `/android`) cannot edit the working tree — this is enforced by their `allowed-tools`.
+
+## Skills (`skills/`)
+
+| Skill | Purpose |
+|-------|---------|
+| `verify-and-fix-loop` | The core engine: detect → triage → fix → re-verify until GREEN (max 3 rounds) |
+| `noxa-memory` | Durable cross-run project memory (`.noxa/memory/codebase-map.md` + `decisions.md`) |
+| `predict-pressure-test` | Pre-plan 4-lens panel that votes GO / CAUTION / STOP on an approach |
+| `code-reuse-auditor` | Search for existing reusable artifacts before writing new code |
+| `dead-code-detector` | Find/remove unused exports, imports, params, dead blocks after a write |
+| `file-size-guard` | Enforce file-size limits (500 warn / 1000 block) |
+| `playwright-e2e` | Author + run Playwright E2E specs across all states |
+| `react-best-practices` | Hooks correctness, state patterns, RSC guidance |
+| `react-performance` | Re-render causes + memoization decision tree |
+| `typescript-best-practices` | Strict TS rules (no `any`, discriminated unions, branded IDs) |
+| `system-design-patterns` | 20 architecture patterns + 15 reference-project map |
+
+## Memory & privacy (cross-run conventions)
+
+- **Memory:** durable project knowledge lives in `.noxa/memory/` (tracked in git). Pipelines
+  read it at the start and refresh it after a GREEN run. See `skills/noxa-memory.md`.
+- **Privacy:** on Claude Code a PreToolUse hook (`hooks/privacy-block.cjs`) blocks reads of
+  `.env` / keys / credentials during a run (override: `NOXA_ALLOW_SECRETS=1`). On other tools,
+  honor the same rule manually: do not pull secrets into context while reviewing or fixing.
+
+## Install (Claude Code)
+
+```
+/plugin marketplace add OmharRegidor/noxadevteam
+/plugin install noxadevteam@omhar
+```

@@ -7,7 +7,8 @@ The team doesn't just *find* bugs and hand them back. Its **verify-and-fix loop*
 bugs (static + runtime + visual), **fixes them**, and re-verifies — up to 3 rounds — so a
 feature reaches you green, not broken.
 
-Built for Claude Code. Ships as an installable plugin.
+Built for Claude Code. Ships as an installable plugin, with an `AGENTS.md` registry so other
+`AGENTS.md`-aware assistants can discover the team too.
 
 ## The Team
 
@@ -64,10 +65,11 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 `/noxa-build` runs the pipeline:
 
 0. **UX Discovery** *(UI-facing features only)* — Gemini asks **who the target user is** (a hard gate), then writes `.noxa/<slug>/inputs/ux-directive.md` (target user + simplest journey + acceptance criteria) that Bryl plans around and Jazelei builds to. Backend-only features skip this step.
-1. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios.
-2. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
-3. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
-4. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify.
+1. **Pressure-test** *(non-trivial features)* — before investing in a full plan, a 4-lens panel (Omhar feasibility · Custodio security · Manny scope · Gemini UX) votes **GO / CAUTION / STOP** on the proposed approach. STOP pauses for you; CAUTION constraints become mandatory plan requirements. See `predict-pressure-test`.
+2. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists.
+3. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
+4. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
+5. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
 
@@ -146,14 +148,35 @@ Each solo command runs just that specialist against the target and reports findi
 - Each specialist has a detailed persona file under `commands/agents/` describing their traits, focus areas, key actions, boundaries, and deliverables.
 - Solo commands (`/jazelei`, `/omhar`, etc.) load the same persona file for a focused one-agent review.
 
+### Memory, privacy & guarantees
+
+- **Project memory** — the team keeps a durable map of your repo in `.noxa/memory/` (stack,
+  reusable components, design tokens, conventions, critical flows) plus an append-only
+  `decisions.md`. Pipelines read it at the start and refresh it after a GREEN run, so the team
+  stops re-learning your codebase from scratch every time. See `skills/noxa-memory.md`.
+- **Privacy guard** — a PreToolUse hook (`hooks/privacy-block.cjs`) blocks the team from reading
+  `.env`, private keys, and credentials during a run. Override deliberately with
+  `NOXA_ALLOW_SECRETS=1`.
+- **Read-only means read-only** — the advisor commands (`/noxadevteam`, `/bryl`, `/omhar`,
+  `/custodio`, `/gab`, `/manny`, `/android`) carry no `Edit`/`Write` permission. Enforced, not promised.
+- **Self-validation** — `node scripts/validate.mjs` (run in CI on every push/PR) checks every
+  command's model, every `@agents/*.md` and `Skill("…")` reference, manifest validity, hook
+  wiring, and guards against stale model strings. Broken references can't ship silently.
+- **Cross-tool discovery** — `AGENTS.md` mirrors the team so `AGENTS.md`-aware assistants
+  (Codex, Cursor, …) can discover the personas, commands, and skills as structured guidance.
+
 ## Structure
 
 ```
 .claude-plugin/
-  plugin.json           # Plugin manifest
+  plugin.json           # Plugin manifest (+ hooks wiring)
   marketplace.json      # Single-plugin marketplace (for /plugin install)
+AGENTS.md               # Cross-tool agent registry (Codex/Cursor discovery)
+CHANGELOG.md            # Versioned change history
+RELEASING.md            # Release checklist
 commands/
-  noxa-build.md         # Build pipeline: Plan → Execute → Verify & Fix
+  noxa-build.md         # Greenfield pipeline: UX → Pressure-test → Plan → Execute → Verify & Fix
+  noxa-extend.md        # Brownfield pipeline: Map → Pressure-test → Plan → Execute → Verify & Fix + regression
   noxa-verify.md        # Verify & fix existing code (same loop, no build)
   noxadevteam.md        # Team coordinator (read-only review)
   {name}.md             # Solo-review wrapper for each specialist
@@ -161,12 +184,21 @@ commands/
     {name}.md           # Full persona definition for each specialist
 skills/
   verify-and-fix-loop.md  # The closed-loop QA engine (detect → fix → re-verify)
+  noxa-memory.md          # Durable cross-run project memory
+  predict-pressure-test.md # Pre-plan GO/CAUTION/STOP panel
   code-reuse-auditor.md   # Pre-write dedup check
   dead-code-detector.md   # Post-write dead-code scan
   file-size-guard.md      # Post-write file-size guard
   playwright-e2e.md       # E2E spec authoring
   system-design-patterns.md  # Architecture decisions (Bryl)
-  {react,typescript}-best-practices.md
+  {react,typescript}-best-practices.md, react-performance.md
+hooks/
+  hooks.json            # PreToolUse registration
+  privacy-block.cjs     # Blocks reading secrets during a run
+scripts/
+  validate.mjs          # Structural validator (run in CI)
+.github/workflows/
+  validate.yml          # CI: runs the validator on every push/PR
 ```
 
 ## License

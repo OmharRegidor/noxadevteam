@@ -146,11 +146,14 @@ const EXPECTED_PERSONAS = [
   "android", "bryl", "custodio", "franco", "gab",
   "gemini", "jazelei", "manny", "omhar",
 ];
+const agentsMd = existsSync(join(ROOT, "AGENTS.md")) ? read("AGENTS.md") : null;
 for (const p of EXPECTED_PERSONAS) {
   if (!personaFiles.has(p)) fail(`commands/agents/${p}.md is missing (expected 9 personas)`);
   const persona = `commands/agents/${p}.md`;
   if (existsSync(join(ROOT, persona)) && !/Cognitive standard/i.test(read(persona)))
     warn(`${persona}: missing the "Cognitive standard" line (persona parity)`);
+  if (agentsMd && !agentsMd.includes(`commands/agents/${p}.md`))
+    warn(`AGENTS.md: does not reference commands/agents/${p}.md (cross-tool registry out of sync)`);
 }
 
 // --- 5. hooks --------------------------------------------------------------
