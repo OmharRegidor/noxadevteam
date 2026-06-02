@@ -23,6 +23,7 @@ This file uses two numbering systems:
 Mapping:
 - STEP 0 Initialize  — pre-phase
 - STEP 0.5 UX Discovery (Gemini) — UI-facing only; writes ux-directive.md (pre-phase)
+- STEP 0.75 Pressure-test (`predict-pressure-test`) — pre-plan GO/CAUTION/STOP gate (non-trivial features)
 - STEP 1 → **PHASE 1** Plan (Bryl)
 - STEP 2 Checkpoint  — gate, not a phase
 - STEP 3 → **PHASE 2** Execute (Jazelei + Omhar)
@@ -110,6 +111,26 @@ Agent({
 
 ---
 
+## STEP 0.75 — Pressure-test the approach (predict-pressure-test)
+
+Catch a doomed approach **before** investing in a full plan. Skip for trivial changes (copy
+tweak, single-prop change, config bump); run it whenever the feature adds a new flow, touches
+data/auth, or spans frontend + backend.
+
+1. Draft a 3–6 line **proposed approach** from `feature.md` + `.noxa/memory/codebase-map.md`
+   (what to add, what to reuse, the data/route shape). This is a sketch, not a plan.
+2. Invoke `Skill("predict-pressure-test")` with `feature`, `approach`, and `context`
+   (paths to `feature.md`, `.noxa/memory/codebase-map.md`, and `ux-directive.md` if present).
+3. Handle the verdict:
+   - **GO** — proceed to STEP 1. Carry every "must-address constraint" into Bryl's plan prompt.
+   - **CAUTION** — proceed to STEP 1, but the cautions become **mandatory plan requirements**.
+   - **STOP** — do NOT plan. Surface the STOP reason via `AskUserQuestion`: revise approach,
+     override and proceed, or cancel. Only continue once resolved.
+
+The result is written to `.noxa/<slug>/inputs/pressure-test.md` and fed to Bryl in STEP 1.
+
+---
+
 ## STEP 1 — Plan (Bryl, Opus 4.8)
 
 Spawn Bryl as a subagent:
@@ -125,6 +146,7 @@ Agent({
            Feature: <$ARGUMENTS>
            Inputs:  .noxa/<slug>/inputs/feature.md  (read it)
                     .noxa/memory/codebase-map.md  (read it IF it exists — the durable project map: stack, reusable components, design tokens, conventions, critical flows. Plan around what already exists; prefer reuse over net-new.)
+                    .noxa/<slug>/inputs/pressure-test.md  (read it IF it exists — the pre-plan panel verdict. Every 'must-address constraint' is a REQUIREMENT your plan must visibly satisfy; show how each is handled.)
                     .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists — the locked target user + journey to plan around; fold it into scope and the User Flow)
 
            Follow your Planning Mode procedure EXACTLY:

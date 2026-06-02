@@ -126,6 +126,15 @@ If **Approve**: continue to STEP 3.
 
 ## STEP 3 — Phase 1: Plan (Bryl, opus, extend-aware)
 
+**Pre-plan pressure-test (non-trivial features).** Before spawning Bryl, draft a 3–6 line
+proposed approach from the approved `codebase-map.md` (what to add, what to reuse, the
+data/route shape) and invoke `Skill("predict-pressure-test")` with `feature`, `approach`, and
+`context` (paths to `feature.md`, `.noxa/<slug>/codebase-map.md`, `ux-directive.md` if present).
+Handle the verdict: **GO/CAUTION** → proceed, carrying each must-address constraint into Bryl's
+plan prompt (CAUTION constraints are mandatory plan requirements); **STOP** → pause via
+`AskUserQuestion` (revise approach / override / cancel) before planning. The result is written
+to `.noxa/<slug>/inputs/pressure-test.md`. Skip for trivial changes. Then:
+
 Spawn Bryl as a subagent in **Planning Mode**, but pass the codebase map as additional input:
 
 ~~~
@@ -138,6 +147,8 @@ Agent({
 
            Feature:       <$ARGUMENTS>
            Inputs:        .noxa/<slug>/inputs/feature.md  (read it)
+                          .noxa/<slug>/inputs/pressure-test.md  (read it IF it exists — every
+                          'must-address constraint' is a REQUIREMENT your plan must satisfy)
            Codebase map:  .noxa/<slug>/codebase-map.md   (read it FIRST — it is the
                           source of truth for what already exists)
 
