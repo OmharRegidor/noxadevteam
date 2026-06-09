@@ -32,6 +32,7 @@ const WRITE_ALLOWED = new Set([
   "jazelei",      // builds when asked
   "gemini",       // builds when asked (Mode D)
   "franco",       // debug & fix loop (Mode D)
+  "log",          // Diwa writes notes to the Obsidian vault (recall is read-only)
   "noxa-build",
   "noxa-extend",
   "noxa-verify",
