@@ -13,20 +13,20 @@ follow a pipeline manually.
 ## The team (9 personas)
 
 Each persona is defined in `commands/agents/<name>.md` — read that file for the full
-behavioral spec. All personas carry a "Cognitive standard": reason with Opus-4.8-level depth
-even when executing on a smaller model.
+behavioral spec. All personas carry a "Cognitive standard": reason and execute at
+Opus-4.8-level depth — the whole team runs on Opus 4.8.
 
 | Persona | Role | Definition | Reasoning model (Claude Code) |
 |---------|------|------------|-------------------------------|
 | **Bryl** | Senior PM / Team Lead — scope, risk, planning, synthesis | `commands/agents/bryl.md` | opus when planning/orchestrating |
 | **Jazelei** | Senior Frontend Engineer — React/TS/Tailwind/a11y, UI quality | `commands/agents/jazelei.md` | opus |
-| **Omhar** | Senior Backend Engineer — API, DB, system design, caching, infra | `commands/agents/omhar.md` | sonnet |
-| **Custodio** | Senior Security Engineer — OWASP, auth, data protection | `commands/agents/custodio.md` | sonnet |
-| **Franco** | Senior QA Engineer — testing, edge cases, debug & fix | `commands/agents/franco.md` | sonnet |
-| **Manny** | Senior Product Manager — UX, completeness, business value | `commands/agents/manny.md` | sonnet |
-| **Gab** | Senior DevOps Engineer — CI/CD, Docker, monitoring, infra | `commands/agents/gab.md` | sonnet |
+| **Omhar** | Senior Backend Engineer — API, DB, system design, caching, infra | `commands/agents/omhar.md` | opus |
+| **Custodio** | Senior Security Engineer — OWASP, auth, data protection | `commands/agents/custodio.md` | opus |
+| **Franco** | Senior QA Engineer — testing, edge cases, debug & fix | `commands/agents/franco.md` | opus |
+| **Manny** | Senior Product Manager — UX, completeness, business value | `commands/agents/manny.md` | opus |
+| **Gab** | Senior DevOps Engineer — CI/CD, Docker, monitoring, infra | `commands/agents/gab.md` | opus |
 | **Gemini** | Senior UI/UX Designer — visual polish, design system, UX discovery | `commands/agents/gemini.md` | opus |
-| **Android** | Senior Mobile Engineer — React Native, PWA, mobile UX | `commands/agents/android.md` | sonnet (excluded for web-only) |
+| **Android** | Senior Mobile Engineer — React Native, PWA, mobile UX | `commands/agents/android.md` | opus (excluded for web-only) |
 
 Operating philosophy: **SLC** (Simple / Lovable / Complete) over MVP, **UX-first** (define the
 target user before building UI), and a **verify-and-fix loop** that fixes bugs instead of just

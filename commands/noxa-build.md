@@ -190,7 +190,7 @@ If **Approve**: continue to STEP 3.
 
 ---
 
-## STEP 3 — Execute (Jazelei + Omhar, Sonnet, parallel)
+## STEP 3 — Execute (Jazelei + Omhar, Opus 4.8, parallel)
 
 Read `.noxa/<slug>/plan.md` and determine work split:
 - `has_frontend_work` = true if "Component breakdown" section has any tasks (non-empty list)
@@ -202,7 +202,7 @@ Spawn BOTH agents in a SINGLE message (parallel):
 [when has_frontend_work]
 Agent({
   description: "Jazelei building <slug>",
-  model: "sonnet",
+  model: "opus",
   prompt: "<read commands/agents/jazelei.md and follow it>
 
            You are invoked in MODE B (Build) for /noxa-build Phase 2.
@@ -226,7 +226,7 @@ Agent({
 [when has_backend_work]
 Agent({
   description: "Omhar building <slug>",
-  model: "sonnet",
+  model: "opus",
   prompt: "<read commands/agents/omhar.md and follow it>
 
            You are invoked in MODE B (Build) for /noxa-build Phase 2.
@@ -281,12 +281,12 @@ The skill runs the full loop and owns the mechanics (see `skills/verify-and-fix-
      Playwright MCP): screenshots at 320/768/1440/2560 across initial/loading/empty/error/
      success, plus console errors and failed network requests.
    - **visual** — Gemini (opus) reviews the rendered screenshots.
-   - **functional** — Franco (sonnet) verifies flows + edge cases.
-   - **security** — Custodio (sonnet) if changed files warrant it.
+   - **functional** — Franco (opus) verifies flows + edge cases.
+   - **security** — Custodio (opus) if changed files warrant it.
 2. **Triage** — Bryl dedupes, sets severity (with SLC escalation), assigns an owner.
 3. **Gate** — GREEN when zero P0/P1 remain, static passes, runtime passes (or is flagged
    unavailable), and visual review is clean.
-4. **Fix** — if not green, **Jazelei (opus, frontend)** ∥ **Omhar (sonnet, backend)** run
+4. **Fix** — if not green, **Jazelei (opus, frontend)** ∥ **Omhar (opus, backend)** run
    Fix Mode passes, update `findings.json`, then the loop re-verifies. Max 3 rounds.
 
 The skill writes `.noxa/<slug>/verify-report.md` and returns a verdict:

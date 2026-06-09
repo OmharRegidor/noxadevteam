@@ -211,7 +211,7 @@ If **Approve**: continue to STEP 5.
 
 ---
 
-## STEP 5 — Phase 2: Execute (Jazelei + Omhar, sonnet, parallel, strict reuse)
+## STEP 5 — Phase 2: Execute (Jazelei + Omhar, Opus 4.8, parallel, strict reuse)
 
 Read `.noxa/<slug>/plan.md` and determine work split:
 - `has_frontend_work` = true if "Component breakdown" has any tasks.
@@ -223,7 +223,7 @@ Spawn BOTH agents in a SINGLE message (parallel):
 [when has_frontend_work]
 Agent({
   description: "Jazelei extending <slug>",
-  model: "sonnet",
+  model: "opus",
   prompt: "<read commands/agents/jazelei.md and follow it>
 
            You are invoked in MODE B (Build) for /noxa-extend Phase 2.
@@ -257,7 +257,7 @@ Agent({
 [when has_backend_work]
 Agent({
   description: "Omhar extending <slug>",
-  model: "sonnet",
+  model: "opus",
   prompt: "<read commands/agents/omhar.md and follow it>
 
            You are invoked in MODE B (Build) for /noxa-extend Phase 2.

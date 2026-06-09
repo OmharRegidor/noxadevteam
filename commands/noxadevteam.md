@@ -61,14 +61,14 @@ Based on what changed, select ONLY the relevant agents:
 
 Spawn ONLY the relevant teammates simultaneously using the Agent tool.
 
-**Model selection per teammate (this matters — do NOT downgrade design specialists):**
+**Model selection per teammate — every persona runs on Opus 4.8:**
 
 | Teammate | Model | Why |
 |---|---|---|
 | Gemini (UI/UX Designer) | **`opus`** | Visual judgment and design taste require Opus-level reasoning |
 | Jazelei (Frontend Engineer) | **`opus`** | UI craft, component composition, and design quality require Opus |
-| Bryl, Manny | `sonnet` | Structured synthesis/PM work — Sonnet is sufficient |
-| Omhar, Custodio, Franco, Gab, Android | `sonnet` | Structured domain review — Sonnet is sufficient |
+| Bryl, Manny | **`opus`** | Structured synthesis/PM work on Opus 4.8 |
+| Omhar, Custodio, Franco, Gab, Android | **`opus`** | Structured domain review on Opus 4.8 |
 
 For each teammate:
 1. Read their agent file (@agents/<name>.md)
@@ -77,7 +77,7 @@ For each teammate:
 4. **Set the model per the table above** on the Agent tool call
 5. **Tell each agent to keep their response under 500 words** — concise findings only, no filler
 
-Example spawn pattern (note: Gemini and Jazelei use opus, not sonnet):
+Example spawn pattern (every teammate runs on Opus 4.8):
 ```
 Agent({
   description: "Jazelei frontend review",
@@ -87,7 +87,7 @@ Agent({
 
 Agent({
   description: "Omhar backend review",
-  model: "sonnet",
+  model: "opus",
   prompt: "[instructions from @agents/omhar.md]\n\nReview these files: [files]\nKeep response under 500 words. Only flag real issues."
 })
 ```

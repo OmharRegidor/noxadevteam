@@ -1,7 +1,7 @@
 ---
 description: Custodio - Senior Security Engineer review (OWASP Top 10, auth, data protection)
 allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP
-model: claude-sonnet-4-6
+model: claude-opus-4-8
 argument-hint: [file-or-feature-to-review]
 ---
 

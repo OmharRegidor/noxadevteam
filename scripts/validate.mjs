@@ -23,7 +23,6 @@ const warn = (m) => warnings.push(m);
 // Model ids the plugin is allowed to pin. Update this list when a new model ships.
 const VALID_MODELS = new Set([
   "claude-opus-4-8",
-  "claude-sonnet-4-6",
   "claude-haiku-4-5-20251001",
 ]);
 
@@ -38,8 +37,9 @@ const WRITE_ALLOWED = new Set([
   "noxa-verify",
 ]);
 
-// Stale strings that should never survive a model bump.
-const STALE_PATTERNS = [/claude-opus-4-7/i, /Opus\s*4\.7/i];
+// Stale strings that should never survive a model bump. The whole team now runs on
+// Opus 4.8 — any Sonnet reference in a live command/skill is a regression to catch.
+const STALE_PATTERNS = [/claude-opus-4-7/i, /Opus\s*4\.7/i, /\bsonnet\b/i];
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const lsMd = (dir) =>

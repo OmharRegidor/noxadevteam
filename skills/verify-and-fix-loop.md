@@ -121,7 +121,7 @@ lane for every change). All lanes append to `findings.json`.
 - Read `commands/agents/gemini.md`, Mode A. Each issue → a finding (`source: gemini-visual`,
   `category: ui-visual`) citing the screenshot in `evidence`.
 
-**Functional / QA lane — Franco (model: sonnet):**
+**Functional / QA lane — Franco (model: opus):**
 - Spawn Franco with the running base URL + diff + plan scenarios. Franco uses Playwright
   MCP to drive interactions (click/fill/type), then captures `browser_console_messages` and
   `browser_network_requests`, and verifies each flow completes. Read `commands/agents/franco.md`.
@@ -139,7 +139,7 @@ lane for every change). All lanes append to `findings.json`.
     → finding with `category: clarity`, `source: franco-qa`, severity by how badly it blocks
     the goal (blocking = P0/P1; non-blocking friction = P2/P3).
 
-**Security lane — Custodio (model: sonnet):** only if changed files warrant it (auth,
+**Security lane — Custodio (model: opus):** only if changed files warrant it (auth,
 data, payments, server input). Read `commands/agents/custodio.md`. Findings →
 `source: custodio-security`.
 
@@ -214,7 +214,7 @@ fix-pass per owner**, both in a **single message** (parallel; they touch differe
   **Fix Mode**. Pass the findings (id, severity, `file:line`, `evidence` screenshot,
   `suggested_fix`). Model: **opus** (UI craft).
 - **Omhar fix-pass** — all backend findings. Read `commands/agents/omhar.md`, **Fix Mode**.
-  Model: **sonnet**.
+  Model: **opus**.
 
 Each fix-pass:
 - Applies **minimal, targeted** fixes only — no unrelated refactoring, no scope creep.

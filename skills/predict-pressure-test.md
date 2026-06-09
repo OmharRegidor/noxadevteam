@@ -27,30 +27,30 @@ proposed approach and returns a verdict. It does not design or plan — it press
 
 ## The panel
 
-Dispatch all four in a SINGLE message (parallel), each on `sonnet` — this is a quick risk
+Dispatch all four in a SINGLE message (parallel), each on `opus` — this is a quick risk
 read, not a deep design. Each reads its persona file and votes from ONE lens, ≤150 words:
 
 ~~~
-Agent({ description: "Omhar feasibility vote", model: "sonnet",
+Agent({ description: "Omhar feasibility vote", model: "opus",
   prompt: "<read commands/agents/omhar.md and follow it> Pressure-test ONLY the technical/
            architecture feasibility of this APPROACH (not the whole feature). Approach: <approach>.
            Context: <context paths>. Return: VOTE (GO|CAUTION|STOP) + the single biggest
            backend/architecture risk + one must-address constraint. ≤150 words." })
 
-Agent({ description: "Custodio risk vote", model: "sonnet",
+Agent({ description: "Custodio risk vote", model: "opus",
   prompt: "<read commands/agents/custodio.md and follow it> Pressure-test ONLY the security/
            data-exposure risk of this APPROACH. Approach: <approach>. Context: <context paths>.
            Return: VOTE (GO|CAUTION|STOP) + the single biggest security risk + one
            must-address constraint. ≤150 words." })
 
-Agent({ description: "Manny scope vote", model: "sonnet",
+Agent({ description: "Manny scope vote", model: "opus",
   prompt: "<read commands/agents/manny.md and follow it> Pressure-test ONLY scope and
            completeness of this APPROACH (missing states, edge cases, scope creep, does it
            actually solve the user's job). Approach: <approach>. Context: <context paths>.
            Return: VOTE (GO|CAUTION|STOP) + the single biggest completeness/scope risk + one
            must-address constraint. ≤150 words." })
 
-Agent({ description: "Gemini UX risk vote", model: "sonnet",
+Agent({ description: "Gemini UX risk vote", model: "opus",
   prompt: "<read commands/agents/gemini.md and follow it> Pressure-test ONLY the UX risk of
            this APPROACH for the target user (confusing flow, too many steps, wrong pattern).
            Approach: <approach>. Context: <context paths> (read ux-directive.md if present).
@@ -88,5 +88,5 @@ Write the result to `.noxa/<slug>/inputs/pressure-test.md`:
 - This is a gate, not a plan. Panelists return votes + one risk + one constraint — no designs,
   no file lists, no code.
 - A single STOP is a hard pause; never silently downgrade it.
-- Keep it cheap: four sonnet calls, ≤150 words each. If you find yourself running it on a
+- Keep it tight: four Opus 4.8 calls, ≤150 words each. If you find yourself running it on a
   one-line copy change, you're overusing it.

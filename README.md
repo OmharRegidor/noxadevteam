@@ -68,7 +68,7 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 1. **Pressure-test** *(non-trivial features)* — before investing in a full plan, a 4-lens panel (Omhar feasibility · Custodio security · Manny scope · Gemini UX) votes **GO / CAUTION / STOP** on the proposed approach. STOP pauses for you; CAUTION constraints become mandatory plan requirements. See `predict-pressure-test`.
 2. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists.
 3. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
-4. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Sonnet. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
+4. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
 5. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
@@ -82,7 +82,7 @@ Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.
 
 > **Runtime gracefully degrades.** If the app can't be started (backend-only, missing env), the loop skips the runtime + visual lanes, runs the rest, and clearly flags that runtime was not verified — it never hard-fails because the app couldn't run.
 
-**Cost shape:** the verify-and-fix loop can run multiple rounds, so cost scales with how many bugs need fixing (~140k+ tokens per feature; clean features finish in one round, buggy ones cost more as they loop).
+**Cost shape:** every persona runs on Opus 4.8 (no Sonnet tier), so quality is uniform but cost is higher than a mixed-model setup. The verify-and-fix loop can also run multiple rounds, so cost scales with how many bugs need fixing (clean features finish in one round, buggy ones cost more as they loop).
 
 ### Add to an existing codebase (Map → Plan → Execute → Verify & Fix + Regression sweep)
 
@@ -144,7 +144,7 @@ Each solo command runs just that specialist against the target and reports findi
 
 ## How it works
 
-- The team command (`/noxadevteam`) selects relevant agents based on what changed, spawns them in parallel via the Agent tool (using Sonnet for teammates to save tokens), then Bryl synthesizes a unified review.
+- The team command (`/noxadevteam`) selects relevant agents based on what changed, spawns them in parallel via the Agent tool (all teammates run on Opus 4.8), then Bryl synthesizes a unified review.
 - Each specialist has a detailed persona file under `commands/agents/` describing their traits, focus areas, key actions, boundaries, and deliverables.
 - Solo commands (`/jazelei`, `/omhar`, etc.) load the same persona file for a focused one-agent review.
 
