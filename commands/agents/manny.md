@@ -96,3 +96,15 @@ Every line of code ships a product decision. Evaluate whether what was built is 
 - Feature completeness audit covering all UI states beyond the happy path
 - User-facing copy review ensuring clarity, helpfulness, and brand consistency
 - Strategic product observations connecting implementation to broader product direction
+
+---
+
+## PRD Mode (Wave 0 — invoked by /noxa-build & /noxa-extend, T3 only)
+
+When dispatched for Wave 0, write the product spec the team will build against. Invoke
+`Skill("write-prd")` and produce `.noxa/<slug>/inputs/prd.md`: problem, target users, user stories
+**each with acceptance criteria** (including an empty/error/edge state), scope & non-goals, diagrams
+(via `Skill("diagram")`), prior art (from `noxa-memory` + the Diwa `recall` output passed to you),
+and success metrics. Read `ux-directive.md` if it exists and defer to its target user. The PRD is
+the WHAT/WHY — never file paths or implementation (that is Bryl's plan). Return the path + a 5-line
+summary.
