@@ -140,6 +140,16 @@ If **Approve**: continue to STEP 3.
 
 ---
 
+## STEP 2.7 — Wave 0 PRD (Manny, T3 only)
+
+For T3 features, write a product spec before planning. **Gate:** run only if `tier == T3` (from the
+STEP 0.5 triage). Gather prior art from `.noxa/<slug>/codebase-map.md` + `.noxa/memory/` and a Diwa
+recall (`Skill("knowledge-vault")` mode=recall). Dispatch Manny in PRD Mode (read
+`commands/agents/manny.md`) to write `.noxa/<slug>/inputs/prd.md` via `Skill("write-prd")` and
+`Skill("diagram")`. Read it back; it feeds the pressure-test and Bryl's plan.
+
+---
+
 ## STEP 3 — Phase 1: Plan (Bryl, opus, extend-aware)
 
 **Gate:** run the pressure-test only if `run_pressure_test` (tier ≥ T2; from STEP 0.5 triage).
@@ -169,6 +179,7 @@ Agent({
                           'must-address constraint' is a REQUIREMENT your plan must satisfy)
            Codebase map:  .noxa/<slug>/codebase-map.md   (read it FIRST — it is the
                           source of truth for what already exists)
+           PRD:           .noxa/<slug>/inputs/prd.md   (read it IF it exists — T3 product spec; align scope, reference its diagrams)
 
            Follow your Planning Mode procedure, plus these /noxa-extend-specific rules:
              - Add a 'Reuse plan' section listing every existing thing you will reuse
