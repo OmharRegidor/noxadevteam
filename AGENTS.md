@@ -32,6 +32,16 @@ Operating philosophy: **SLC** (Simple / Lovable / Complete) over MVP, **UX-first
 target user before building UI), and a **verify-and-fix loop** that fixes bugs instead of just
 reporting them. See `SLC.md` and `README.md`.
 
+## Personal assistant (1 persona)
+
+| Persona | Role | Definition | Reasoning model (Claude Code) |
+|---------|------|------------|-------------------------------|
+| **Diwa** | Knowledge Keeper — logs/recalls your learnings in Obsidian (your second brain) | `commands/agents/diwa.md` | opus |
+
+Diwa is **not** a code reviewer. He persists knowledge to your Obsidian vault via `/log` and
+`/recall`, and later the pipeline uses him for Wave 0 recall + Completion Mandate logging. The vault
+is found automatically (Obsidian's own config) or via `NOXA_OBSIDIAN_VAULT`.
+
 ## Commands
 
 | Command | What it does | Edits files? |
@@ -41,6 +51,8 @@ reporting them. See `SLC.md` and `README.md`.
 | `/noxa-extend` | Brownfield pipeline: map existing code → Pressure-test → Plan (strict reuse) → Execute → Verify & Fix + regression sweep | Yes |
 | `/noxa-verify` | Verify-and-fix loop on existing code (no build phase) | Yes (fixes only) |
 | `/bryl` `/jazelei` `/omhar` `/custodio` `/franco` `/manny` `/gab` `/gemini` `/android` | Run one specialist solo | Mostly read-only (jazelei/gemini build, franco debugs) |
+| `/log` | Diwa logs a piece of knowledge to your Obsidian vault (auto-classified Dev/Life) | Writes to the vault, not the repo |
+| `/recall` | Diwa recalls what you've logged about a topic | No (read-only) |
 
 The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `/gab`,
 `/manny`, `/android`) cannot edit the working tree — this is enforced by their `allowed-tools`.
@@ -60,6 +72,7 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `react-performance` | Re-render causes + memoization decision tree |
 | `typescript-best-practices` | Strict TS rules (no `any`, discriminated unions, branded IDs) |
 | `system-design-patterns` | 20 architecture patterns + 15 reference-project map |
+| `knowledge-vault` | Diwa's Obsidian second-brain — `log` (classify Dev/Life + write/append) and `recall` (search + answer) |
 
 ## Memory & privacy (cross-run conventions)
 
