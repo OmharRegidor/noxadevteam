@@ -66,6 +66,7 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `predict-pressure-test` | Pre-plan 4-lens panel that votes GO / CAUTION / STOP on an approach |
 | `triage-tiers` | Score a request → tier T0–T3 (with risk override) that right-sizes the run |
 | `contract-authoring` | Per-builder contracts with disjoint exclusive file ownership, DONE-WHEN, DO-NOT, REPORT |
+| `enforce-ownership` | After Wave 1, revert any file a builder changed outside its contract's Owns lane (hard ownership) |
 | `write-prd` | Manny's spec-driven PRD (stories + acceptance criteria, scope, diagrams, prior art) — Wave 0, T3 |
 | `diagram` | Author focused Mermaid diagrams (flow / sequence / ERD) — used in the PRD and inline plans |
 | `code-reuse-auditor` | Search for existing reusable artifacts before writing new code |
