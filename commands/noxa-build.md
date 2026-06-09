@@ -24,6 +24,7 @@ Mapping:
 - STEP 0 Initialize  — pre-phase
 - STEP 0.25 Triage (`triage-tiers`) — score → tier T0–T3; right-sizes the run (pre-phase)
 - STEP 0.5 UX Discovery (Gemini) — UI-facing only; writes ux-directive.md (pre-phase)
+- STEP 0.6 Wave 0 PRD (`write-prd`, Manny) — T3 only; writes prd.md (pre-phase)
 - STEP 0.75 Pressure-test (`predict-pressure-test`) — pre-plan GO/CAUTION/STOP gate (non-trivial features)
 - STEP 1 → **PHASE 1** Plan (Bryl)
 - STEP 2 Checkpoint  — gate, not a phase
@@ -134,6 +135,30 @@ Agent({
 
 ---
 
+## STEP 0.6 — Wave 0 PRD (Manny, T3 only)
+
+For the biggest features, write a product spec before planning. **Gate:** run only if `tier == T3`
+(from triage). Skip otherwise.
+
+1. **Gather prior art.** Summarize relevant `.noxa/memory/` decisions + map, and run a Diwa recall:
+   invoke `Skill("knowledge-vault")` in `recall` mode on the feature's domain; capture its answer.
+2. **Dispatch Manny to write the PRD:**
+~~~
+Agent({
+  description: "Manny PRD (Wave 0) for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/manny.md and follow it> You are invoked in PRD Mode (Wave 0).
+           Feature: <$ARGUMENTS>.  Inputs: .noxa/<slug>/inputs/feature.md, ux-directive.md (if it
+           exists), and this prior art: <paste the noxa-memory highlights + the Diwa recall answer>.
+           Follow Skill('write-prd'): write .noxa/<slug>/inputs/prd.md with stories + acceptance
+           criteria, scope, diagrams (Skill('diagram')), prior art, and success metrics. Return the
+           path + a 5-line summary."
+})
+~~~
+3. Read `.noxa/<slug>/inputs/prd.md`. It feeds the pressure-test (STEP 0.75) and Bryl's plan (STEP 1).
+
+---
+
 ## STEP 0.75 — Pressure-test the approach (predict-pressure-test)
 
 Catch a doomed approach **before** investing in a full plan. Skip for trivial changes (copy
@@ -172,6 +197,7 @@ Agent({
                     .noxa/memory/codebase-map.md  (read it IF it exists — the durable project map: stack, reusable components, design tokens, conventions, critical flows. Plan around what already exists; prefer reuse over net-new.)
                     .noxa/<slug>/inputs/pressure-test.md  (read it IF it exists — the pre-plan panel verdict. Every 'must-address constraint' is a REQUIREMENT your plan must visibly satisfy; show how each is handled.)
                     .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists — the locked target user + journey to plan around; fold it into scope and the User Flow)
+                    .noxa/<slug>/inputs/prd.md  (read it IF it exists — the T3 product spec: stories, acceptance criteria, scope, diagrams. Align scope with it; reference its diagrams instead of duplicating.)
 
            Follow your Planning Mode procedure EXACTLY:
              1. Read .noxa/<slug>/inputs/feature.md
