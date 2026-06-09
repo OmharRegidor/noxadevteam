@@ -109,10 +109,7 @@ for (const file of lsMd("commands")) {
 }
 
 // --- 3. cross-references ----------------------------------------------------
-const allText = [...lsMd("commands"), ...lsMd("commands/agents")].map((f) =>
-  f.includes("/") ? null : read(`commands/${f}`)
-);
-// re-collect with proper paths so @agents refs in subdir files are scanned too
+// Collect files with proper paths so @agents refs in subdir files are scanned too.
 const scanFiles = [
   ...lsMd("commands").map((f) => `commands/${f}`),
   ...lsMd("commands/agents").map((f) => `commands/agents/${f}`),
