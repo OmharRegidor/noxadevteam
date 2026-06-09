@@ -28,7 +28,7 @@ Mapping:
 - STEP 0.75 Pressure-test (`predict-pressure-test`) — pre-plan GO/CAUTION/STOP gate (non-trivial features)
 - STEP 1 → **PHASE 1** Plan (Bryl)
 - STEP 2 Checkpoint  — gate, not a phase
-- STEP 3 → **PHASE 2** Execute (Jazelei + Omhar)
+- STEP 3 → **PHASE 2 / Wave 1** Build — exclusive owners, enforced (Jazelei + Omhar)
 - STEP 4 → **PHASE 3** Verify & Fix loop (`verify-and-fix-loop` skill: detect → fix → re-verify, max 3 rounds)
 - STEP 5 Final Report — post-phase
 
@@ -246,7 +246,7 @@ If **Approve**: continue to STEP 3.
 
 ---
 
-## STEP 3 — Execute (Jazelei + Omhar, Opus 4.8, parallel)
+## STEP 3 — Wave 1: Build (Jazelei + Omhar, Opus 4.8, parallel, exclusive owners)
 
 Read `.noxa/<slug>/plan.md` and determine work split:
 - `has_frontend_work` = true if "Component breakdown" section has any tasks (non-empty list)
@@ -308,7 +308,7 @@ Pass each builder its contract from `plan.md` (`## Per-agent contracts`) in its 
 After both return:
 - Write `.noxa/<slug>/execution-report.md` consolidating both Build reports (one section per agent).
 - Capture `git diff --stat HEAD` and append to the report.
-- **Ownership overlap check (advisory):** cross-check each builder's reported files + `git diff --name-only HEAD` against the contracts' `Owns` globs. Flag in the report: a file matched by ≥2 contracts (overlap), a file written by a non-owner (boundary violation), or a changed file owned by no contract (unassigned). Advisory in Phase 2 — Phase 3 replaces it with hard worktree isolation.
+- **Enforce ownership:** invoke `Skill("enforce-ownership")` — it reverts any file a builder changed outside its contract's `Owns` lane (boundary violations + strays), keeps in-lane work, flags overlapping ownership (P1), and records the result in `execution-report.md`. Auto-corrects, then continues to Verify & Fix.
 
 **Halt condition:** if any agent returned a `file-size-guard` BLOCK that wasn't resolved -> display the report and halt before Phase 3.
 
