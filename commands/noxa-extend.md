@@ -244,7 +244,7 @@ If **Approve**: continue to STEP 5.
 
 ---
 
-## STEP 5 — Phase 2: Execute (Jazelei + Omhar, Opus 4.8, parallel, strict reuse)
+## STEP 5 — Phase 2 / Wave 1: Build (Jazelei + Omhar, Opus 4.8, parallel, exclusive owners, strict reuse)
 
 Read `.noxa/<slug>/plan.md` and determine work split:
 - `has_frontend_work` = true if "Component breakdown" has any tasks.
@@ -325,7 +325,7 @@ Pass each builder its contract from `plan.md` (`## Per-agent contracts`) in its 
 After both return:
 - Write `.noxa/<slug>/execution-report.md` consolidating both Build reports.
 - Capture `git diff --stat HEAD` and append to the report.
-- **Ownership overlap check (advisory):** cross-check each builder's reported files + `git diff --name-only HEAD` against the contracts' `Owns` globs. Flag in the report: a file matched by ≥2 contracts (overlap), a file written by a non-owner (boundary violation), or a changed file owned by no contract (unassigned). Advisory in Phase 2.
+- **Enforce ownership:** invoke `Skill("enforce-ownership")` — it reverts any file a builder changed outside its contract's `Owns` lane (boundary violations + strays), keeps in-lane work, flags overlapping ownership (P1), and records the result in the execution report. Auto-corrects, then continues to Verify & Fix.
 - Append a "Reuse audit summary" section to the report:
 
 ~~~
