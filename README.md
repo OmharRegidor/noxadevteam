@@ -64,6 +64,8 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 
 `/noxa-build` runs the pipeline:
 
+**Triage first** — every run is scored into a tier (**T0 solo · T1 pair · T2 squad · T3 full**) that right-sizes the steps below; anything touching auth/payments/infra is forced to at least T2. Tiers ≥ T1 also get **per-agent contracts** with exclusive file ownership so parallel builders never collide. (`triage-tiers`, `contract-authoring`)
+
 0. **UX Discovery** *(UI-facing features only)* — Gemini asks **who the target user is** (a hard gate), then writes `.noxa/<slug>/inputs/ux-directive.md` (target user + simplest journey + acceptance criteria) that Bryl plans around and Jazelei builds to. Backend-only features skip this step.
 1. **Pressure-test** *(non-trivial features)* — before investing in a full plan, a 4-lens panel (Omhar feasibility · Custodio security · Manny scope · Gemini UX) votes **GO / CAUTION / STOP** on the proposed approach. STOP pauses for you; CAUTION constraints become mandatory plan requirements. See `predict-pressure-test`.
 2. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists.
