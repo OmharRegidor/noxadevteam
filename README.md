@@ -192,6 +192,8 @@ commands/
   noxa-extend.md        # Brownfield pipeline: Map → Pressure-test → Plan → Execute → Verify & Fix + regression
   noxa-verify.md        # Verify & fix existing code (same loop, no build)
   noxadevteam.md        # Team coordinator (read-only review)
+  log.md                # Diwa: log a learning to your Obsidian vault (write)
+  recall.md             # Diwa: recall what you've logged about a topic (read-only)
   {name}.md             # Solo-review wrapper for each specialist
   agents/
     {name}.md           # Full persona definition for each specialist
@@ -204,6 +206,7 @@ skills/
   file-size-guard.md      # Post-write file-size guard
   playwright-e2e.md       # E2E spec authoring
   system-design-patterns.md  # Architecture decisions (Bryl)
+  knowledge-vault.md      # Diwa's Obsidian second-brain (log + recall)
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration
