@@ -64,6 +64,8 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `verify-and-fix-loop` | The core engine: detect → triage → fix → re-verify until GREEN (max 3 rounds) |
 | `noxa-memory` | Durable cross-run project memory (`.noxa/memory/codebase-map.md` + `decisions.md`) |
 | `predict-pressure-test` | Pre-plan 4-lens panel that votes GO / CAUTION / STOP on an approach |
+| `triage-tiers` | Score a request → tier T0–T3 (with risk override) that right-sizes the run |
+| `contract-authoring` | Per-builder contracts with disjoint exclusive file ownership, DONE-WHEN, DO-NOT, REPORT |
 | `code-reuse-auditor` | Search for existing reusable artifacts before writing new code |
 | `dead-code-detector` | Find/remove unused exports, imports, params, dead blocks after a write |
 | `file-size-guard` | Enforce file-size limits (500 warn / 1000 block) |
