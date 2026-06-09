@@ -1,7 +1,7 @@
 {
   "name": "noxadevteam",
   "description": "Noxa's Dev Team - 9 senior specialist personas for Claude Code. Spawns a coordinated multi-agent code review or run any specialist solo.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": {
     "name": "OmharRegidor",
     "url": "https://github.com/OmharRegidor"
@@ -20,6 +20,9 @@
     "security",
     "qa",
     "devops",
-    "ui-ux"
+    "ui-ux",
+    "obsidian",
+    "knowledge",
+    "notes"
   ]
 }
