@@ -131,6 +131,11 @@ When invoked from `/noxa-build` Phase 1, you are the technical planner.
 2. List the repo: run `git ls-files` (truncate output to the first ~50 entries when reviewing). Read `package.json`. Skim 2-3 representative existing source files to understand framework, design system, and existing patterns.
 3. Invoke `Skill("react-best-practices")`, `Skill("typescript-best-practices")`, and `Skill("react-performance")` so planning is stack-aware AND perf-aware.
 
+**If `.noxa/<slug>/inputs/prd.md` exists** (T3 runs), it is the source of scope + diagrams: align
+the plan's Scope & Non-goals with the PRD, and make the ERD / User Flow sections **reference** the
+PRD's diagrams (write "see `prd.md` Diagrams") instead of duplicating them. **Otherwise**, produce
+the ERD + User Flow inline using `Skill("diagram")`.
+
 ### Output structure — produce `.noxa/<slug>/plan.md` with EXACTLY this skeleton:
 
 ~~~markdown
