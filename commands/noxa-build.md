@@ -22,6 +22,7 @@ This file uses two numbering systems:
 
 Mapping:
 - STEP 0 Initialize  — pre-phase
+- STEP 0.25 Triage (`triage-tiers`) — score → tier T0–T3; right-sizes the run (pre-phase)
 - STEP 0.5 UX Discovery (Gemini) — UI-facing only; writes ux-directive.md (pre-phase)
 - STEP 0.75 Pressure-test (`predict-pressure-test`) — pre-plan GO/CAUTION/STOP gate (non-trivial features)
 - STEP 1 → **PHASE 1** Plan (Bryl)
@@ -63,10 +64,32 @@ runtime AND **fixes** what it finds, instead of halting and dumping reports.
 
 ---
 
+## STEP 0.25 — Triage (triage-tiers)
+
+Right-size the run before investing in it. Invoke `Skill("triage-tiers")` with the feature
+description and `.noxa/memory/codebase-map.md`. It writes `.noxa/<slug>/inputs/triage.md` with the
+**tier** (T0/T1/T2/T3) and the derived flags `run_ux`, `run_pressure_test`,
+`run_plan_and_checkpoint`, plus the `builders` and `review_lanes` for this run.
+
+Print one banner line and proceed (auto-pick + override):
+`🧭 Triage: <tier> (<name>) — <n files · domains · risk> → proceeding. Reply 'tier T<n>' to override.`
+If the user replies `tier T<n>` before the next gate, update `triage.md` and recompute the flags.
+
+The tier governs the rest of the pipeline:
+- **T0 (solo) → fast-path.** Skip STEP 0.5–4. Dispatch ONE specialist for the dominant domain
+  (frontend → Jazelei, backend → Omhar, otherwise Bryl) to implement the change inline against
+  `feature.md`. Then run a static check (`tsc --noEmit` / lint / build if the repo has them), show
+  `git diff --stat HEAD`, and go to STEP 5. No checkpoint.
+- **T1/T2/T3** continue below, with each optional step gated by the triage flags.
+
+---
+
 ## STEP 0.5 — UX Discovery (Gemini, Opus 4.8) — UI-facing features only
 
 The target-user-first discipline, run before planning, **only when the feature involves
 user-facing UI**.
+
+0. **Gate on tier.** Skip this entire step unless `run_ux` is true (tier ≥ T1 and UI-facing). T0 never reaches here.
 
 1. **Gate on UI-facing work.** Decide `is_ui_facing` from `$ARGUMENTS`:
    - UI-facing if it mentions a page / screen / component / form / flow / dashboard / view /
@@ -117,6 +140,7 @@ Catch a doomed approach **before** investing in a full plan. Skip for trivial ch
 tweak, single-prop change, config bump); run it whenever the feature adds a new flow, touches
 data/auth, or spans frontend + backend.
 
+0. **Gate on tier.** Run this step only if `run_pressure_test` (tier ≥ T2). Skip for T0/T1.
 1. Draft a 3–6 line **proposed approach** from `feature.md` + `.noxa/memory/codebase-map.md`
    (what to add, what to reuse, the data/route shape). This is a sketch, not a plan.
 2. Invoke `Skill("predict-pressure-test")` with `feature`, `approach`, and `context`
@@ -159,11 +183,17 @@ Agent({
 })
 ~~~
 
+For `tier ≥ T1`, Bryl also invokes `Skill("contract-authoring")` so `plan.md` ends with a
+`## Per-agent contracts` section (one disjoint-ownership contract per builder). The Execute step
+hands each builder its contract.
+
 Read `.noxa/<slug>/plan.md` after Bryl returns.
 
 ---
 
 ## STEP 2 — Checkpoint (the ONLY human gate)
+
+**Gate:** run only if `run_plan_and_checkpoint` (tier ≥ T1). T0 took the fast-path and never reaches here.
 
 Display to the user:
 - Plan summary (scope + count of components + count of backend tasks + test scenarios).
@@ -246,9 +276,13 @@ Agent({
 })
 ~~~
 
+Pass each builder its contract from `plan.md` (`## Per-agent contracts`) in its spawn prompt — its
+`Owns` set, DONE-WHEN, DO-NOT, and REPORT format. A builder must stay within its `Owns` files.
+
 After both return:
 - Write `.noxa/<slug>/execution-report.md` consolidating both Build reports (one section per agent).
 - Capture `git diff --stat HEAD` and append to the report.
+- **Ownership overlap check (advisory):** cross-check each builder's reported files + `git diff --name-only HEAD` against the contracts' `Owns` globs. Flag in the report: a file matched by ≥2 contracts (overlap), a file written by a non-owner (boundary violation), or a changed file owned by no contract (unassigned). Advisory in Phase 2 — Phase 3 replaces it with hard worktree isolation.
 
 **Halt condition:** if any agent returned a `file-size-guard` BLOCK that wasn't resolved -> display the report and halt before Phase 3.
 
@@ -266,6 +300,10 @@ Invoke the engine skill in the orchestrator session:
 ~~~
 Skill("verify-and-fix-loop")
 ~~~
+
+Select review lanes from triage's `review_lanes`: **T1** = light (Franco functional + static only);
+**T2** = Gemini · Franco · Custodio (the default below); **T3** = all reviewers with **security
+always** (Custodio), plus Manny (scope), Gab (if infra changed), Android (if mobile).
 
 Pass it:
 - `slug`  = `<slug>`
