@@ -64,7 +64,7 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 
 `/noxa-build` runs the pipeline:
 
-**Triage first** — every run is scored into a tier (**T0 solo · T1 pair · T2 squad · T3 full**) that right-sizes the steps below; anything touching auth/payments/infra is forced to at least T2. Tiers ≥ T1 also get **per-agent contracts** with exclusive file ownership so parallel builders never collide. (`triage-tiers`, `contract-authoring`)
+**Triage first** — every run is scored into a tier (**T0 solo · T1 pair · T2 squad · T3 full**) that right-sizes the steps below; anything touching auth/payments/infra is forced to at least T2. Tiers ≥ T1 also get **per-agent contracts** with exclusive file ownership, **enforced after the build** — any change a builder makes outside its lane is reverted. (`triage-tiers`, `contract-authoring`, `enforce-ownership`)
 
 **T3 features also get a PRD** — Manny writes a product spec (user stories + acceptance criteria, Mermaid diagrams, and prior art) before Bryl plans, via `write-prd` and `diagram`.
 
