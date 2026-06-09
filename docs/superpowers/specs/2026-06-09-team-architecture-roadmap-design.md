@@ -45,7 +45,47 @@ USER REQUEST
 
 ---
 
-## 2. Agent mapping — View A (duty roster by stage)
+## 2. How you use it — command surface
+
+The architecture is the **engine inside the commands you already run** — not a new command to
+learn. The four existing commands stay the same; their internals are upgraded. The only new
+commands are Diwa's `/log` and `/recall`.
+
+**Design decision:** keep the same four commands and upgrade their internals — **no new build
+command**. (Alternative considered and rejected: a separate `/noxa-ship` for the formal
+pipeline, which would fragment the command surface.)
+
+Which stages each command runs:
+
+| Stage | `/noxa-build` | `/noxa-extend` | `/noxa-verify` | `/noxadevteam` |
+|---|:--:|:--:|:--:|:--:|
+| 1 · Triage | ✅ | ✅ | light | — |
+| 2 · Contract | ✅ | ✅ | fix-contracts | — |
+| Wave 0 · Spec | ✅ | ✅ (map-first) | — | — |
+| Wave 1 · Build | ✅ | ✅ (strict reuse) | — | — |
+| 9-Gate | ✅ | ✅ | ✅ | — |
+| Wave 2 · Review | ✅ | ✅ | ✅ | ✅ **(this command *is* Wave 2)** |
+| 4 · Completion Mandate | ✅ | ✅ | ✅ | — |
+| Persistence | ✅ | ✅ | optional | — |
+
+In plain terms:
+- **`/noxa-build "X"`** — full pipeline, greenfield.
+- **`/noxa-extend "X"`** — full pipeline, brownfield (maps existing code first, strict reuse, regression sweep).
+- **`/noxa-verify`** — back half only: 9-gate + Wave 2 review + mandate; no build.
+- **`/noxadevteam`** — standalone **Wave 2** (parallel independent review), read-only.
+- **`/bryl`, `/omhar`, …** — solo specialist commands, unchanged.
+- **`/log`, `/recall`** — new (Diwa); Diwa also runs inside the pipeline (Wave 0 recall, mandate log).
+
+**Triage right-sizes the team (T0–T3)** so one command scales to the work — the user never
+picks the tier, Step 1 does:
+- **T0 · solo** — copy tweak / single-prop change → one agent, no waves.
+- **T1 · pair** — small feature → ~2 builders + gates.
+- **T2 · squad** — real feature, or anything touching auth/payments/infra (Custodio's risk override forces T2+) → ~3 builders + review.
+- **T3 · full** — big or cross-cutting → the full wave machine.
+
+---
+
+## 3. Agent mapping — View A (duty roster by stage)
 
 | Stage | On duty | Post & skill |
 |---|---|---|
@@ -58,7 +98,7 @@ USER REQUEST
 | **4 · Completion Mandate** (BLOCKS "done") | **Bryl** owns · **Diwa** | 1 `/simplify` · 2 `/code-review` · 3 `code-reuse-auditor` · 4 `dead-code-detector` · 5 **Diwa vault-learning**. Runs down to single-file fix; team is **not done until the mandate finishes**. Skill: new `completion-mandate` |
 | **Persistence** | **Bryl** · **Diwa** | decisions → **ADR** (`.noxa/memory/decisions.md` + Obsidian) · sessions → **session log** · learnings → **Diwa → Obsidian tags** |
 
-## 3. Agent mapping — View B (depth chart by agent)
+## 4. Agent mapping — View B (depth chart by agent)
 
 | Agent | Role(s) in the architecture | Skill-set (\* = new) |
 |---|---|---|
@@ -75,7 +115,7 @@ USER REQUEST
 
 ---
 
-## 4. Gaps (what does not exist yet)
+## 5. Gaps (what does not exist yet)
 
 - **New skills:** `triage-tiers`, `contract-authoring`, `write-prd`, `diagram`,
   `nine-gate-quality`, `completion-mandate`, and Diwa's `knowledge-vault` (log + recall).
@@ -88,7 +128,7 @@ USER REQUEST
   `react-best-practices`, `react-performance`, `typescript-best-practices`, `playwright-e2e`,
   `noxa-memory`.
 
-## 5. Persistence model
+## 6. Persistence model
 
 | What | Where | Owner |
 |---|---|---|
@@ -98,7 +138,7 @@ USER REQUEST
 
 ---
 
-## 6. Decomposition into phases
+## 7. Decomposition into phases
 
 Built in order; each plugs into the previous. **Diwa is the dependency leaf** (Wave 0 recall
 and the Completion Mandate both call it), so it ships first.
@@ -110,7 +150,7 @@ and the Completion Mandate both call it), so it ships first.
 | **3 · Waves 0/1/2** | `/noxa-build` restructured into the three waves; new `write-prd` (Manny) + `diagram` (Omhar/Gemini); exclusive-owner build; independent review wave | 2 | L |
 | **4 · 9-Gate + Mandate + Persistence** | `nine-gate-quality` (formal blocking gates + `/simplify` gate), `completion-mandate` (blocking), ADR + session + Diwa persistence wired in | 1, 3 | M |
 
-## 7. Deferred / open
+## 8. Deferred / open
 
 - **AI-review specialist** (Wave 2 `[AI?]`) — add when an AI feature lands.
 - Gate **7** is fixed as **e2e** (Playwright); coverage thresholds enforced inside unit/intg gates.
