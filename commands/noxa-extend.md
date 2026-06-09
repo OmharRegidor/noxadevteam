@@ -64,6 +64,22 @@ Mapping:
 
 ---
 
+## STEP 0.5 — Triage (triage-tiers)
+
+Right-size the run before mapping and planning. Invoke `Skill("triage-tiers")` with the feature
+description and `.noxa/memory/codebase-map.md` (the durable map loaded in STEP 0). It writes
+`.noxa/<slug>/inputs/triage.md` with the tier and the derived flags `run_pressure_test`,
+`run_plan_and_checkpoint`, plus `builders` and `review_lanes`. Print:
+`🧭 Triage: <tier> (<name>) — <n files · domains · risk> → proceeding. Reply 'tier T<n>' to override.`
+- **T0 (solo) → fast-path.** Dispatch ONE specialist (dominant domain) to implement inline using
+  `.noxa/memory/codebase-map.md` for context (strict reuse still applies); run a static check, show
+  `git diff --stat HEAD`, then go to STEP 7. Skip the per-run map, both gates, pressure-test, and
+  multi-agent review.
+- **T1/T2/T3** continue: the per-run Codebase Map + gates run as today, with the pressure-test
+  (`tier ≥ T2`) and review depth gated by tier.
+
+---
+
 ## STEP 1 — Phase 0: Codebase Map (Bryl, opus)
 
 Spawn Bryl as a subagent in **Codebase Mapping Mode**:
@@ -126,6 +142,8 @@ If **Approve**: continue to STEP 3.
 
 ## STEP 3 — Phase 1: Plan (Bryl, opus, extend-aware)
 
+**Gate:** run the pressure-test only if `run_pressure_test` (tier ≥ T2; from STEP 0.5 triage).
+
 **Pre-plan pressure-test (non-trivial features).** Before spawning Bryl, draft a 3–6 line
 proposed approach from the approved `codebase-map.md` (what to add, what to reuse, the
 data/route shape) and invoke `Skill("predict-pressure-test")` with `feature`, `approach`, and
@@ -173,6 +191,10 @@ Agent({
 ~~~
 
 After Bryl returns:
+
+For `tier ≥ T1`, `plan.md` ends with a `## Per-agent contracts` section — one disjoint-ownership
+contract per builder, honoring the codebase map's Protected files (never owned). Bryl produces it
+via `Skill("contract-authoring")` in his Planning mode.
 
 1. Read `.noxa/<slug>/plan.md`.
 2. Read `.noxa/<slug>/codebase-map.md` again and extract the "Protected files" list.
@@ -286,9 +308,13 @@ Agent({
 })
 ~~~
 
+Pass each builder its contract from `plan.md` (`## Per-agent contracts`) in its spawn prompt — its
+`Owns` set, DONE-WHEN, DO-NOT, and REPORT format. A builder must stay within its `Owns` files.
+
 After both return:
 - Write `.noxa/<slug>/execution-report.md` consolidating both Build reports.
 - Capture `git diff --stat HEAD` and append to the report.
+- **Ownership overlap check (advisory):** cross-check each builder's reported files + `git diff --name-only HEAD` against the contracts' `Owns` globs. Flag in the report: a file matched by ≥2 contracts (overlap), a file written by a non-owner (boundary violation), or a changed file owned by no contract (unassigned). Advisory in Phase 2.
 - Append a "Reuse audit summary" section to the report:
 
 ~~~
