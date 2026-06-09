@@ -148,6 +148,19 @@ Each solo command runs just that specialist against the target and reports findi
 - Each specialist has a detailed persona file under `commands/agents/` describing their traits, focus areas, key actions, boundaries, and deliverables.
 - Solo commands (`/jazelei`, `/omhar`, etc.) load the same persona file for a focused one-agent review.
 
+### Diwa — your knowledge keeper (Obsidian)
+
+Diwa logs what you learn straight into your Obsidian vault. `/log "<knowledge>"` auto-classifies it
+(**Dev** vs **Life**), lightly polishes it, and files it as a note in `Learnings/` — creating a new
+note or appending to the existing related one (no duplicates). `/recall "<topic>"` searches the
+vault and tells you what you've already logged, with `[[links]]`. The vault is found automatically
+(Obsidian's own config) or set explicitly via `NOXA_OBSIDIAN_VAULT`.
+
+~~~
+/log "finer espresso grind = slower, more bitter extraction"
+/recall "espresso"
+~~~
+
 ### Memory, privacy & guarantees
 
 - **Project memory** — the team keeps a durable map of your repo in `.noxa/memory/` (stack,
