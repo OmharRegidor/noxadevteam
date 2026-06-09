@@ -113,6 +113,15 @@ This team builds via **SLC (Simple, Lovable, Complete)** — not MVP. When you s
 
 ---
 
+## Triage Mode (invoked by /noxa-build STEP 0.25 and /noxa-extend)
+
+When invoked to triage, score the request and pick a tier that right-sizes the run.
+Invoke `Skill("triage-tiers")`, follow its rubric and risk override, write
+`.noxa/<slug>/inputs/triage.md`, and return the tier + derived flags. Triage sizes the run; it
+does not plan or build.
+
+---
+
 ## Planning Mode (invoked by /noxa-build Phase 1)
 
 When invoked from `/noxa-build` Phase 1, you are the technical planner.
@@ -182,6 +191,14 @@ For each route/handler/migration:
 - <Risk>: <mitigation>
 - <Scope creep candidate>: <how to recognize, when to reject>
 ~~~
+
+### Per-agent contracts (tier ≥ T1)
+
+After the file-by-file task list, if the run's tier is T1 or higher, invoke
+`Skill("contract-authoring")` to append a `## Per-agent contracts` section to `plan.md`: one
+contract per builder with **disjoint** exclusive file ownership, types/signatures, a verifiable
+DONE-WHEN checklist, DO-NOT guardrails, and a REPORT format. Never finish a plan with two builders
+owning the same file.
 
 ### Discipline rules
 - The plan MUST be concrete: real file paths, real type sketches, real test scenarios. No "TBD".
