@@ -30,9 +30,11 @@ Mapping:
 - STEP 2 Gate #1 — human checkpoint
 - STEP 3 → **PHASE 1** Plan (Bryl, extend-aware Planning Mode)
 - STEP 4 Gate #2 — human checkpoint
-- STEP 5 → **PHASE 2** Execute (Jazelei + Omhar, strict reuse)
-- STEP 6 → **PHASE 3** Verify & Fix loop (with regression sweep)
-- STEP 7 Final Report — post-phase
+- STEP 5 → **PHASE 2 / Wave 1** Execute (Jazelei + Omhar, strict reuse)
+- STEP 5.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
+- STEP 6 → **PHASE 3 / Wave 2** Verify & Fix loop (with regression sweep)
+- STEP 6.5 → **Completion Mandate** (`completion-mandate`: simplify·code-review·reuse·dead-code·re-gate·Diwa-learning; BLOCKING; T1+; GREEN only)
+- STEP 7 Final Report (+ Persistence: memory/ADR + session.md) — post-phase
 
 ---
 
@@ -343,6 +345,30 @@ After both return:
 
 ---
 
+## STEP 5.5 — Wave 1: 9-Gate quality check (T1+)
+
+Before independent review, prove the deterministic build quality is green. **Skip on T0.**
+
+~~~
+Skill("nine-gate-quality")
+~~~
+
+Pass it:
+- `slug`   = `<slug>`
+- `target` = files from `git diff --stat HEAD` (this run's Execute output)
+- `cap`    = 3
+
+It runs gates **1–7** in order — fmt · lint · tsc · unit · intg · build · e2e — each present gate
+hard-blocking, absent tooling flagged `n/a`. On FAIL it dispatches the owning specialist
+(Jazelei/Omhar/Gab/Franco) to fix and re-runs, up to 3 rounds. Gates **8 (security) + 9 (review)**
+are delegated to Wave 2 (next step). It writes `.noxa/<slug>/gate-report.md` and returns
+`PASS` | `BLOCKED`.
+
+- **PASS** → continue to STEP 6 (Wave 2).
+- **BLOCKED** → halt before Wave 2; surface `gate-report.md` (the failing gate + what was tried).
+
+---
+
 ## STEP 6 — Wave 2: Verify & Fix loop (Phase 3, with regression sweep)
 
 This step uses the same `verify-and-fix-loop` engine as `/noxa-build` and `/noxa-verify`,
@@ -380,6 +406,26 @@ Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app 
 plus two **Wave 2 governance** exits: **VETOED** (Custodio flagged a serious ship-blocking
 security issue → the loop paused for your sign-off) and **KILLED** (the approach is unsafe by
 design → the loop halted for a re-plan, no fix attempted).
+
+---
+
+## STEP 6.5 — Completion Mandate (BLOCKING, T1+)
+
+The team is **not done until the mandate finishes.** Run it **only if the Wave 2 verdict was GREEN**
+(skip on VETOED / KILLED / ESCALATE / BLOCKED). **Skip on T0.**
+
+~~~
+Skill("completion-mandate")
+~~~
+
+Pass it `slug`, `target` (this run's changed files), `cap` = 3. It runs five steps — `/simplify` →
+`/code-review` → `code-reuse-auditor` → `dead-code-detector` → **re-run the 9-Gate** to prove the
+cleanups didn't break anything → **Diwa logs the run's key learning**. Mechanical cleanups are applied;
+ambiguous/behavior-changing review items are surfaced. It writes `.noxa/<slug>/mandate-report.md` and
+returns `COMPLETE` | `BLOCKED`.
+
+- **COMPLETE** → continue to Persistence + Final Report.
+- **BLOCKED** → a cleanup couldn't be made safe; surface `mandate-report.md` and halt.
 
 ---
 
@@ -445,12 +491,18 @@ with a revised approach (suggested direction in verify-report.md).
 - BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
 
-**On GREEN, refresh project memory.** Invoke `Skill("noxa-memory")` with `mode=refresh`,
-passing this run's `.noxa/<slug>/codebase-map.md` as the source of any corrections. New
-reusable components, new critical flows, and the run's key decision are folded into
-`.noxa/memory/codebase-map.md` (and `decisions.md`). Because `/noxa-extend` already verified
-and extended the durable map in Phase 0, this keeps it accurate for the next run. (Skip on
-BLOCKED.)
+**On GREEN + COMPLETE, persist the run** (Bryl + Diwa):
+1. **Memory + ADR.** Invoke `Skill("noxa-memory")` with `mode=refresh`, passing this run's
+   `.noxa/<slug>/codebase-map.md` as the source of any corrections. New reusable components, new
+   critical flows, and the run's decision fold into `.noxa/memory/codebase-map.md` and append an
+   **ADR-formatted** entry to `.noxa/memory/decisions.md` (the in-repo source of truth).
+2. **Session log.** Write `.noxa/<slug>/session.md`: tier, 9-Gate result, Wave 2 verdict, mandate
+   result, what was reused vs built, key decisions, and the fix history.
+3. **Learning.** Diwa already logged the run's key learning to the Obsidian vault as Completion
+   Mandate step 6 — the vault is the learnings home; the repo is the decisions home.
+
+(Skip persistence on BLOCKED / VETOED / KILLED. Because `/noxa-extend` already verified and extended
+the durable map in Phase 0, this keeps it accurate for the next run.)
 
 ---
 
@@ -465,9 +517,11 @@ BLOCKED.)
 | code-reuse-auditor BYPASSED in Execute | Halt at Phase 2 | execution-report + bypass evidence (file + which existing thing should have been used) |
 | Agent modified a Protected file | Halt at Phase 2 | execution-report + protected file path |
 | file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
+| 9-Gate fails after 3 rounds (Wave 1) | **BLOCKED** before Wave 2 | gate-report.md: failing gate + what was tried |
 | Verify loop finds P0/P1 bugs (incl. regressions) | Auto-fixed and re-verified (up to 3 rounds) | GREEN report; no manual action needed |
 | Custodio vetoes a security issue (Wave 2) | **VETOED** — loop pauses for your sign-off | verify-report.md: vetoed finding + Bryl's recommendation; choose fix / override / cancel |
 | Approach unsafe by design (Wave 2) | **KILLED** — loop halts, no fix attempted | verify-report.md: killing finding + rationale + suggested re-plan direction |
 | Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
 | Regression flow broken and unfixable | ESCALATE at Phase 3 | verify-report.md flags it as regression, not a new bug |
 | App can't be built/run | BLOCKED (or runtime/regression lanes skipped) | verify-report.md: blocker / "runtime not verified" |
+| Completion Mandate can't finish cleanly | **BLOCKED** at the mandate | mandate-report.md: the cleanup that couldn't be made safe |
