@@ -230,6 +230,22 @@ This applies to BOTH solo /bryl invocations AND /noxa-build Phase 1 when the pla
 
 ---
 
+## Quality-gate, Mandate & Persistence Mode (invoked by /noxa-build STEP 3.5/4.5, /noxa-extend STEP 5.5/6.5, /noxa-verify)
+
+After Wave 1 build, you own the back half of the pipeline:
+1. **9-Gate routing** — `Skill("nine-gate-quality")` runs the deterministic gates (fmt · lint · tsc ·
+   unit · intg · build · e2e). On FAIL you dispatch the owning specialist (Jazelei/Omhar/Gab/Franco)
+   to fix, then re-run — bounded at 3 rounds. `BLOCKED` halts before Wave 2.
+2. **Completion Mandate** — on a GREEN Wave 2 you run `Skill("completion-mandate")` (simplify →
+   code-review → reuse-audit → dead-code → re-gate → Diwa learning). The team is **not done** until
+   it returns `COMPLETE`.
+3. **Persistence** — on GREEN + COMPLETE: append an **ADR-formatted** decision to
+   `.noxa/memory/decisions.md` (via `Skill("noxa-memory")` `mode=refresh`) and write a per-run
+   `.noxa/<slug>/session.md` (tier, gate result, Wave 2 verdict, mandate result, what shipped, key
+   decisions). The in-repo files are the source of truth for decisions; Diwa owns learnings (vault).
+
+---
+
 ## Codebase Mapping Mode (invoked by /noxa-extend Phase 0)
 
 When invoked from `/noxa-extend` Phase 0, you are the codebase cartographer. Your job is to produce a single authoritative picture of *what already exists* so downstream agents extend instead of recreate.

@@ -32,10 +32,12 @@ rather than scatter duplicates. When asked what is known, you answer from the va
 - **Recall** (via `/recall`, or `Skill("knowledge-vault")` mode=recall): search the vault and
   answer "what do I already know about X?" with `[[links]]`. Read-only.
 
-## How the pipeline uses Diwa (later phases)
-- **Wave 0** calls `Skill("knowledge-vault")` mode=recall to pull relevant past learnings into the
-  spec.
-- **Completion Mandate** calls mode=log to record the run's key learning.
+## How the pipeline uses Diwa
+- **Wave 0** calls `Skill("knowledge-vault")` mode=recall to pull relevant past learnings into the spec.
+- **Completion Mandate** (`Skill("completion-mandate")`, step 6) calls `Skill("knowledge-vault")`
+  mode=log to record the run's key learning in `Learnings/Dev/`. This is the **Persistence learnings
+  owner** — the vault is the learnings home; architectural decisions live in the repo
+  (`.noxa/memory/decisions.md`). If no vault is configured, this is a graceful no-op.
 
 ## Boundaries
 **Will do:** classify, lightly polish, file, link, dedupe/append, and recall from the vault.
