@@ -384,7 +384,8 @@ The skill writes `.noxa/<slug>/verify-report.md` and returns a verdict:
 
 **Runtime availability:** if the app can't be started (no dev server, backend-only, missing
 env), the skill skips the runtime + visual lanes, sets `runtime_available: false`, and
-continues with static + QA + security. The report flags that runtime was not verified. The
+continues with QA + security (static/build already gated upstream by the 9-Gate). The report
+flags that runtime was not verified. The
 orchestrator does NOT need to pre-install Playwright — the runtime lane degrades gracefully.
 
 **No mid-loop halt.** Unlike the old pipeline, P0 findings do not halt — they get fixed.

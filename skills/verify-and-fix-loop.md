@@ -186,8 +186,9 @@ each state — **initial / loading / empty / error / success** — at widths **3
 
 **Graceful fallback (do NOT hard-fail):** if step 1 or 2 fails (no dev server, backend-only
 feature, missing env/secrets, port conflict), set `runtime_available: false` with a recorded
-`reason`, **skip the runtime + visual lanes**, and continue with static + QA + security.
-The final report must state clearly that runtime was not verified.
+`reason`, **skip the runtime + visual lanes**, and continue with QA + security (static/build
+quality was already gated upstream by the 9-Gate). The final report must state clearly that
+runtime was not verified.
 
 ### ② TRIAGE — Bryl
 

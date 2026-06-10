@@ -398,8 +398,8 @@ The skill writes `.noxa/<slug>/verify-report.md` and returns:
 `GREEN` | `VETOED` | `KILLED` | `ESCALATE` | `BLOCKED`.
 
 **Runtime availability:** same graceful fallback as other commands — if the app can't be
-started, regression sweep is skipped, the report flags it, and the static + QA + security
-lanes still run.
+started, regression sweep is skipped, the report flags it, and the QA + security lanes still
+run (static/build already gated upstream by the 9-Gate).
 
 **No mid-loop halt:** P0/P1 findings (including regressions) are auto-fixed across rounds.
 Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app won't build) —
