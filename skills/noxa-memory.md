@@ -57,14 +57,17 @@ current `git rev-parse --short HEAD` so refreshes know the baseline.
 3. Update **only the affected sections** — add new reusable components, new flows, new env
    vars, changed conventions. Do not rewrite untouched sections.
 4. Update the header rev to the new `HEAD`.
-5. Append one entry to `.noxa/memory/decisions.md`:
+5. Append one **ADR-formatted** entry to `.noxa/memory/decisions.md`:
    ```
-   ## <YYYY-MM-DD> — <slug>
-   - Decision: <the key architectural/scope decision made this run>
-   - Why: <one line>
-   - Affected: <files/areas>
+   ## ADR-<NNN> — <title>   (<YYYY-MM-DD>, <slug>)
+   - **Context:** <what forced a decision this run>
+   - **Decision:** <the architectural/scope decision made>
+   - **Consequences:** <trade-off / what it affects>
    ```
-   Keep entries short. This log is how the team remembers *why* the code looks the way it does.
+   `<NNN>` is the next sequential number (zero-padded, e.g. `001`). Keep entries short. This is the
+   in-repo **source of truth** for architectural decisions (Phase 4 persistence); Diwa logs the run's
+   *learning* to the Obsidian vault separately (the vault is the learnings home; the repo is the
+   decisions home).
 
 ## How the pipelines use it
 
