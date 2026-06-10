@@ -82,6 +82,7 @@ That last phase is the difference. Instead of reviewing the diff and halting, th
 - **Fixes** — Jazelei (frontend) ∥ Omhar (backend) apply minimal targeted fixes, then the loop re-verifies. Repeats up to 3 rounds.
 - **Delivers GREEN** — or, if a bug resists 3 rounds, **escalates** with a precise report of what's left and what was tried each round.
 - **Governs security (Wave 2)** — the review pass is **Wave 2 — Independent Review**. Most security findings are auto-fixed like any bug, but Custodio can **VETO** a serious ship-blocking issue (RLS off, service key in client, no rate limiting, unauthenticated admin route) so it pauses for your explicit sign-off instead of being silently patched, or **KILL** an approach that's unsafe by design so the loop halts for a re-plan. Bryl decides uphold vs. override; the loop's verdicts are `GREEN | VETOED | KILLED | ESCALATE | BLOCKED`.
+- **Gates before review, cleans before ship (Waves 1→2→Mandate)** — after Build, a deterministic **9-Gate** (fmt·lint·tsc·unit·intg·build·e2e) must pass before Wave 2 runs (present gates hard-block; absent tooling is skipped). After a GREEN Wave 2, a blocking **Completion Mandate** runs `/simplify`, `/code-review`, reuse-audit, and dead-code removal, then **re-runs the 9-Gate** to prove the cleanups are safe and has Diwa log the run's learning. Finally the run **persists**: an ADR entry in `.noxa/memory/decisions.md` + a per-run `session.md`.
 
 Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.json` are gitignored (`.noxa/*/artifacts/`); the `.md` reports — including `verify-report.md` — are committed.
 
@@ -203,8 +204,10 @@ commands/
   agents/
     {name}.md           # Full persona definition for each specialist
 skills/
-  verify-and-fix-loop.md  # The closed-loop QA engine (detect → fix → re-verify)
-  noxa-memory.md          # Durable cross-run project memory
+  nine-gate-quality.md    # Wave 1 deterministic gate (fmt·lint·tsc·unit·intg·build·e2e)
+  completion-mandate.md   # Blocking finish: simplify · code-review · reuse · dead-code · re-gate · learn
+  verify-and-fix-loop.md  # Wave 2 judgment review engine (detect → fix → re-verify)
+  noxa-memory.md          # Durable cross-run project memory (+ ADR decisions log)
   predict-pressure-test.md # Pre-plan GO/CAUTION/STOP panel
   code-reuse-auditor.md   # Pre-write dedup check
   dead-code-detector.md   # Post-write dead-code scan

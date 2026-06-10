@@ -67,6 +67,8 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `triage-tiers` | Score a request → tier T0–T3 (with risk override) that right-sizes the run |
 | `contract-authoring` | Per-builder contracts with disjoint exclusive file ownership, DONE-WHEN, DO-NOT, REPORT |
 | `enforce-ownership` | After Wave 1, revert any file a builder changed outside its contract's Owns lane (hard ownership) |
+| `nine-gate-quality` | Wave 1 deterministic gate (fmt·lint·tsc·unit·intg·build·e2e); present gates hard-block, absent tooling skips; FAIL → fix → re-run (cap 3); gates 8–9 → Wave 2. PASS/BLOCKED |
+| `completion-mandate` | Blocking finish on GREEN: /simplify · /code-review · reuse-audit · dead-code · re-gate · Diwa learning. COMPLETE/BLOCKED |
 | `write-prd` | Manny's spec-driven PRD (stories + acceptance criteria, scope, diagrams, prior art) — Wave 0, T3 |
 | `diagram` | Author focused Mermaid diagrams (flow / sequence / ERD) — used in the PRD and inline plans |
 | `code-reuse-auditor` | Search for existing reusable artifacts before writing new code |
