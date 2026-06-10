@@ -53,7 +53,25 @@ The verify lanes need to know what "correct" means.
 
 ---
 
-## STEP 2 — Verify & Fix loop
+## STEP 1.5 — 9-Gate quality check
+
+Before the judgment loop, prove the deterministic build quality is green.
+
+~~~
+Skill("nine-gate-quality")
+~~~
+
+Pass it `slug`, `target` (the resolved files/diff from STEP 0), `cap` = 3. It runs gates 1–7
+(fmt · lint · tsc · unit · intg · build · e2e) — present gates hard-block, absent tooling is flagged
+`n/a`; gates 8–9 (security, review) are Wave 2's job. On FAIL it dispatches the owner to fix and
+re-runs (cap 3). It writes `.noxa/<slug>/gate-report.md` and returns `PASS` | `BLOCKED`.
+
+- **PASS** → continue to STEP 2 (Wave 2 loop).
+- **BLOCKED** → halt; surface `gate-report.md`.
+
+---
+
+## STEP 2 — Wave 2: Verify & Fix loop
 
 Invoke `Skill("verify-and-fix-loop")` with:
 - `slug` = `<slug>`
@@ -66,7 +84,23 @@ Invoke `Skill("verify-and-fix-loop")` with:
 
 Let the skill run its full loop (detect → triage → fix → re-verify). It writes
 `.noxa/<slug>/artifacts/findings.json`, screenshots under `.noxa/<slug>/artifacts/screens/`,
-and `.noxa/<slug>/verify-report.md`, and returns a verdict (`GREEN | ESCALATE | BLOCKED`).
+and `.noxa/<slug>/verify-report.md`, and returns a verdict
+(`GREEN | VETOED | KILLED | ESCALATE | BLOCKED`). On **VETOED** the loop paused for your sign-off;
+on **KILLED** the approach was rejected as unsafe by design.
+
+---
+
+## STEP 2.5 — Completion Mandate (on GREEN)
+
+Run **only if the Wave 2 verdict was GREEN** (skip on VETOED / KILLED / ESCALATE / BLOCKED).
+
+~~~
+Skill("completion-mandate")
+~~~
+
+Pass it `slug`, `target`, `cap` = 3. It runs `/simplify` → `/code-review` → `code-reuse-auditor` →
+`dead-code-detector` → re-run the 9-Gate → Diwa logs the run's key learning, and writes
+`.noxa/<slug>/mandate-report.md` (`COMPLETE` | `BLOCKED`). On `BLOCKED`, surface the report and halt.
 
 ---
 
@@ -75,11 +109,11 @@ and `.noxa/<slug>/verify-report.md`, and returns a verdict (`GREEN | ESCALATE | 
 Read `.noxa/<slug>/verify-report.md` and display:
 
 ~~~
-# /noxa-verify: <slug> — <GREEN ✓ | ESCALATE ⚠ | BLOCKED ✗>
+# /noxa-verify: <slug> — <GREEN ✓ | VETOED ⛔ | KILLED ☠ | ESCALATE ⚠ | BLOCKED ✗>
 
 ## Outcome
-**Verdict:** GREEN | ESCALATE | BLOCKED   ·   **Rounds:** <n>/3
-**Runtime verified:** yes | no (<reason>)
+**Verdict:** GREEN | VETOED | KILLED | ESCALATE | BLOCKED   ·   **Rounds:** <n>/3
+**9-Gate:** PASS | BLOCKED   ·   **Mandate:** COMPLETE | n/a   ·   **Runtime verified:** yes | no (<reason>)
 
 ## What the team fixed
 [bullet list from verify-report.md — each F-id, location, what was wrong, fix applied]
@@ -96,9 +130,15 @@ Read `.noxa/<slug>/verify-report.md` and display:
 
 ## Suggested next step
 - GREEN:    review the diff, then commit
+- VETOED:   resolve the security veto (fix / override with rationale / cancel), then re-run /noxa-verify
+- KILLED:   approach rejected as unsafe — revise the approach (see verify-report.md), then re-run
 - ESCALATE: address the remaining items (or re-run /noxa-verify after manual changes)
-- BLOCKED:  see verify-report.md — the app couldn't be built/run
+- BLOCKED:  see gate-report.md / verify-report.md — a gate failed or the app couldn't be built/run
 ~~~
+
+**On GREEN + COMPLETE, persist the run** (optional for verify): append an ADR-formatted entry via
+`Skill("noxa-memory")` `mode=refresh` and write `.noxa/<slug>/session.md`. Diwa logged the key
+learning in the mandate. Skip on any non-GREEN verdict.
 
 ---
 
