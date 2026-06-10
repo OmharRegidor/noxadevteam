@@ -29,8 +29,10 @@ Mapping:
 - STEP 1 → **PHASE 1** Plan (Bryl)
 - STEP 2 Checkpoint  — gate, not a phase
 - STEP 3 → **PHASE 2 / Wave 1** Build — exclusive owners, enforced (Jazelei + Omhar)
-- STEP 4 → **PHASE 3** Verify & Fix loop (`verify-and-fix-loop` skill: detect → fix → re-verify, max 3 rounds)
-- STEP 5 Final Report — post-phase
+- STEP 3.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
+- STEP 4 → **PHASE 3 / Wave 2** Verify & Fix loop (`verify-and-fix-loop` skill: detect → fix → re-verify, max 3 rounds)
+- STEP 4.5 → **Completion Mandate** (`completion-mandate`: simplify·code-review·reuse·dead-code·re-gate·Diwa-learning; BLOCKING; T1+; GREEN only)
+- STEP 5 Final Report (+ Persistence: memory/ADR + session.md) — post-phase
 
 The old "Review" (Phase 3) and "Test" (Phase 4) stages are now subsumed by the Verify &
 Fix loop: it runs the same review lanes (Custodio/Franco/Gemini) AND drives the app at
@@ -314,6 +316,30 @@ After both return:
 
 ---
 
+## STEP 3.5 — Wave 1: 9-Gate quality check (T1+)
+
+Before independent review, prove the deterministic build quality is green. **Skip on T0.**
+
+~~~
+Skill("nine-gate-quality")
+~~~
+
+Pass it:
+- `slug`   = `<slug>`
+- `target` = files from `git diff --stat HEAD` (this run's Execute output)
+- `cap`    = 3
+
+It runs gates **1–7** in order — fmt · lint · tsc · unit · intg · build · e2e — each present gate
+hard-blocking, absent tooling flagged `n/a`. On FAIL it dispatches the owning specialist
+(Jazelei/Omhar/Gab/Franco) to fix and re-runs, up to 3 rounds. Gates **8 (security) + 9 (review)**
+are delegated to Wave 2 (next step). It writes `.noxa/<slug>/gate-report.md` and returns
+`PASS` | `BLOCKED`.
+
+- **PASS** → continue to STEP 4 (Wave 2).
+- **BLOCKED** → halt before Wave 2; surface `gate-report.md` (the failing gate + what was tried).
+
+---
+
 ## STEP 4 — Wave 2: Verify & Fix loop (PHASE 3)
 
 This single step **replaces the old Review + Test phases.** Instead of reviewing the diff
@@ -369,6 +395,26 @@ ship-blocking security issue → the loop paused for your explicit sign-off) and
 
 ---
 
+## STEP 4.5 — Completion Mandate (BLOCKING, T1+)
+
+The team is **not done until the mandate finishes.** Run it **only if the Wave 2 verdict was GREEN**
+(skip on VETOED / KILLED / ESCALATE / BLOCKED — there's nothing to finish cleanly). **Skip on T0.**
+
+~~~
+Skill("completion-mandate")
+~~~
+
+Pass it `slug`, `target` (this run's changed files), `cap` = 3. It runs five steps — `/simplify` →
+`/code-review` → `code-reuse-auditor` → `dead-code-detector` → **re-run the 9-Gate** to prove the
+cleanups didn't break anything → **Diwa logs the run's key learning**. Mechanical cleanups are applied;
+ambiguous/behavior-changing review items are surfaced. It writes `.noxa/<slug>/mandate-report.md` and
+returns `COMPLETE` | `BLOCKED`.
+
+- **COMPLETE** → continue to Persistence + Final Report.
+- **BLOCKED** → a cleanup couldn't be made safe; surface `mandate-report.md` and halt.
+
+---
+
 ## STEP 5 — Final report
 
 Read all artifacts:
@@ -421,11 +467,17 @@ with a revised approach (suggested direction in verify-report.md).
 - BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
 
-**On GREEN, refresh project memory.** Invoke `Skill("noxa-memory")` with `mode=refresh`
-so the new components, flows, env vars, and the key decision from this run are folded into
-`.noxa/memory/codebase-map.md` and appended to `.noxa/memory/decisions.md`. The next build
-starts from this updated map instead of re-learning the repo. (Skip on BLOCKED — nothing
-durable was produced.)
+**On GREEN + COMPLETE, persist the run** (Bryl + Diwa):
+1. **Memory + ADR.** Invoke `Skill("noxa-memory")` with `mode=refresh` — folds new components,
+   flows, and env vars into `.noxa/memory/codebase-map.md` and appends an **ADR-formatted** entry to
+   `.noxa/memory/decisions.md` (the in-repo source of truth for architectural decisions).
+2. **Session log.** Write `.noxa/<slug>/session.md`: tier, 9-Gate result, Wave 2 verdict, mandate
+   result, what was built, key decisions, and the fix history (a per-run record).
+3. **Learning.** Diwa already logged the run's key learning to the Obsidian vault as Completion
+   Mandate step 6 — the vault is the learnings home; the repo is the decisions home.
+
+(Skip persistence on BLOCKED / VETOED / KILLED — nothing durable shipped. The next build starts from
+the updated map instead of re-learning the repo.)
 
 ---
 
@@ -436,11 +488,13 @@ durable was produced.)
 | Bryl can't produce plan.md | Halt at Phase 1 | Bryl's error + raw context |
 | User chooses REVISE 3 times | Pause at Step 2 | "Continue or cancel?" |
 | file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
+| 9-Gate fails after 3 rounds (Wave 1) | **BLOCKED** before Wave 2 | gate-report.md: failing gate + what was tried |
 | Verify loop finds P0/P1 bugs | **Auto-fixed and re-verified** (up to 3 rounds) | GREEN report; no manual action needed |
 | Custodio vetoes a security issue (Wave 2) | **VETOED** — loop pauses for your sign-off | verify-report.md: vetoed finding + Bryl's recommendation; choose fix / override / cancel |
 | Approach unsafe by design (Wave 2) | **KILLED** — loop halts, no fix attempted | verify-report.md: killing finding + rationale + suggested re-plan direction |
 | Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
 | App can't be built/run | BLOCKED (or runtime lane skipped) | verify-report.md: blocker / "runtime not verified" |
+| Completion Mandate can't finish cleanly | **BLOCKED** at the mandate | mandate-report.md: the cleanup that couldn't be made safe |
 
 Phase 3 (Verify & Fix) **auto-fixes** what it finds and only hands the user a feature that
 is GREEN — or an ESCALATE report with a precise, attempted-fix history when a bug resists 3
