@@ -343,7 +343,7 @@ After both return:
 
 ---
 
-## STEP 6 — Phase 3: Verify & Fix loop (with regression sweep)
+## STEP 6 — Wave 2: Verify & Fix loop (Phase 3, with regression sweep)
 
 This step uses the same `verify-and-fix-loop` engine as `/noxa-build` and `/noxa-verify`,
 plus the `regression_flows` parameter so Franco drives existing critical flows in
@@ -369,14 +369,17 @@ Any regression finding has automatic P1-minimum severity. Gate requires zero ope
 regression findings.
 
 The skill writes `.noxa/<slug>/verify-report.md` and returns:
-`GREEN` | `ESCALATE` | `BLOCKED`.
+`GREEN` | `VETOED` | `KILLED` | `ESCALATE` | `BLOCKED`.
 
 **Runtime availability:** same graceful fallback as other commands — if the app can't be
 started, regression sweep is skipped, the report flags it, and the static + QA + security
 lanes still run.
 
 **No mid-loop halt:** P0/P1 findings (including regressions) are auto-fixed across rounds.
-Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app won't build).
+Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app won't build) —
+plus two **Wave 2 governance** exits: **VETOED** (Custodio flagged a serious ship-blocking
+security issue → the loop paused for your sign-off) and **KILLED** (the approach is unsafe by
+design → the loop halted for a re-plan, no fix attempted).
 
 ---
 
@@ -394,7 +397,7 @@ Display to the user:
 # /noxa-extend: <slug> — Complete
 
 ## Outcome
-**Verdict:** GREEN ✓ | ESCALATE ⚠ | BLOCKED ✗   ·   **Verify rounds:** <n>/3
+**Verdict:** GREEN ✓ | VETOED ⛔ | KILLED ☠ | ESCALATE ⚠ | BLOCKED ✗   ·   **Verify rounds:** <n>/3
 **Runtime verified:** yes | no (<reason>)
 **Regression sweep:** passed | <N> flows broken | not run (<reason>)
 
@@ -415,6 +418,12 @@ Display to the user:
 ## Still needs you (ESCALATE only)
 [remaining P0/P1 with file:line + suggested fix + what was tried each round]
 
+## Security governance (VETOED / KILLED only)
+[VETOED] Custodio vetoed a ship-blocking security issue — <finding + file:line>. Bryl's
+recommendation: <…>. Ship is blocked pending your decision (fix / accept-risk override / cancel).
+[KILLED] The approach is unsafe by design — <killing finding + rationale>. Re-run /noxa-extend
+with a revised approach (suggested direction in verify-report.md).
+
 ## Phase artifacts (in .noxa/<slug>/)
 - codebase-map.md      — Bryl's read of the existing codebase
 - plan.md              — Approved extension plan
@@ -430,6 +439,8 @@ Display to the user:
 
 ## Suggested next step
 - GREEN:    review the diff, then commit + ship
+- VETOED:   resolve the security veto (fix it, override with rationale, or cancel), then re-run /noxa-verify <slug>
+- KILLED:   the approach was rejected as unsafe — re-run /noxa-extend with the revised approach in verify-report.md
 - ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>
 - BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
@@ -455,6 +466,8 @@ BLOCKED.)
 | Agent modified a Protected file | Halt at Phase 2 | execution-report + protected file path |
 | file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
 | Verify loop finds P0/P1 bugs (incl. regressions) | Auto-fixed and re-verified (up to 3 rounds) | GREEN report; no manual action needed |
+| Custodio vetoes a security issue (Wave 2) | **VETOED** — loop pauses for your sign-off | verify-report.md: vetoed finding + Bryl's recommendation; choose fix / override / cancel |
+| Approach unsafe by design (Wave 2) | **KILLED** — loop halts, no fix attempted | verify-report.md: killing finding + rationale + suggested re-plan direction |
 | Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
 | Regression flow broken and unfixable | ESCALATE at Phase 3 | verify-report.md flags it as regression, not a new bug |
 | App can't be built/run | BLOCKED (or runtime/regression lanes skipped) | verify-report.md: blocker / "runtime not verified" |
