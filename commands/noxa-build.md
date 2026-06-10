@@ -314,7 +314,7 @@ After both return:
 
 ---
 
-## STEP 4 — Verify & Fix loop (PHASE 3)
+## STEP 4 — Wave 2: Verify & Fix loop (PHASE 3)
 
 This single step **replaces the old Review + Test phases.** Instead of reviewing the diff
 and halting on findings, the team detects bugs (static + runtime + visual + functional +
@@ -354,7 +354,7 @@ The skill runs the full loop and owns the mechanics (see `skills/verify-and-fix-
    Fix Mode passes, update `findings.json`, then the loop re-verifies. Max 3 rounds.
 
 The skill writes `.noxa/<slug>/verify-report.md` and returns a verdict:
-`GREEN` | `ESCALATE` | `BLOCKED`.
+`GREEN` | `VETOED` | `KILLED` | `ESCALATE` | `BLOCKED`.
 
 **Runtime availability:** if the app can't be started (no dev server, backend-only, missing
 env), the skill skips the runtime + visual lanes, sets `runtime_available: false`, and
@@ -362,8 +362,10 @@ continues with static + QA + security. The report flags that runtime was not ver
 orchestrator does NOT need to pre-install Playwright — the runtime lane degrades gracefully.
 
 **No mid-loop halt.** Unlike the old pipeline, P0 findings do not halt — they get fixed.
-The only exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app
-fundamentally won't build).
+Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app fundamentally
+won't build) — plus two **Wave 2 governance** exits: **VETOED** (Custodio flagged a serious
+ship-blocking security issue → the loop paused for your explicit sign-off) and **KILLED**
+(the approach is unsafe by design → the loop halted for a re-plan, no fix attempted).
 
 ---
 
@@ -380,7 +382,7 @@ Display to the user:
 # /noxa-build: <slug> — Complete
 
 ## Outcome
-**Verdict:** GREEN ✓ | ESCALATE ⚠ | BLOCKED ✗   ·   **Verify rounds:** <n>/3
+**Verdict:** GREEN ✓ | VETOED ⛔ | KILLED ☠ | ESCALATE ⚠ | BLOCKED ✗   ·   **Verify rounds:** <n>/3
 **Runtime verified:** yes | no (<reason>)
 
 ## What was built
@@ -392,6 +394,12 @@ Display to the user:
 
 ## Still needs you (ESCALATE only)
 [remaining P0/P1 with file:line + suggested fix + what was tried each round]
+
+## Security governance (VETOED / KILLED only)
+[VETOED] Custodio vetoed a ship-blocking security issue — <finding + file:line>. Bryl's
+recommendation: <…>. Ship is blocked pending your decision (fix / accept-risk override / cancel).
+[KILLED] The approach is unsafe by design — <killing finding + rationale>. Re-run /noxa-build
+with a revised approach (suggested direction in verify-report.md).
 
 ## Phase artifacts (committed to .noxa/<slug>/)
 - plan.md             — Bryl's approved plan
@@ -407,6 +415,8 @@ Display to the user:
 
 ## Suggested next step
 - GREEN:    review the diff, then commit + ship
+- VETOED:   resolve the security veto (fix it, override with rationale, or cancel), then re-run /noxa-verify <slug>
+- KILLED:   the approach was rejected as unsafe — re-run /noxa-build with the revised approach in verify-report.md
 - ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>
 - BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
@@ -427,9 +437,13 @@ durable was produced.)
 | User chooses REVISE 3 times | Pause at Step 2 | "Continue or cancel?" |
 | file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
 | Verify loop finds P0/P1 bugs | **Auto-fixed and re-verified** (up to 3 rounds) | GREEN report; no manual action needed |
+| Custodio vetoes a security issue (Wave 2) | **VETOED** — loop pauses for your sign-off | verify-report.md: vetoed finding + Bryl's recommendation; choose fix / override / cancel |
+| Approach unsafe by design (Wave 2) | **KILLED** — loop halts, no fix attempted | verify-report.md: killing finding + rationale + suggested re-plan direction |
 | Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
 | App can't be built/run | BLOCKED (or runtime lane skipped) | verify-report.md: blocker / "runtime not verified" |
 
 Phase 3 (Verify & Fix) **auto-fixes** what it finds and only hands the user a feature that
 is GREEN — or an ESCALATE report with a precise, attempted-fix history when a bug resists 3
-rounds. Phases 1–2 still halt on hard blockers and produce clear artifacts.
+rounds. The one thing it will **not** silently auto-patch is a Custodio **veto/kill**: a serious
+ship-blocking security issue pauses for your sign-off (VETOED) and an unsafe-by-design approach
+halts for a re-plan (KILLED). Phases 1–2 still halt on hard blockers and produce clear artifacts.
