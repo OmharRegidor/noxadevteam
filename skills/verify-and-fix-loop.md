@@ -36,7 +36,7 @@ this loop **detects → triages → fixes → re-verifies** until the feature ac
 - `.noxa/<slug>/artifacts/findings.json` — the shared findings ledger (gitignored).
 - `.noxa/<slug>/artifacts/screens/*.png` — runtime screenshots (gitignored).
 - `.noxa/<slug>/verify-report.md` — final human-readable report (committed).
-- A **verdict**: `GREEN` | `ESCALATE` | `BLOCKED`.
+- A **verdict**: `GREEN` | `VETOED` | `KILLED` | `ESCALATE` | `BLOCKED`.
 - Code fixes applied to the working tree (the loop edits; it does not commit).
 
 ---
@@ -78,6 +78,9 @@ Field rules:
 - `owner` — `jazelei | omhar` (the only two specialists who edit code in the loop).
 - `status` — `open | fixing | fixed | wontfix | reopened`.
 - `history` — append `{round, status}` every round so escalation can show what was tried.
+- `veto` *(optional)* — `true` when the security lane (Custodio) marks this finding as **ship-blocking governance**, not a normal auto-fix. Absent / `false` on ordinary findings.
+- `veto_kind` *(optional)* — `"veto"` (pause + human sign-off) or `"kill"` (halt + re-plan). Only meaningful when `veto: true`. Set **only** by Custodio on a Hard Ship-Blocker — see `commands/agents/custodio.md`.
+- `verdict` (ledger-level) — `in_progress` during rounds; on exit one of `green | vetoed | killed | escalate | blocked` (the returned verdict is the upper-cased form).
 
 ---
 
@@ -95,7 +98,11 @@ ROUND N:
 After cap rounds still not green → ESCALATE
 ```
 
-### ① VERIFY — detection lanes
+### ① VERIFY — Wave 2: Independent Review (detection lanes)
+
+**This detection pass is "Wave 2 — Independent Review."** The lanes already run independently
+and in parallel; Wave 2 is a *label*, not a second review pass. The security lane (Custodio) may
+additionally flag a finding for **veto/kill governance** — handled in ② TRIAGE.
 
 Select lanes by what changed (reuse `/noxadevteam`'s relevance logic — don't run every
 lane for every change). All lanes append to `findings.json`.
@@ -141,7 +148,11 @@ lane for every change). All lanes append to `findings.json`.
 
 **Security lane — Custodio (model: opus):** only if changed files warrant it (auth,
 data, payments, server input). Read `commands/agents/custodio.md`. Findings →
-`source: custodio-security`.
+`source: custodio-security`. On a **Hard Ship-Blocker** (RLS off · service key in client ·
+no rate limiting · admin route with no auth), Custodio sets `veto: true` and either
+`veto_kind: "veto"` (serious issue → human sign-off) or `veto_kind: "kill"` (approach unsafe
+by design → halt + re-plan). A cleanly-fixable security P0 is **not** a veto — it flows
+through the loop normally.
 
 Spawn the subagent lanes (Gemini / Franco / Custodio) **in a single message** so they run
 in parallel. Tell each to keep output under 500 words and to return findings as a list of
@@ -176,6 +187,20 @@ The final report must state clearly that runtime was not verified.
 
 ### ② TRIAGE — Bryl
 
+**Veto / kill governance (Wave 2) — handle first, before severity.** If any finding carries
+`veto: true`, Bryl (the decider) resolves it before normal triage:
+- **`veto_kind: "kill"`** → set `verdict: killed`, write `verify-report.md` (the killing finding +
+  Custodio's rationale + a suggested re-plan direction), and **exit the loop immediately — do not fix.**
+- **`veto_kind: "veto"`, Bryl upholds** → set `verdict: vetoed` and surface to the user via
+  `AskUserQuestion` with Bryl's recommendation and three choices:
+  *(a) fix-and-continue* → demote the finding to a normal **P0** and continue the loop;
+  *(b) accept risk + override* → record an explicit written override in `verify-report.md` and continue;
+  *(c) cancel* → exit the loop with `verdict: vetoed`.
+- **`veto_kind: "veto"`, Bryl overrides** (rare; requires written rationale) → demote to a normal
+  **P0** and continue — no user prompt.
+
+If no finding carries `veto`, triage proceeds straight to the normal pass below.
+
 Acting as Bryl (`commands/agents/bryl.md`), normalize the ledger:
 - **Dedupe** findings reported by multiple lanes (same `location` + same root cause).
 - **Severity** with the SLC pass: Lovable gaps (visual/polish from Gemini) and Complete
@@ -201,6 +226,10 @@ The feature is **GREEN** when ALL of:
 - **Zero `open` P0/P1 findings with `category: clarity`** — the feature stays red until the
   target persona can complete the journey unaided. Only applies when `ux_directive` was
   provided.
+
+**Governance verdicts short-circuit the gate.** If ② TRIAGE set `verdict: killed`, or exited with
+`verdict: vetoed` (user chose cancel), the loop has already terminated — the GREEN checklist above
+does not run. The full verdict set the loop can return is `GREEN | VETOED | KILLED | ESCALATE | BLOCKED`.
 
 If GREEN → set `verdict: green`, write `verify-report.md`, exit.
 Else → proceed to FIX.
@@ -229,6 +258,12 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 ## Termination
 
 - **GREEN** — gate passed. Write `verify-report.md`, return verdict `GREEN`.
+- **VETOED** — a serious security issue needs explicit human sign-off before ship. The loop paused at
+  the user's choice (fix / override / cancel); on cancel it returns `VETOED`. Write `verify-report.md`
+  with the vetoed finding, Custodio's rationale, and Bryl's recommendation. Return verdict `VETOED`.
+- **KILLED** — the feature's approach is unsafe by design; no in-scope patch fixes it. The loop halts
+  without fixing. Write `verify-report.md` with the killing finding, Custodio's rationale, and a
+  suggested re-plan direction. Return verdict `KILLED`. The caller should re-plan or abandon.
 - **ESCALATE** — `cap` rounds done, P0/P1 still open. Write `verify-report.md` listing each
   remaining finding with `file:line`, `suggested_fix`, and its per-round `history` (what was
   tried). Return verdict `ESCALATE`.
@@ -240,7 +275,7 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 ```markdown
 # Verify & Fix Report — <slug>
 
-**Verdict:** GREEN ✓ | ESCALATE ⚠ | BLOCKED ✗
+**Verdict:** GREEN ✓ | VETOED ⛔ | KILLED ☠ | ESCALATE ⚠ | BLOCKED ✗
 **Rounds used:** <n>/<cap>
 **Runtime verified:** yes | no (<reason>)
 
@@ -265,6 +300,14 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 ## Remaining (ESCALATE only)
 - F-00y [Pn] <location> — <what's wrong> → <suggested fix>
   - Attempts: round 1 <…>, round 2 <…>, round 3 <…>
+
+## Veto / Kill (VETOED or KILLED only)
+- **Verdict:** VETOED | KILLED
+- **Finding:** F-00x [P0] <location> — <the ship-blocking security issue>
+- **Custodio's rationale:** <why this is a Hard Ship-Blocker / why the approach is unsafe by design>
+- **Bryl's decision:** upheld | overridden (<rationale>)
+- **VETOED →** user's choice: fix-and-continue | accept-risk override (<rationale>) | cancel
+- **KILLED →** suggested re-plan direction: <what a safe approach looks like>
 
 ## Runtime evidence
 - Flows driven: <list>  ·  States captured: initial/loading/empty/error/success
