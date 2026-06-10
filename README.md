@@ -81,6 +81,7 @@ That last phase is the difference. Instead of reviewing the diff and halting, th
 - **Triages** — Bryl dedupes, sets severity with the SLC pass, and assigns an owner.
 - **Fixes** — Jazelei (frontend) ∥ Omhar (backend) apply minimal targeted fixes, then the loop re-verifies. Repeats up to 3 rounds.
 - **Delivers GREEN** — or, if a bug resists 3 rounds, **escalates** with a precise report of what's left and what was tried each round.
+- **Governs security (Wave 2)** — the review pass is **Wave 2 — Independent Review**. Most security findings are auto-fixed like any bug, but Custodio can **VETO** a serious ship-blocking issue (RLS off, service key in client, no rate limiting, unauthenticated admin route) so it pauses for your explicit sign-off instead of being silently patched, or **KILL** an approach that's unsafe by design so the loop halts for a re-plan. Bryl decides uphold vs. override; the loop's verdicts are `GREEN | VETOED | KILLED | ESCALATE | BLOCKED`.
 
 Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.json` are gitignored (`.noxa/*/artifacts/`); the `.md` reports — including `verify-report.md` — are committed.
 

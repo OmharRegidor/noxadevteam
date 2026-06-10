@@ -61,7 +61,7 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 
 | Skill | Purpose |
 |-------|---------|
-| `verify-and-fix-loop` | The core engine: detect → triage → fix → re-verify until GREEN (max 3 rounds) |
+| `verify-and-fix-loop` | The core engine (**Wave 2 — Independent Review**): detect → triage → fix → re-verify until GREEN (max 3 rounds). Custodio can **VETO** (pause for human sign-off) or **KILL** (halt + re-plan) a ship-blocking security issue; verdicts `GREEN \| VETOED \| KILLED \| ESCALATE \| BLOCKED`. |
 | `noxa-memory` | Durable cross-run project memory (`.noxa/memory/codebase-map.md` + `decisions.md`) |
 | `predict-pressure-test` | Pre-plan 4-lens panel that votes GO / CAUTION / STOP on an approach |
 | `triage-tiers` | Score a request → tier T0–T3 (with risk override) that right-sizes the run |
