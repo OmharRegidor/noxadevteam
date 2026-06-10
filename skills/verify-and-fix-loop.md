@@ -1,6 +1,6 @@
 ---
 name: verify-and-fix-loop
-description: Closed-loop QA gate for Noxa's Dev Team. Detects bugs (static + runtime + visual + functional + security), triages them into a shared findings.json, dispatches the owning specialist to FIX them, then re-verifies — looping up to 3 rounds until the feature is GREEN or escalating with a precise report. Invoked by /noxa-build (Verify & Fix step) and /noxa-verify. This is the engine that makes the team "filter out bugs before the user sees them."
+description: Closed-loop QA gate for Noxa's Dev Team (Wave 2 — judgment review). Detects bugs (runtime + visual + functional + security), triages them into a shared findings.json, dispatches the owning specialist to FIX them, then re-verifies — looping up to 3 rounds until the feature is GREEN or escalating with a precise report. Runs after the 9-Gate (nine-gate-quality) has passed the deterministic gates. Invoked by /noxa-build, /noxa-extend, /noxa-verify. This is the engine that makes the team "filter out bugs before the user sees them."
 ---
 
 # Verify-and-Fix Loop
@@ -10,9 +10,13 @@ this loop **detects → triages → fixes → re-verifies** until the feature ac
 
 ## When to invoke
 
-- `/noxa-build` — Verify & Fix step (after Execute), against the just-built feature.
-- `/noxa-verify` — against any existing feature, branch, or file set.
+- `/noxa-build` STEP 4 / `/noxa-extend` STEP 6 — **Wave 2**, after the 9-Gate returned `PASS`.
+- `/noxa-verify` — after the 9-Gate, against any existing feature, branch, or file set.
 - Any time you need the team to *guarantee* a feature works before handing it to the user.
+
+**Precondition:** this loop is **Wave 2 — judgment review.** It runs only after
+`Skill("nine-gate-quality")` returned `PASS`, so deterministic build quality
+(fmt/lint/tsc/unit/intg/build/e2e) is already green. The loop does not re-run those checks.
 
 ## Inputs the caller must provide
 
@@ -107,10 +111,10 @@ additionally flag a finding for **veto/kill governance** — handled in ② TRIA
 Select lanes by what changed (reuse `/noxadevteam`'s relevance logic — don't run every
 lane for every change). All lanes append to `findings.json`.
 
-**Static lane** (always; cheap; run in the orchestrator, no subagent):
-- `tsc --noEmit` (if TS), lint, and the build command.
-- `Skill("dead-code-detector")` and `Skill("file-size-guard")`.
-- Each error → a finding (`category: static`, owner inferred from the file path).
+**Static/build quality is the 9-Gate's job (upstream).** The deterministic checks — fmt · lint ·
+tsc · unit · intg · build · e2e — run in `Skill("nine-gate-quality")` BEFORE this loop, which is
+entered only after the gate returns `PASS`. This loop runs the **judgment** lanes below.
+(`dead-code-detector` + `file-size-guard` run at build post-write and again in the Completion Mandate.)
 
 **Runtime lane** (the core new capability — see "Runtime protocol" below):
 - The **orchestrator owns the dev-server lifecycle** (start once, tear down once) so
@@ -216,7 +220,8 @@ Acting as Bryl (`commands/agents/bryl.md`), normalize the ledger:
 
 The feature is **GREEN** when ALL of:
 - Zero `P0` and zero `P1` findings remain `open`/`reopened`.
-- Static lane passes (typecheck + lint + build).
+- **Static/build quality already green** — guaranteed upstream by the 9-Gate (`nine-gate-quality`
+  returned `PASS` before this loop ran); the loop does not re-run fmt/lint/tsc/build.
 - Runtime lane passes (no console errors, no failed requests, flows complete) — OR
   `runtime_available: false` (then the report flags runtime as unverified).
 - Visual review has no `open` P0/P1 `ui-visual` findings — OR `runtime_available: false`.
@@ -315,7 +320,7 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 - Console errors at end: <none | list>  ·  Failed requests: <none | list>
 
 ## Lanes run this round
-static · runtime · gemini-visual · franco-qa · custodio-security  (mark which ran)
+runtime · gemini-visual · franco-qa · custodio-security  (mark which ran; static/build = 9-Gate, upstream)
 ```
 
 ## Reminders
