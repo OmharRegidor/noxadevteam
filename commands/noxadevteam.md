@@ -1,7 +1,7 @@
 ---
 description: Spawn Noxa's Dev Team - 9 senior specialists who review code and provide unified recommendations
 allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), LSP
-model: claude-opus-4-8
+model: opus
 argument-hint: [file-or-feature-to-review]
 ---
 
@@ -74,21 +74,22 @@ For each teammate:
 1. Read their agent file (@agents/<name>.md)
 2. Include those instructions in the agent spawn prompt
 3. Pass the specific files and context to review
-4. **Set the model per the table above** on the Agent tool call
-5. **Tell each agent to keep their response under 500 words** — concise findings only, no filler
+4. **Set the model per the table above** on the Agent tool call (`model: "opus"` — the alias always resolves to the newest Opus the CLI supports)
+5. **Tell each agent to reason at maximum depth (ultrathink)** before answering — exhaustive analysis, edge-case enumeration, and self-critique, matching Opus 4.8's deepest reasoning
+6. **Tell each agent to keep their *written* response under 500 words** — deep reasoning, concise findings only, no filler
 
-Example spawn pattern (every teammate runs on Opus 4.8):
+Example spawn pattern (every teammate runs on Opus 4.8, reasoning at ultrathink depth):
 ```
 Agent({
   description: "Jazelei frontend review",
   model: "opus",
-  prompt: "[instructions from @agents/jazelei.md]\n\nReview these files: [files]\nKeep response under 500 words. Only flag real issues."
+  prompt: "[instructions from @agents/jazelei.md]\n\nReview these files: [files]\nThink at maximum depth (ultrathink) before answering — reason exhaustively through edge cases and alternatives and self-critique — then keep your written response under 500 words. Only flag real issues."
 })
 
 Agent({
   description: "Omhar backend review",
   model: "opus",
-  prompt: "[instructions from @agents/omhar.md]\n\nReview these files: [files]\nKeep response under 500 words. Only flag real issues."
+  prompt: "[instructions from @agents/omhar.md]\n\nReview these files: [files]\nThink at maximum depth (ultrathink) before answering — reason exhaustively through edge cases and alternatives and self-critique — then keep your written response under 500 words. Only flag real issues."
 })
 ```
 

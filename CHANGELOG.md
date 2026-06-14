@@ -3,6 +3,23 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.12.0] - 2026-06-14
+
+### Changed
+- **Model pinning hardened to the `opus` alias.** Every command frontmatter now sets
+  `model: opus` instead of the pinned `claude-opus-4-8`. The alias always resolves to the
+  newest Opus the running CLI supports, so a command can no longer *silently* fall back to an
+  older model (e.g. showing `claude-opus-4-7`) on a CLI that doesn't recognize a pinned id.
+  `scripts/validate.mjs` now accepts `opus` as a valid model value.
+- **Deeper reasoning by default.** Every persona's "Cognitive standard" is upgraded to an
+  explicit ultrathink directive — reason at maximum depth and self-critique before answering,
+  then return concise, high-signal output. The `noxadevteam` spawn template reinforces the same.
+
+### Note
+- Resolving to Opus 4.8 specifically still requires a Claude Code CLI new enough to know that
+  model. The alias guarantees "newest available Opus" but cannot conjure a model an old CLI
+  lacks — run `claude update` and refresh the installed plugin to pick this up.
+
 ## [1.5.0] - 2026-06-02
 
 Harness upgrade. Five improvements drawn from a gap analysis against larger

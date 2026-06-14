@@ -1,7 +1,7 @@
 ---
 description: Jazelei - Senior Frontend Engineer with UI/UX Pro Max (React, TypeScript, Tailwind, a11y, design quality)
 allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, WebFetch, mcp__plugin_playwright_playwright__*
-model: claude-opus-4-8
+model: opus
 argument-hint: [file-or-feature-to-review]
 ---
 

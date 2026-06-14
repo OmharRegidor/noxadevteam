@@ -1,7 +1,7 @@
 ---
 description: Diwa — recall what you've logged about a topic from your Obsidian vault (read-only)
 allowed-tools: Read, Grep, Glob, Bash(ls:*), Bash(cat:*), AskUserQuestion
-model: claude-opus-4-8
+model: opus
 argument-hint: "<topic or question to recall>"
 ---
 

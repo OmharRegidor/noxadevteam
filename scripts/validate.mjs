@@ -5,7 +5,7 @@
 //   - a command frontmatter with a missing/unknown model id
 //   - a stale model reference (e.g. "Opus 4.7" left behind after a bump)
 //   - an @agents/<name>.md link that points at a file that doesn't exist
-//   - a Skill("<name>") call with no matching skills/<name>.md
+//   - a Skill("<name>") call with no matching skills/<name>/SKILL.md
 //   - a read-only review command that can secretly Edit/Write
 //   - malformed plugin.json / marketplace.json or a non-semver version
 //
@@ -20,8 +20,12 @@ const warnings = [];
 const fail = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
 
-// Model ids the plugin is allowed to pin. Update this list when a new model ships.
+// Model values a command frontmatter is allowed to set. Prefer the `opus` alias:
+// it resolves to the newest Opus the running CLI supports, so a command can never
+// silently fall back to a stale pinned id on an older CLI. Full ids stay valid for
+// explicit pins. Update this list when a new model/alias ships.
 const VALID_MODELS = new Set([
+  "opus", // alias — always the newest Opus the CLI knows (preferred)
   "claude-opus-4-8",
   "claude-haiku-4-5-20251001",
 ]);
@@ -33,6 +37,7 @@ const WRITE_ALLOWED = new Set([
   "gemini",       // builds when asked (Mode D)
   "franco",       // debug & fix loop (Mode D)
   "log",          // Diwa writes notes to the Obsidian vault (recall is read-only)
+  "diwa",         // Diwa's root /diwa command writes notes to the Obsidian vault
   "noxa-build",
   "noxa-extend",
   "noxa-verify",
@@ -84,7 +89,15 @@ try {
 
 // --- 2. commands -----------------------------------------------------------
 const personaFiles = new Set(lsMd("commands/agents").map((f) => f.replace(/\.md$/, "")));
-const skillFiles = new Set(lsMd("skills").map((f) => f.replace(/\.md$/, "")));
+// Skills live either as flat skills/<name>.md (legacy) or skills/<name>/SKILL.md (current).
+const skillFiles = new Set([
+  ...lsMd("skills").map((f) => f.replace(/\.md$/, "")),
+  ...(existsSync(join(ROOT, "skills"))
+    ? readdirSync(join(ROOT, "skills"), { withFileTypes: true })
+        .filter((d) => d.isDirectory() && existsSync(join(ROOT, "skills", d.name, "SKILL.md")))
+        .map((d) => d.name)
+    : []),
+]);
 
 for (const file of lsMd("commands")) {
   const rel = `commands/${file}`;
@@ -129,7 +142,7 @@ for (const rel of scanFiles) {
   // Skill("<name>") must resolve
   for (const m of text.matchAll(/Skill\("([a-z0-9-]+)"\)/g)) {
     if (!skillFiles.has(m[1]))
-      fail(`${rel}: Skill("${m[1]}") references a skill with no skills/${m[1]}.md`);
+      fail(`${rel}: Skill("${m[1]}") references a skill with no skills/${m[1]}/SKILL.md`);
   }
 
   // no stale model strings
