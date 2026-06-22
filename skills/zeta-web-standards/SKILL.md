@@ -1,6 +1,6 @@
 ---
 name: zeta-web-standards
-description: Enforces Zeta/Zelix web build standards for all website, landing page, and frontend projects. ALWAYS use this skill whenever building HTML pages, React components, landing pages, client websites, or any frontend output. Applies mandatory typography sizing, spacing, mobile text-wrapping rules, and fixed bottom bar (sticky CTA) standards. Use this skill in combination with the frontend-design skill. When implementing any fixed bottom bar, also read the sticky-footer-bar skill. This skill overrides default font sizing and spacing behaviour.
+description: Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Enforces Zeta/Zelix web build standards for all website, landing page, and frontend projects. Use this skill whenever building HTML pages, React components, landing pages, client websites, or any frontend output. Applies mandatory typography sizing, spacing, mobile text-wrapping rules, and fixed bottom bar (sticky CTA) standards. Use this skill in combination with the frontend-design skill. When implementing any fixed bottom bar, also read the sticky-footer-bar skill. This skill overrides default font sizing and spacing behaviour.
 ---
  
 # Zeta Web Build Standards
