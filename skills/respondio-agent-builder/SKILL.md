@@ -426,9 +426,9 @@ Before generating agent configurations, read the relevant vertical reference fil
 | F&B | `references/fnb.md` |
 | Education | `references/education.md` |
 | Real estate | `references/real-estate.md` |
-| Fitness / Wellness | `references/fitness.md` |
+| Fitness | `references/fitness.md` |
 | Pet care | `references/pet-care.md` |
-| Professional services | `references/professional-services.md` |
+| Wellness | `references/wellness.md` |
  
 If the client's vertical is not listed, use the closest match and adapt. If no match exists, build from the universal patterns in this document.
  

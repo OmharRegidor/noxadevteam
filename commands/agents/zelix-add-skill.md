@@ -22,13 +22,13 @@ a `references/` folder). Invoke any of them with the `Skill` tool.
 | `web-performance` | `font-loading`, `image-optimization`, `resource-hints` | Speed optimization, Core Web Vitals, performance budgets |
 | `multi-language` | `language-switcher-ui`, `rtl-support` | i18n, multiple languages, RTL, localized content |
 | `analytics-tracking` | `meta-pixel-events` | Analytics setup, event/conversion tracking, pixels |
-| `respondio-agent-builder` | — | Building a respond.io conversational / auto-reply agent |
-| `animated-components` | — | Animated UI components, scroll/motion effects |
+| `respondio-agent-builder` | 12 per-vertical (automotive, dental, …) | Building a respond.io conversational / auto-reply agent |
+| `animated-components` | 9 component patterns (counters, parallax, carousels, …) | Animated UI components, scroll/motion effects |
 | `dark-light-toggle` | — | Adding a dark/light theme toggle |
 | `geo` | — | Location / region-based behavior, geo-targeting or geo-detection |
 | `preloader` | — | A page preloader / loading-screen animation |
 | `sticky-footer-bar` | — | A sticky / persistent footer CTA bar |
-| `zeta-web-standards` | — | Zelix's web build, typography, and quality standards (⭐ referenced by `whatsapp-playbook-generator`) |
+| `zeta-web-standards` | `industry-copy` | Zelix's web build, typography, and quality standards (⭐ referenced by `whatsapp-playbook-generator`) |
 
 ## How the routing works
 

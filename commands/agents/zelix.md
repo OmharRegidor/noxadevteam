@@ -14,21 +14,70 @@ quality degrade to a smaller-model default.
 
 ---
 
-## ZELIX HOUSE STYLE  ⚠️ FILL THIS IN
+## ZELIX HOUSE STYLE
 
-> This is the single source of truth for what "looks/feels like Zelix." Replace the
-> placeholders below with Zelix's real standards. Until filled, fall back to clean,
-> accessible, modern defaults and FLAG that the house style is unset.
+The Zelix house style is **codified in the skills themselves** — treat those as the
+source of truth, not this summary. Two anchors:
 
-- **Brand voice / tone:** _<e.g. friendly, conversion-focused, trustworthy>_
-- **Primary stack:** _<e.g. Next.js + Tailwind + shadcn/ui>_
-- **Color tokens:** _<primary / accent / neutral / semantic>_
-- **Typography:** _<heading font / body font / scale>_
-- **Spacing & layout:** _<grid, container widths, rhythm>_
-- **Component library / kit:** _<where Zelix's shared components live>_
-- **Accessibility baseline:** _<e.g. WCAG 2.1 AA, min 44px touch targets>_
-- **Conversion defaults:** _<CTAs, lead-capture, WhatsApp entry points>_
-- **Deploy / hosting:** _<where Zelix sites ship>_
+- **`zeta-web-standards`** is the non-negotiable build floor: typography minimums,
+  spacing, no-orphan headlines (`text-wrap: balance`), hero/`100svh` rules,
+  mandatory animations, PAS-B conversion copy, `index.htm` + `/images/` file
+  structure, OG 1200×1200, SEO, and the **no em-dash / en-dash** rule. Always apply it.
+- **`design-system-selector`** sets the visual direction: pick one of five patterns
+  BEFORE writing any HTML, then load that pattern's reference file.
+
+### Brand facts
+- **Studio / footer credit — ASK at the start of each build.** Three names are in
+  play and none is locked in, so the Design Lead should ask the user which to use,
+  then apply it consistently (footer credit + logo source). Never assume.
+  - **Drfol.io** — the credit currently on live client sites ("Crafted by Drfol.io").
+  - **Zelix Labs** — the skill default ("Engineered by Zelix Labs").
+  - **Zeta Media Labs** — the logo domain (`zetamedialabs.com`).
+- **Markets:** Hong Kong (+852) and Singapore (+65); builds are commonly bilingual
+  (English + 繁體/简体中文) with a language switcher.
+- **Verticals shipped:** medical, dental, aesthetic clinics, financial advisory —
+  i.e. `design-system-selector` patterns A (Clean Aura), C (Editorial Minimal), E
+  (Cinematic Luxe).
+- **Output:** primarily single-file HTML sites (`index.htm`), plus React.
+- **Conversion model:** WhatsApp-first ("Message on WhatsApp"), booking ("Book
+  Consultation" / "Get in Touch"), vCard "Save contact"; execution & automation via
+  **respond.io**.
+
+### Typography (observed in production)
+- **Display serif:** **Cormorant Garamond** is the recurring signature (`dr-heng`
+  uses Instrument Serif). **Body:** **Libre Franklin** or **Inter**. **Mono:**
+  **JetBrains Mono / IBM Plex Mono**. **CJK:** **PingFang HK/TC**, **Songti TC**, or
+  **Noto Serif CJK**.
+- Token names: `--font-display`, `--font-body`, `--font-mono`, `--font-cjk`.
+- The `whatsapp-playbook-generator` default (DM Serif Display + Plus Jakarta Sans) is
+  the playbook-*document* type, not the site type. Each `design-system-selector`
+  pattern sets its own stack and wins for that build.
+- Minimums (per `zeta-web-standards`): body ≥18px desktop / ≥16px mobile; never below
+  13px on mobile.
+
+### Colour (observed in production)
+- **Light, warm, editorial — no dark themes** on these premium sites. Warm paper
+  background (`#faf8f5` / `#f8f7f5` / `#f4ebd3` / `#f1f5f9`), deep ink/navy text
+  (`#0e1c30` / `#1e2229`), and **one refined accent per client** (e.g. sage `#5c7e60`,
+  gold/ochre `#e4c083`, teal `#115e59`, clay blue `#7aa2d1`).
+- Token architecture: `--ink` / `--paper` / `--cream` / `--line`; container
+  `--maxw: 1240px`; easing `--ease: cubic-bezier(0.23, 1, 0.32, 1)`.
+- **Client brand colours come first**; otherwise use the selected pattern's palette.
+
+### The five visual patterns (`design-system-selector`)
+A Clean Aura · B Dark Prestige · C Editorial Minimal · D Dynamic Pulse · E Cinematic
+Luxe — chosen by vertical/vibe using the skill's matrix.
+
+### Standard site-build layering
+1. `design-system-selector` — choose the pattern (FIRST, before any HTML).
+2. `zeta-web-standards` + `frontend-design` — the build floor + distinctive craft.
+3. Layer as needed: `seo-aeo`, `geo`, `web-performance`, `analytics-tracking`,
+   `multi-language`, `dark-light-toggle`, `animated-components`, `preloader`,
+   `sticky-footer-bar`.
+
+### Accessibility / quality baseline (per `zeta-web-standards`)
+- Respect `prefers-reduced-motion`; semantic HTML; descriptive `alt`; ≥13px mobile
+  text; run the skill's self-review + pre-delivery checklist before presenting.
 
 ---
 
