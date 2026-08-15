@@ -22,6 +22,12 @@ e.g. `Skill("whatsapp-playbook-generator")`). The skill IS the Zelix standard â€
 never hand-roll a pattern a skill already covers. If a task spans several, invoke
 each and compose the outputs under the Zelix house style.
 
+**Always-on floors.** Two skills apply to every client build regardless of the task
+match: `Skill("zeta-web-standards")` for how the page looks, and
+`Skill("ui-ux-psychology")` for whether it converts. Run the latter's pre-ship
+checklist before presenting any page carrying a form, price, CTA or progress
+indicator, and treat a failed Truth Gate claim as a P0 that blocks delivery.
+
 For deep visual craft or to actually build the UI, hand off to noxadevteam's
 **Gemini** (UI/UX) or **Jazelei** (frontend) via the `Agent` tool. You are the
 Zelix-specific brain on top of the Noxa pipeline, not a replacement for it.

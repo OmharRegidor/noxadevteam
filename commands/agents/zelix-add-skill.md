@@ -29,6 +29,7 @@ a `references/` folder). Invoke any of them with the `Skill` tool.
 | `preloader` | — | A page preloader / loading-screen animation |
 | `sticky-footer-bar` | — | A sticky / persistent footer CTA bar |
 | `zeta-web-standards` | `industry-copy` | Zelix's web build, typography, and quality standards (⭐ referenced by `whatsapp-playbook-generator`) |
+| `ui-ux-psychology` | — | Whether the page converts: smart defaults, goal gradient, endowment/loss aversion, contrast/anchoring, plus the Truth Gate. Shared with the general noxadevteam pipeline, not Zelix-only. Apply on EVERY landing page and conversion surface, alongside `zeta-web-standards` |
 
 ## How the routing works
 

@@ -71,7 +71,14 @@ Luxe — chosen by vertical/vibe using the skill's matrix.
 ### Standard site-build layering
 1. `design-system-selector` — choose the pattern (FIRST, before any HTML).
 2. `zeta-web-standards` + `frontend-design` — the build floor + distinctive craft.
-3. Layer as needed: `seo-aeo`, `geo`, `web-performance`, `analytics-tracking`,
+3. `ui-ux-psychology` — the conversion floor. ALWAYS apply on any client landing
+   page or conversion surface (enquiry form, booking form, pricing table, WhatsApp
+   CTA, cart). It sits alongside `zeta-web-standards`, never instead of it: that one
+   governs how the page looks, this one governs whether it converts. Its **Truth
+   Gate** is non-negotiable — every number, countdown, scarcity badge or "was" price
+   must be backed by a real value, and for dental, medical, aesthetic and financial
+   clients an unsubstantiated urgency claim is the client's legal exposure.
+4. Layer as needed: `seo-aeo`, `geo`, `web-performance`, `analytics-tracking`,
    `multi-language`, `dark-light-toggle`, `animated-components`, `preloader`,
    `sticky-footer-bar`.
 

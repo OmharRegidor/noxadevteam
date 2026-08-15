@@ -3,6 +3,38 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.13.0] - 2026-08-16
+
+### Added
+- **`ui-ux-psychology` skill — the conversion floor.** A shared standard (not Zelix-only)
+  enforcing four mechanics on any surface where a user decides, completes, pays or stays:
+  **Smart Defaults** (every field ships pre-answered, max 4 visible choices, keep the escape
+  hatch), **Goal Gradient** (never render 0%, credit work already done, name every step),
+  **Endowment / Loss Aversion** (name the user's own artifacts and quantify the loss; the
+  decline option states what declining means), and **Contrast / Anchoring** (never show a
+  cost in isolation; the anchor renders first, and every add-on is expressed both absolutely
+  and relatively). Carries a decision matrix by surface type, a per-mechanic instrumentation
+  table, an anti-pattern list, and a 31-item binary pre-ship checklist.
+- **The Truth Gate.** These four mechanics are the machinery of dark patterns, so the skill
+  makes the line testable rather than advisory. The **Receipt Test** requires every on-screen
+  number, countdown, scarcity badge, "was" price and progress value to name the field, query
+  or timestamp that produces it. A claim with no receipt is a **P0 that blocks ship** — it is
+  a correctness bug (the UI asserts state the system does not implement), and for the
+  regulated verticals this plugin builds for (dental, medical, aesthetic, financial) it is
+  consumer-protection exposure carried by the client.
+
+### Changed
+- **Gemini** must invoke `ui-ux-psychology` before any UI proposal, UX Directive or Lovable
+  verdict on a decision surface. Beautiful-but-converts-at-zero is now a FAIL, not a P3.
+- **Jazelei** must invoke it before building any form, onboarding flow, progress indicator,
+  paywall, pricing table, upsell or cart/checkout — same standing as `react-performance` —
+  and its pre-ship checklist must pass before claiming a component done.
+- **Manny** gains a mandatory-plugins block and **owns the Truth Gate verdict**, with standing
+  to ask "show me the receipt" for any claim on screen.
+- **Zelix** gains it as a second always-on floor beside `zeta-web-standards`: that one governs
+  how a page looks, this one governs whether it converts. Added to the Zelix skill catalog and
+  to the standard site-build layering as step 3.
+
 ## [1.12.0] - 2026-06-14
 
 ### Changed
