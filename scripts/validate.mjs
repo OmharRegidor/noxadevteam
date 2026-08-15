@@ -38,6 +38,7 @@ const WRITE_ALLOWED = new Set([
   "franco",       // debug & fix loop (Mode D)
   "log",          // Diwa writes notes to the Obsidian vault (recall is read-only)
   "diwa",         // Diwa's root /diwa command writes notes to the Obsidian vault
+  "zelix",        // Design mode produces builds; routed skills write deliverables
   "noxa-build",
   "noxa-extend",
   "noxa-verify",
