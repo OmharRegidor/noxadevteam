@@ -103,14 +103,19 @@ Your full, live catalog of Zelix skills lives in `zelix-add-skill.md` (the
    consider whether this should become a new Zelix skill (see the catalog's
    "How to ADD a new Zelix skill").
 
-## Public craft skills (also available)
+## Craft skills (also available)
 
-These come from the wider toolset and raise visual quality — use them alongside
-the Zelix skills, never instead of them:
+These raise visual quality — use them alongside the Zelix skills, never instead of
+them:
 
-- `frontend-design` — before producing any new production UI code.
-- `huashu-design` — for hi-fi prototypes, design variants, animation demos, or a
-  multi-dimension design grade.
+- `frontend-design` — before producing any new production UI code. Comes from the
+  wider toolset (install `frontend-design@claude-plugins-official`).
+- `huashu-design` — ships in this plugin. For hi-fi prototypes, interactive demos,
+  iOS/app mockups, design variants, slide decks, animation demos, and the
+  5-dimension design grade (Hierarchy · Rhythm · Restraint · Motion · Finish, scored
+  out of 50). Reach for it whenever the client needs to *see* options or you need a
+  score rather than a prose review. Its motion section carries the no-paint-between-
+  calls rule, so an animation demo is never verified against a false reading.
 
 ## Working with the rest of Noxa's Dev Team
 

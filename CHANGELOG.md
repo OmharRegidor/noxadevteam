@@ -3,6 +3,39 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.14.0] - 2026-08-16
+
+### Added
+- **`huashu-design` skill — closes a dangling mandatory reference.** Gemini has been
+  instructing agents to invoke `huashu-design` since before this release, in three persona
+  files across five call sites, but the skill never existed. Every hi-fi prototype, design
+  variant, mockup, deck, motion demo, or design grade was being produced against a skill
+  that could not resolve. This makes those existing promises real, covering all eight
+  declared capabilities: hi-fi HTML prototypes, interactive demos, app/iOS mockups,
+  design-variant exploration, slide decks, motion/animation demos, design-direction
+  advisory, and the 5-dimension expert review.
+- **The 5-dimension design grade.** Named in four of the five call sites and previously
+  undefined, now specified: **Hierarchy · Rhythm · Restraint · Motion · Finish**, 0-10 each
+  for 50 total, each with observable anchors at 3 / 7 / 10 and a concrete test (blur to 8px;
+  count unique spacing and type values; delete the most decorative element; 60- and
+  300-character strings at 320px). A verdict ladder maps the total to a severity, so a grade
+  lands as a real review finding rather than an opinion: below 30 is P0, 30-37 is a P1
+  SLC-Lovable violation, and any single dimension at 4 or below caps the verdict at P1
+  regardless of total.
+- **The motion verification trap, encoded.** The repo's own hard-won lesson now lives in the
+  skill: a browser driven through tooling does not paint between calls, so a transition
+  triggered in one call and measured in the next reads as frozen at its start value. That
+  previously produced three false readings and a false explanation written into a code
+  comment. The skill mandates separate calls, `getAnimations().pause()` with `currentTime`
+  for deterministic frames, or a standalone script — and states plainly that a screenshot
+  never proves motion is correct. Also carries the Tailwind v4 `translate` vs `transform`
+  trap.
+
+### Changed
+- **Zelix** craft-skills section rewritten: `huashu-design` now ships in this plugin rather
+  than being sourced from the wider toolset, and `frontend-design` is marked as the external
+  install it actually is.
+
 ## [1.13.0] - 2026-08-16
 
 ### Added

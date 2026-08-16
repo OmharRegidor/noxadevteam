@@ -216,6 +216,7 @@ skills/
   system-design-patterns.md  # Architecture decisions (Bryl)
   knowledge-vault.md      # Diwa's Obsidian second-brain (log + recall)
   ui-ux-psychology.md     # Conversion floor: defaults · goal gradient · loss · anchoring + Truth Gate
+  huashu-design.md        # Show-don't-describe: prototypes · variants · decks · motion + 5-dim grade
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration
