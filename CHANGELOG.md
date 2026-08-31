@@ -3,6 +3,46 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.15.0] - 2026-08-31
+
+### Added
+- **`plain-language-brief` skill — Bryl now writes in plain English.** Bryl is the only persona
+  who reports to the user; the other eight report to him. Every word the user reads passes
+  through him, so he is the right chokepoint for a readability rule. The skill is MANDATORY for
+  him in all six modes (unified review, triage, planning, quality gate and mandate, codebase
+  mapping, architectural decisions).
+- **The unified review, rewritten.** `Executive Summary` becomes `The short answer`.
+  `SLC Verdict` becomes `Quality check`. `Critical Issues (P0 -- Must Fix)` becomes
+  `Stop now (P0)`, and the other three buckets follow. Nothing is removed: the four severity
+  groups keep their order, and every code stays in brackets so `verify-and-fix-loop`, which
+  reports findings as `severity: P0`, still matches.
+- **Rules with numbers instead of adjectives.** Sentences capped at 15 words, paragraphs at
+  three sentences, one idea per sentence, a word ceiling per mode, and at most five issues shown
+  per bucket with the rest written to `overflow-findings.md`. Idioms, metaphors, phrasal verbs
+  and hedging are banned by name, because English may not be the reader's first language.
+  A jargon table converts every term Bryl uses today.
+
+### Changed
+- **`commands/agents/bryl.md`** — the mandatory-plugins line plus a reminder in each of the six
+  mode sections, stating for that mode what becomes plain and what stays frozen.
+- **`commands/bryl.md`** — the solo review command now invokes the skill before responding.
+
+### Note
+- **The skill carries a hard boundary, and it is the point of the design.** `plan.md` and
+  `codebase-map.md` are consumed by other agents: their skeletons, bold field labels, paths,
+  type names, contract keys, gate names, status words, commands and error strings are
+  load-bearing. Simplifying any of them breaks the pipeline. The skill rewrites only the prose
+  a person reads and freezes everything an agent reads, with the boundary stated before any
+  writing rule.
+- **A finding about this repo's CI, surfaced while building the skill.** `scripts/validate.mjs`
+  does not check skill files at all. Its scan list comes from `lsMd("commands")`,
+  `lsMd("commands/agents")` and `lsMd("skills")`, and `lsMd()` returns only `.md` files sitting
+  directly inside a directory. Since `skills/` holds only subdirectories, `lsMd("skills")`
+  returns an empty list, so nothing under `skills/<name>/SKILL.md` is ever scanned. A dangling
+  `Skill("...")` or a stale model string inside a skill file passes silently. That is how
+  `huashu-design` stayed missing while every persona required it. Skill files must be checked by
+  hand until the validator is widened.
+
 ## [1.14.0] - 2026-08-16
 
 ### Added
