@@ -1,6 +1,6 @@
 ---
 description: Zelix Design Lead - Zelix house style + routes to the right Zelix skill (WhatsApp, respond.io, ad proposals, geo, i18n, analytics, SEO, performance, theme). Guided by Noxa's Dev Team.
-allowed-tools: Agent, AskUserQuestion, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, WebFetch, Skill, mcp__plugin_playwright_playwright__*
+allowed-tools: Agent, AskUserQuestion, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, WebFetch, Skill, mcp__plugin_playwright_playwright__*, Bash(python3:*), mcp__playwright__*
 model: opus
 argument-hint: [feature-to-design-or-build]
 ---

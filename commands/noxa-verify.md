@@ -1,6 +1,6 @@
 ---
 description: Run Noxa's Dev Team verify-and-fix loop on existing code — detect bugs (static + runtime + visual), auto-fix them, and re-verify until green
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*)
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*
 argument-hint: <files | branch | feature description to verify>  (optional — defaults to current changes)
 ---
 
@@ -28,7 +28,8 @@ The target is in `$ARGUMENTS`.
      work (`git log -5 --oneline`). If the tree is clean, ask via `AskUserQuestion` what to
      verify.
 2. **Derive `slug`** — lowercase kebab-case of the target description, ~40 chars.
-3. **Create dirs:** `mkdir -p .noxa/<slug>/inputs` and `mkdir -p .noxa/<slug>/artifacts`.
+3. **Create dirs:** `mkdir -p .noxa/<slug>/inputs` and `mkdir -p .noxa/<slug>/artifacts`. If the project's
+   `.gitignore` has no `.noxa/*/artifacts/` line, append one; recordings and screenshots must never be committed.
 4. **Capture context:** `git status`, `git diff --stat`, `git log -5 --oneline`.
 5. **Load project memory.** Invoke `Skill("noxa-memory")` with `mode=read`. If
    `.noxa/memory/codebase-map.md` exists, use it to ground the expected-behavior brief

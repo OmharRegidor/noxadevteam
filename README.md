@@ -200,6 +200,7 @@ commands/
   noxadevteam.md        # Team coordinator (read-only review)
   log.md                # Diwa: log a learning to your Obsidian vault (write)
   recall.md             # Diwa: recall what you've logged about a topic (read-only)
+  record.md             # Franco: record a site's motion on video → frames + declared timings
   {name}.md             # Solo-review wrapper for each specialist
   agents/
     {name}.md           # Full persona definition for each specialist
@@ -218,6 +219,7 @@ skills/
   ui-ux-psychology.md     # Conversion floor: defaults · goal gradient · loss · anchoring + Truth Gate
   huashu-design.md        # Show-don't-describe: prototypes · variants · decks · motion + 5-dim grade
   plain-language-brief.md # Bryl's plain-English rule for every report a human reads
+  video-capture/         # Record motion on video → frames an AI can read + declared CSS timings (Python + FFmpeg)
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration

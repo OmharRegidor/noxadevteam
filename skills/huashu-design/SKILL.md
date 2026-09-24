@@ -199,21 +199,21 @@ Read the next section before building one. Motion is the only artifact type wher
 
 # Part 3 — The motion verification trap
 
-**A browser driven through tooling does not paint between calls.** Trigger a CSS transition in one call, measure it in the next, and it reads as frozen at its start value. This has already produced three false readings in this codebase, including a false explanation that got written into a code comment and survived until someone found the real cause.
+**A transition measured through step-by-step browser tool calls can read as frozen at its start value.** It does not happen every time, which is what makes it dangerous. On the k2sd project it produced three false readings, including a false explanation that got written into a code comment and survived until someone found the real cause.
 
-**Never verify motion by triggering and reading in a single tool call.** The reading will be wrong and it will look plausible.
+**Never trust a transition's progress read through live tool calls.** The reading can be wrong and still look plausible.
 
 Three techniques that work:
 
-1. **Separate calls.** Trigger in one call, read in the next. Real time passes between them, so frames advance.
-2. **Freeze a chosen frame.** Deterministic, and does not depend on painting at all:
+1. **Freeze a chosen frame.** Deterministic, and does not depend on painting at all:
    ```js
    const a = el.getAnimations()[0];
    a.pause();
    a.currentTime = 150;        // inspect or screenshot exactly this frame
-   a.effect.getTiming();       // the DECLARED duration, delay and easing
+   a.effect.getTiming();       // the running animation's duration, delay and easing
    ```
-3. **Drive Chromium from a standalone script** rather than through tooling. Real milliseconds pass between actions, so a transition can be sampled mid-flight.
+2. **Record it in real time** with the `video-capture` skill. It films the page as it runs, cuts the video into frames, and reports the timing the page's CSS declares.
+3. **Drive Chromium from a standalone script** rather than through tooling, so real milliseconds pass between actions.
 
 **Prefer measuring the declared CSS over timing the rendered result.** `getTiming()` and `getKeyframes()` tell you what was authored; a screenshot tells you what one uncertain moment looked like.
 
@@ -257,7 +257,7 @@ Binary. Any failure is fixed before the artifact is presented.
 - [ ] Every transition has a replay control
 - [ ] Declared duration and easing shown in text beside each demo
 - [ ] Timings fall inside the credible-duration table, or the exception is stated
-- [ ] Verified by separate calls, frozen frames, or a standalone script — never a single-call read
+- [ ] Verified by frozen frames, a `video-capture` recording, or a standalone script, never by reading a transition through live tool calls
 - [ ] `prefers-reduced-motion` variant present in the same artifact
 
 **Grade**

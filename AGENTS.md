@@ -52,6 +52,7 @@ is found automatically (Obsidian's own config) or via `NOXA_OBSIDIAN_VAULT`.
 | `/noxa-verify` | Verify-and-fix loop on existing code (no build phase) | Yes (fixes only) |
 | `/bryl` `/jazelei` `/omhar` `/custodio` `/franco` `/manny` `/gab` `/gemini` `/android` | Run one specialist solo | Mostly read-only (jazelei/gemini build, franco debugs) |
 | `/log` | Diwa logs a piece of knowledge to your Obsidian vault (auto-classified Dev/Life) | Writes to the vault, not the repo |
+| `/record` | Franco records a website's motion on video and describes it back in words + numbers, so an effect you can't describe can be rebuilt | Writes only its own recordings (scratchpad or `.noxa/<slug>/artifacts/`) |
 | `/recall` | Diwa recalls what you've logged about a topic | No (read-only) |
 
 The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `/gab`,
@@ -80,6 +81,10 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `typescript-best-practices` | Strict TS rules (no `any`, discriminated unions, branded IDs) |
 | `system-design-patterns` | 20 architecture patterns + 15 reference-project map |
 | `knowledge-vault` | Diwa's Obsidian second-brain — `log` (classify Dev/Life + write/append) and `recall` (search + answer) |
+| `ui-ux-psychology` | Conversion floor: smart defaults, goal gradient, loss aversion, anchoring, plus the Truth Gate |
+| `huashu-design` | Show-don't-describe design artifacts (prototypes, variants, decks, motion) + the 5-dimension grade |
+| `plain-language-brief` | Bryl's plain-English rule for every report a human reads; freezes everything agents read |
+| `video-capture` | Records motion on video, cuts it into frames an AI can read, and reports the timing the page's CSS declares. Franco's motion lane in the verify loop |
 
 ## Memory & privacy (cross-run conventions)
 

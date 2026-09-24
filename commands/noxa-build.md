@@ -1,6 +1,6 @@
 ---
 description: Plan -> Execute -> Verify & Fix a feature end-to-end with Noxa's Dev Team (auto-fixes bugs before handing to you)
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*)
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*
 argument-hint: <feature description in quotes>
 ---
 
@@ -45,6 +45,8 @@ runtime AND **fixes** what it finds, instead of halting and dumping reports.
 1. Create directories:
    - `mkdir -p .noxa/<slug>/inputs`
    - `mkdir -p .noxa/<slug>/artifacts`
+   - Make sure the project's `.gitignore` ignores run artifacts. If it has no `.noxa/*/artifacts/` line,
+     append one (create the file if needed). Recordings and screenshots must never be committed.
 2. Capture context:
    - Run `git status` and `git log -5 --oneline`. Save outputs.
    - Run `git ls-files` and note the count of returned files to gauge codebase size (no need for `wc -l` — review the list directly).
@@ -108,6 +110,9 @@ user-facing UI**.
    five fields, asking for any the user leaves blank (never guess the user):
    Primary user persona · Primary job-to-be-done · Usage context (device/environment/
    frequency) · Tech proficiency (novice → power user) · Accessibility / constraints.
+   **Optional — motion reference.** If `$ARGUMENTS` names a website or a video for an animation or
+   effect, or the user offers one, capture the URL or file path and which part to watch. Never
+   require one; most features have none.
 
 3. **Dispatch Gemini to synthesize the directive:**
 ~~~
@@ -123,6 +128,12 @@ Agent({
            <persona · job-to-be-done · usage context · tech proficiency · accessibility/constraints>
 
            Feature: <$ARGUMENTS>
+
+           Motion reference: <URL or video file + which part to watch, or "none">
+           If there is one: invoke Skill("video-capture"), record only that part with
+           --out .noxa/<slug>/artifacts/reference, and write what it does, in plain words and
+           numbers, into the UX Directive under a **Reference motion** heading. Do not ask the
+           user to confirm it; the orchestrator does that at the plan checkpoint.
 
            Produce the user journey (simplest path per goal + per-goal acceptance criteria),
            name a reference anchor, and WRITE the full UX Directive to
@@ -226,6 +237,12 @@ Read `.noxa/<slug>/plan.md` after Bryl returns.
 Display to the user:
 - Plan summary (scope + count of components + count of backend tasks + test scenarios).
 - Path to the full plan: `.noxa/<slug>/plan.md`.
+- If `.noxa/<slug>/inputs/ux-directive.md` has a **Reference motion** section, show it word for
+  word and ask, in the same question, whether that is the effect they meant. A "no" is a
+  **Revise**: re-dispatch the STEP 0.5 Gemini prompt with the user's correction. Gemini runs the
+  `video-capture` tool's `clean` on `.noxa/<slug>/artifacts/reference` (deleting the rejected run),
+  records the part the user describes into the same folder, and rewrites the **Reference motion**
+  section. Then Bryl re-plans and the checkpoint shows the new section.
 
 Ask via `AskUserQuestion`:
 - Question: "Approve plan and proceed with execution?"
@@ -417,6 +434,10 @@ returns `COMPLETE` | `BLOCKED`.
 ---
 
 ## STEP 5 — Final report
+
+If `.noxa/<slug>/artifacts/reference` holds a motion reference and the run ended GREEN + COMPLETE,
+delete it now with the `video-capture` tool's `clean` (the feature it described is built), and say so
+in the report. Leave it on any other verdict, so the next run can still compare against it.
 
 Read all artifacts:
 - .noxa/<slug>/plan.md

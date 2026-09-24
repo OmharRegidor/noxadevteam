@@ -1,6 +1,6 @@
 ---
 description: Add a new feature to an EXISTING codebase — maps what's there first, enforces strict reuse, and regression-tests existing critical flows
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*)
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*
 argument-hint: <feature description in quotes>
 ---
 
@@ -43,6 +43,8 @@ Mapping:
 1. Create directories:
    - `mkdir -p .noxa/<slug>/inputs`
    - `mkdir -p .noxa/<slug>/artifacts`
+   - Make sure the project's `.gitignore` ignores run artifacts. If it has no `.noxa/*/artifacts/` line,
+     append one (create the file if needed). Recordings and screenshots must never be committed.
 2. Capture context:
    - Run `git status` and `git log -5 --oneline`. Save outputs.
    - Run `git ls-files` and note the count of returned files.

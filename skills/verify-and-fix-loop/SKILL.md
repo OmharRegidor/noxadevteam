@@ -120,7 +120,7 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
 - The **orchestrator owns the dev-server lifecycle** (start once, tear down once) so
   parallel subagents don't fight over the port.
 - The **in-browser driving happens inside the Gemini and Franco subagents** — their
-  personas already declare Playwright MCP access (`mcp__plugin_playwright_playwright__*`).
+  personas already declare Playwright MCP access (`mcp__playwright__*`, or `mcp__plugin_playwright_playwright__*` when installed as a plugin).
   They connect to the already-running URL; they do NOT start their own server.
 - Each broken interaction / console error / failed request → a finding
   (`category: ui-interaction` or `functional`, `source: runtime` via Franco).
@@ -160,7 +160,7 @@ through the loop normally.
 
 Spawn the subagent lanes (Gemini / Franco / Custodio) **in a single message** so they run
 in parallel. Tell each to keep output under 500 words and to return findings as a list of
-`{severity, location, description, suggested_fix}` so you can merge them into the ledger.
+`{severity, category, location, evidence, description, suggested_fix}` so you can merge them into the ledger.
 
 ### Runtime protocol (how the app gets run and observed)
 
@@ -175,7 +175,7 @@ in parallel. Tell each to keep output under 500 words and to return findings as 
    parallel). **Tear down** the dev server after both return.
 
 **Inside the Gemini + Franco subagents — Playwright MCP driving**
-(`mcp__plugin_playwright_playwright__*`), against the already-running URL, for each flow and
+(`mcp__playwright__*` or `mcp__plugin_playwright_playwright__*`), against the already-running URL, for each flow and
 each state — **initial / loading / empty / error / success** — at widths **320, 768, 1440, 2560**:
    - `browser_navigate` → the route
    - `browser_resize` → each width
@@ -184,9 +184,26 @@ each state — **initial / loading / empty / error / success** — at widths **3
    - `browser_console_messages` → capture errors/warnings
    - `browser_network_requests` → capture 4xx/5xx/failed requests
 
+**Motion lane — inside Franco, when the feature moves.** Screenshots cannot show motion, and a
+transition measured across two separate browser tool calls has read as frozen at its start value.
+For any flow with a hover, scroll reveal, transition, preloader, menu or carousel, Franco invokes
+`Skill("video-capture")` against the already-running URL, with `--out .noxa/<slug>/artifacts/video`:
+   - at 1440 and one phone preset, and again with `--reduced-motion`
+   - timings checked against the plan from `declared` in `animations.json`, or from frames (about 40 ms)
+   - against `.noxa/<slug>/artifacts/reference` with `compare`, when that folder holds a run
+   - findings use `source: runtime`, `category: ui-interaction` for timing and behaviour, or
+     `ui-visual` for how a frame looks (Bryl dedupes those against Gemini's screenshot findings), and
+     `evidence` naming the run, image, tile and time, repo-relative:
+     `.noxa/<slug>/artifacts/video/<run>/sheets/sheet_001.png tile 6, 1.25 s`
+   - in the next round's VERIFY, Franco re-records the same steps at the same widths, so before
+     and after compare directly
+   - exit 4 (`LOAD FAILED`): runtime unavailable, see the fallback below. Exit 8 (`PAGE ERROR`): the route
+     is broken, which is itself a `functional` finding. Any other non-zero exit: motion not verified for
+     that flow; say so in the report and fall back to screenshot evidence. Never stop the loop to ask.
+
 **Graceful fallback (do NOT hard-fail):** if step 1 or 2 fails (no dev server, backend-only
 feature, missing env/secrets, port conflict), set `runtime_available: false` with a recorded
-`reason`, **skip the runtime + visual lanes**, and continue with QA + security (static/build
+`reason`, **skip the runtime, visual and motion lanes**, and continue with QA + security (static/build
 quality was already gated upstream by the 9-Gate). The final report must state clearly that
 runtime was not verified.
 
@@ -262,6 +279,15 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 ---
 
 ## Termination
+
+After the loop returns its FINAL verdict (not at the per-round teardown in the runtime protocol), delete
+the motion recordings: run the `video-capture` tool's `clean` on each run folder in
+`.noxa/<slug>/artifacts/video`. The tool is `skills/video-capture/scripts/capture.py` in the installed
+plugin (`ls -d ~/.claude/plugins/cache/omhar/noxadevteam/*/skills/video-capture/scripts/capture.py`, highest
+version). On VETOED, clean only once the user has chosen cancel. This is the user's standing rule;
+recordings are not kept after the loop. The report describes each motion finding in words and numbers,
+so it stays readable after the videos are gone. Leave
+`.noxa/<slug>/artifacts/reference` alone; it is deleted when the feature ships.
 
 - **GREEN** — gate passed. Write `verify-report.md`, return verdict `GREEN`.
 - **VETOED** — a serious security issue needs explicit human sign-off before ship. The loop paused at

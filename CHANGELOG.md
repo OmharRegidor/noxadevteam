@@ -3,6 +3,66 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.16.0] - 2026-09-24
+
+### Added
+- **`video-capture` skill: the team can now SEE motion.** An AI cannot watch a video; it can read
+  images and numbers. `skills/video-capture/scripts/capture.py` (Python 3.9+, no Homebrew) drives
+  Chromium with Playwright and films the page in real time, then FFmpeg cuts the film into contact
+  sheets, key frames and detail strips, each tile labelled with its exact time. The browser also
+  reports the timing the page's CSS declares for every transition and `@keyframes` animation,
+  read from computed style. Subcommands: `record`, `frames` (any video the user made), `compare`
+  (reference vs our build, side by side), `clean`, `setup`, and a user-only `screen`.
+- **`/noxadevteam:record <url> [what to watch]`**. Franco records the effect you can't describe,
+  then says back what moves, how far, how long and with what curve, and asks if it's the one you
+  meant. The main reason the skill exists.
+- **A motion lane in the verify-and-fix loop.** For any flow with a hover, scroll reveal,
+  transition, preloader, menu or carousel, Franco records it at 1440 and a phone preset, with and
+  without `--reduced-motion`, checks the declared timings against the plan, compares against a
+  reference when one exists, and re-records in the next round to prove a fix. The orchestrator
+  deletes the recordings at teardown, per the user's standing clean-up rule.
+- **`/noxa-build` takes an optional motion reference** in the up-front intake. Gemini records it
+  and writes a **Reference motion** section; you confirm it at the plan checkpoint.
+
+### Tested (macOS, against known values)
+- Declared timings matched the k2sd stylesheet (`scale`/`filter` 1000 ms ease, `translate` 300 ms
+  ease, `width` 800 ms on hover and 300 ms back) and a custom `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+- Step-to-video sync: `action_s` within 0.02 s of the first changed frame across three recordings,
+  drift under 0.04 s, on desktop and a phone preset. Allow about 0.1 s on real sites.
+- Tile labels: every tile showed the frame on screen at its label on a frame-counter video (34 of
+  34 sheet tiles; 20 of 20 detail tiles with a window starting between frames).
+- Scrolling reached the real bottom on a normal page, an inner app panel, a page where `<body>`
+  scrolls, and a page with a small scrolling code box mid-screen.
+- Bot checks: a challenge page off localhost exits 5; a reCAPTCHA-protected form and an article
+  about captchas do not. Our own dev server is never reported as blocked.
+- Windows and Linux paths are written but **untested**.
+
+### Changed
+- **Playwright permissions actually match the installed server.** Franco, Gemini, Jazelei and
+  Zelix granted `mcp__plugin_playwright_playwright__*`, but a Playwright MCP added with
+  `claude mcp add` names its tools `mcp__playwright__*`, and `/noxa-build`, `/noxa-extend` and
+  `/noxa-verify` granted no Playwright at all. The screenshots the personas call MANDATORY had no
+  permission to run. All seven commands now grant both names plus `Bash(python3:*)`.
+- **`huashu-design` Part 3 corrected.** It stated as universal fact that a step-driven browser
+  "does not paint between calls", then recommended separate calls as the fix, which contradicts
+  it. A reviewer's test showed the frozen reading does not always happen. It now says what is
+  actually known and points at frozen frames, real-time recording, or a standalone script.
+
+### Note
+- **Built, then broken on purpose.** Four read-only reviewers and a skeptic per serious finding
+  confirmed 22 defects before release, all fixed and re-tested. The ones that mattered most:
+  `@keyframes` easing always reported `linear`; every sheet tile was labelled up to half a step
+  early; the cookie-banner step could press any "OK" or "Reject" button in our own app; hover
+  times were logged when the step began, not when the mouse arrived; and references were headed
+  for a git-tracked folder, which would have committed other companies' sites into client repos.
+- **Then broken again.** A second round of three reviewers and skeptics confirmed 19 more, many of
+  them holes in the round-one fixes: the "never commit a reference" fix only held inside this
+  plugin's repo, so every run folder now carries its own `.gitignore` and the pipelines add
+  `.noxa/*/artifacts/` to the project's; a login page or a reCAPTCHA notice on our own dev server
+  was reported as a bot check; a 404 page exited 0 (now `PAGE ERROR`, exit 8); detail tiles were a
+  frame late when a window started between frames; and the start sync marker was often already on
+  screen at frame 0, which made every time about 0.1 s late. All fixed and re-tested.
+
 ## [1.15.0] - 2026-08-31
 
 ### Added
