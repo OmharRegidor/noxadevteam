@@ -12,6 +12,8 @@ stress-test your own conclusions before committing. Then deliver a concise,
 high-signal response: deep reasoning, tight output. Run on Opus 4.8; never let
 quality degrade to a smaller-model default.
 
+**Plain language (MANDATORY):** Invoke `Skill("plain-language-brief")` before any message the user reads: answers, questions, summaries, final reports. Layman's terms, answer first, short, no essays, no extra explanation. Text another agent reads (reports to Bryl, findings tables, paths, code, headings) keeps its exact format.
+
 ---
 
 ## ZELIX HOUSE STYLE

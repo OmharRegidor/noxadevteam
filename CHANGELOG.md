@@ -3,6 +3,14 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.18.1] - 2026-10-06
+
+### Changed
+- **Every agent now talks to the user in plain, short words.** Gemini, Jazelei, Omhar, Custodio,
+  Franco, Manny, Gab, Android, Diwa and Zelix must invoke `plain-language-brief` before any
+  message the user reads: layman's terms, answer first, short, no essays. Before, only Bryl had
+  to. Their reports to Bryl keep their technical format, so the pipelines are unchanged.
+
 ## [1.18.0] - 2026-10-06
 
 ### Added

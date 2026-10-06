@@ -1,6 +1,6 @@
 ---
 name: plain-language-brief
-description: The plain-language standard for every word a human reads from Noxa's Dev Team. MANDATORY for Bryl in all 6 modes: unified review, triage, planning, quality gate and mandate, codebase mapping, architectural decisions. One boundary runs through it: prose for the human becomes short common words with the answer first, and text another agent reads is never simplified. That covers plan.md and codebase-map.md headings and field labels, paths, type and table names, contract keys, gate names, status words, commands, error strings and versions. Bans idioms, metaphors, phrasal verbs, hedging and em-dashes, because English may not be the reader's first language. Fixes the wording for confidence, numbers, dates, money and icons, and caps each message with a word count. Triggers on 'unified review', 'executive summary', 'ship or no-ship', 'SLC verdict', 'triage', 'checkpoint', 'plan summary', 'gate result', 'final report', 'status update', 'explain it simply', 'plain English', 'layman terms', 'basic words', 'too technical', 'no jargon', 'straight to the point', and on any prose a person rather than an agent will read.
+description: The plain-language standard for every word a human reads from Noxa's Dev Team. MANDATORY for Bryl in all 6 modes: unified review, triage, planning, quality gate and mandate, codebase mapping, architectural decisions. MANDATORY for every other persona on any message the user reads directly. One boundary runs through it: prose for the human becomes short common words with the answer first, and text another agent reads is never simplified. That covers plan.md and codebase-map.md headings and field labels, paths, type and table names, contract keys, gate names, status words, commands, error strings and versions. Bans idioms, metaphors, phrasal verbs, hedging and em-dashes, because English may not be the reader's first language. Fixes the wording for confidence, numbers, dates, money and icons, and caps each message with a word count. Triggers on 'unified review', 'executive summary', 'ship or no-ship', 'SLC verdict', 'triage', 'checkpoint', 'plan summary', 'gate result', 'final report', 'status update', 'explain it simply', 'plain English', 'layman terms', 'basic words', 'too technical', 'no jargon', 'straight to the point', and on any prose a person rather than an agent will read.
 ---
 
 # Plain Language Brief
@@ -20,8 +20,8 @@ Reading ease is the goal. A short report that hides the fix has failed.
 ## When to invoke
 
 - **Bryl**: MANDATORY, in all 6 modes, every time. Same standing as `SLC.md`.
-- **Gemini, Manny, Franco, Custodio, Omhar, Jazelei, Gab, Android**: optional, and welcome. Use it for any prose a person will read. Your domain report to Bryl stays technical.
-- **Zelix**: on every client note and status update.
+- **Gemini, Manny, Franco, Custodio, Omhar, Jazelei, Gab, Android, Diwa**: MANDATORY on every message the user reads directly: solo runs, questions, final reports. Your domain report to Bryl stays technical.
+- **Zelix**: MANDATORY on every message to the user, and on every client note and status update.
 - **Anyone**: when the user says a report was hard to read. Then follow section 10.
 - **Never**: on code, on commit messages, or on the names and headings another agent reads.
 
