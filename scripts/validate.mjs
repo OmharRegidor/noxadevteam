@@ -5,7 +5,8 @@
 //   - a command frontmatter with a missing/unknown model id
 //   - a stale model reference (e.g. "Opus 4.7" left behind after a bump)
 //   - an @agents/<name>.md link that points at a file that doesn't exist
-//   - a Skill("<name>") call with no matching skills/<name>/SKILL.md
+//   - a Skill("<name>") call, or a prose "the `<name>` skill", with no
+//     matching skills/<name>/SKILL.md (checked in commands, personas, and skills)
 //   - a read-only review command that can secretly Edit/Write
 //   - malformed plugin.json / marketplace.json or a non-semver version
 //
@@ -47,6 +48,15 @@ const WRITE_ALLOWED = new Set([
 // Stale strings that should never survive a model bump. The whole team now runs on
 // Opus 4.8 — any Sonnet reference in a live command/skill is a regression to catch.
 const STALE_PATTERNS = [/claude-opus-4-7/i, /Opus\s*4\.7/i, /\bsonnet\b/i];
+
+// Skills that live outside this repo (another plugin, or built into Claude Code).
+// A prose reference to one of these resolves even with no skills/<name>/ folder.
+// Add a name here only after confirming it really ships elsewhere.
+const EXTERNAL_SKILLS = new Set([
+  "frontend-design", // frontend-design plugin (claude-plugins-official)
+  "code-review",     // built into Claude Code
+  "superpowers",     // superpowers plugin
+]);
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const lsMd = (dir) =>
@@ -91,13 +101,14 @@ try {
 // --- 2. commands -----------------------------------------------------------
 const personaFiles = new Set(lsMd("commands/agents").map((f) => f.replace(/\.md$/, "")));
 // Skills live either as flat skills/<name>.md (legacy) or skills/<name>/SKILL.md (current).
+const skillDirs = existsSync(join(ROOT, "skills"))
+  ? readdirSync(join(ROOT, "skills"), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(join(ROOT, "skills", d.name, "SKILL.md")))
+      .map((d) => d.name)
+  : [];
 const skillFiles = new Set([
   ...lsMd("skills").map((f) => f.replace(/\.md$/, "")),
-  ...(existsSync(join(ROOT, "skills"))
-    ? readdirSync(join(ROOT, "skills"), { withFileTypes: true })
-        .filter((d) => d.isDirectory() && existsSync(join(ROOT, "skills", d.name, "SKILL.md")))
-        .map((d) => d.name)
-    : []),
+  ...skillDirs,
 ]);
 
 for (const file of lsMd("commands")) {
@@ -129,6 +140,7 @@ const scanFiles = [
   ...lsMd("commands").map((f) => `commands/${f}`),
   ...lsMd("commands/agents").map((f) => `commands/agents/${f}`),
   ...lsMd("skills").map((f) => `skills/${f}`),
+  ...skillDirs.map((d) => `skills/${d}/SKILL.md`),
 ];
 
 for (const rel of scanFiles) {
@@ -144,6 +156,12 @@ for (const rel of scanFiles) {
   for (const m of text.matchAll(/Skill\("([a-z0-9-]+)"\)/g)) {
     if (!skillFiles.has(m[1]))
       fail(`${rel}: Skill("${m[1]}") references a skill with no skills/${m[1]}/SKILL.md`);
+  }
+
+  // prose "the `<name>` skill" must resolve too (this form hid huashu-design)
+  for (const m of text.matchAll(/`([a-z0-9-]+)` [Ss]kill\b/g)) {
+    if (!skillFiles.has(m[1]) && !EXTERNAL_SKILLS.has(m[1]))
+      fail(`${rel}: \`${m[1]}\` skill has no skills/${m[1]}/SKILL.md (add it to EXTERNAL_SKILLS if it ships elsewhere)`);
   }
 
   // no stale model strings
