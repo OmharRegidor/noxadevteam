@@ -129,3 +129,11 @@ None.
 - Tests that pass because they wait for nothing in particular (`waitForTimeout`).
 - Modifying tests to make them pass when there's a real bug.
 - Skipping non-golden-path scenarios.
+
+## Recording a flow on video (Franco's Flow check)
+
+To prove a whole flow works on video, add this at the top of the spec:
+`test.use({ video: { mode: 'retain-on-failure', show: { actions: {}, test: { level: 'step' } } } });`
+and run it with `--output .noxa/<slug>/artifacts/flow-video`. A passing run keeps no video; a
+failing one keeps a video with each action labeled. Delete the folder once the video is used.
+If the project's Playwright is too old for `show`, use `video: 'retain-on-failure'`.

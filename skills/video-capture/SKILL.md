@@ -197,7 +197,7 @@ When the feature has motion, **Franco** runs the motion lane inside the runtime 
 4. When `.noxa/<slug>/artifacts/reference` holds a run, also run `compare` with `--out .noxa/<slug>/artifacts/video`, and flag each moment where ours clearly differs.
 5. In the next round's VERIFY, Franco re-records the same steps at the same widths to prove the fix.
 6. Exit 4 (`LOAD FAILED`) or `runtime_available: false`: the motion lane is skipped with the rest of the runtime lane, and the report says motion was not verified. Exit 8: the route is broken, a `functional` finding. Any other non-zero exit: motion not verified for that flow; say so and use screenshots. Never stop the loop to ask.
-7. The orchestrator deletes the recordings after the loop's FINAL verdict, not at each round's teardown.
+7. After each round, once its findings are written, Franco copies only the frames he cites into `.noxa/<slug>/artifacts/evidence/` and deletes the rest of that round's runs with `clean`. The orchestrator deletes `evidence/` and anything left after the loop's FINAL verdict.
 
 ## 8. Clean up
 
@@ -207,7 +207,7 @@ This is a standing rule from the user: **delete recordings and frames once the w
 - `clean` refuses anything that is not a run this tool made: it needs both its marker file and `manifest.json`. It also refuses symlinks, your home folder, and the root.
 - Ad hoc runs: clean before you finish.
 - `/noxadevteam:record` runs: clean before you finish. When the user builds the effect, the build records its own reference.
-- Pipeline runs: the orchestrator cleans after the loop's final verdict (section 7).
+- Pipeline runs: Franco cleans each round once its findings are written; the orchestrator cleans what is left after the final verdict (section 7).
 - A reference: `/noxa-build` deletes it in its final report when the run ends GREEN and COMPLETE. When the user rejects a reference at the checkpoint, Gemini cleans it and records the corrected part.
 - Say in your report what you deleted.
 - The tool install is not an artifact. Leave it.

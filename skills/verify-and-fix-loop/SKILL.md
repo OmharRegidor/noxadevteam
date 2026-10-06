@@ -202,6 +202,13 @@ For any flow with a hover, scroll reveal, transition, preloader, menu or carouse
      `.noxa/<slug>/artifacts/video/<run>/sheets/sheet_001.png tile 6, 1.25 s`
    - in the next round's VERIFY, Franco re-records the same steps at the same widths, so before
      and after compare directly
+   - once a round's findings are written, Franco copies only the frames he cites into
+     `.noxa/<slug>/artifacts/evidence/` and deletes the rest of that round's runs with `clean`
+
+**Flow lane, inside Franco, every run with a user flow.** Franco runs his "Flow check on video" on
+the plan's main journey: a Playwright Test spec that keeps a video only when the flow fails, into
+`.noxa/<slug>/artifacts/flow-video`. A failing step is a `functional` finding with its frame and
+second as evidence. The same delete-as-you-go rule applies.
    - exit 4 (`LOAD FAILED`): runtime unavailable, see the fallback below. Exit 8 (`PAGE ERROR`): the route
      is broken, which is itself a `functional` finding. Any other non-zero exit: motion not verified for
      that flow; say so in the report and fall back to screenshot evidence. Never stop the loop to ask.
@@ -286,8 +293,9 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 ## Termination
 
 After the loop returns its FINAL verdict (not at the per-round teardown in the runtime protocol), delete
-the motion recordings: run the `video-capture` tool's `clean` on each run folder in
-`.noxa/<slug>/artifacts/video`. The tool is `skills/video-capture/scripts/capture.py` in the installed
+what is left of the recordings: run the `video-capture` tool's `clean` on each run folder in
+`.noxa/<slug>/artifacts/video`, and delete `.noxa/<slug>/artifacts/flow-video` and
+`.noxa/<slug>/artifacts/evidence`. The tool is `skills/video-capture/scripts/capture.py` in the installed
 plugin (`ls -d ~/.claude/plugins/cache/omhar/noxadevteam/*/skills/video-capture/scripts/capture.py`, highest
 version). On VETOED, clean only once the user has chosen cancel. This is the user's standing rule;
 recordings are not kept after the loop. The report describes each motion finding in words and numbers,

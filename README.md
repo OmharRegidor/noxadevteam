@@ -75,7 +75,7 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 2. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists. Then Bryl turns it into **a web page for you**: the same plan in plain words, with flow diagrams, who does what, the risks, and what saying yes costs. (`plan-page`)
 3. **Plan checkpoint**: the page opens in your browser (and as a private claude.ai link when available); you approve, revise, or cancel.
 4. **Mockup** *(features with screens)*: Gemini mocks up the main screens, desktop and phone, in your project's real look, and you approve how it looks **before any code is written**. Jazelei builds to it, and the final visual review compares the real screens against it. (`huashu-design`, `ui-craft`)
-5. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
+5. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files). Then Franco writes unit tests for the new logic (`unit-tests`).
 6. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
@@ -238,6 +238,7 @@ skills/
   grill-me/              # Bryl asks rounds of questions until the feature is clear → brief.md
   plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
   goal-and-loop/         # When to use /goal (Bryl writes the line) and /loop (Gab watches deploys/CI)
+  unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration

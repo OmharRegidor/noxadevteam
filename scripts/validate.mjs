@@ -58,6 +58,7 @@ const EXTERNAL_SKILLS = new Set([
   "code-review",     // built into Claude Code
   "superpowers",     // superpowers plugin
   "loop",            // built into Claude Code (/loop)
+  "simplify",        // built into Claude Code (/simplify)
 ]);
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
@@ -156,7 +157,7 @@ for (const rel of scanFiles) {
 
   // Skill("<name>") must resolve
   for (const m of text.matchAll(/Skill\("([a-z0-9-]+)"\)/g)) {
-    if (!skillFiles.has(m[1]))
+    if (!skillFiles.has(m[1]) && !EXTERNAL_SKILLS.has(m[1]))
       fail(`${rel}: Skill("${m[1]}") references a skill with no skills/${m[1]}/SKILL.md`);
   }
 

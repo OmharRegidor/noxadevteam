@@ -3,6 +3,31 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.18.2] - 2026-10-06
+
+### Changed
+- **Franco owns code health.** After every task he finishes, he runs `/simplify`,
+  `dead-code-detector`, `code-reuse-auditor` and `file-size-guard` on the changed files, then
+  re-runs the tests and undoes any cleanup that broke something. In a review he reports what
+  each would change, without changing it. Inside the pipelines, `completion-mandate` already
+  does this at the end, so it is not run twice.
+- **Franco checks whole flows on video.** His new "Flow check on video" runs a Playwright Test
+  spec for the flow (sign-up, booking, checkout) that keeps a video only when the flow fails,
+  with each action labeled. On a failure he reads the frames, writes the step and second it
+  broke, sends it to the owner, and re-runs, up to 3 rounds. Used in the verify loop for the
+  plan's main journey, in `/franco` debugging, and on request.
+- **`unit-tests` skill: Franco writes unit tests.** Before, the quality gate ran unit tests only
+  if a project already had some, and no agent wrote them. Now Franco tests the new logic after
+  every build (new STEP 3.2 in `/noxa-build`, 5.2 in `/noxa-extend`, before the gate), adds a
+  test that fails on the old code for every bug he fixes in `/franco`, and writes them on
+  request. He uses the project's runner; with none, Bryl's plan proposes Vitest for the user
+  to approve. Tests are fast and isolated, and each must be shown able to fail.
+- **Recordings are deleted as soon as they are used.** After each round, only the frames cited
+  as evidence are kept, in `.noxa/<slug>/artifacts/evidence/`; everything else is deleted
+  right away, and the evidence goes when the loop ends. Before, recordings were kept until the
+  final verdict.
+- The validator accepts `Skill("name")` for skills built into Claude Code (`simplify`, `loop`).
+
 ## [1.18.1] - 2026-10-06
 
 ### Changed

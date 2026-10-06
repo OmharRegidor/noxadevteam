@@ -31,6 +31,7 @@ Mapping:
 - STEP 2 Plan checkpoint  — gate, not a phase; the user approves the plan page (`plan-page`)
 - STEP 2.5 Mockup (Gemini, Mode E) + its checkpoint — screens only; the user approves the look before any code
 - STEP 3 → **PHASE 2 / Wave 1** Build — exclusive owners, enforced (Jazelei + Omhar)
+- STEP 3.2 Unit tests (`unit-tests`, Franco) — T1+; tests for the new logic before the gate
 - STEP 3.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
 - STEP 4 → **PHASE 3 / Wave 2** Verify & Fix loop (`verify-and-fix-loop` skill: detect → fix → re-verify, max 3 rounds)
 - STEP 4.5 → **Completion Mandate** (`completion-mandate`: simplify·code-review·reuse·dead-code·re-gate·Diwa-learning; BLOCKING; T1+; GREEN only)
@@ -426,6 +427,29 @@ After both return:
 - **Enforce ownership:** invoke `Skill("enforce-ownership")` — it reverts any file a builder changed outside its contract's `Owns` lane (boundary violations + strays), keeps in-lane work, flags overlapping ownership (P1), and records the result in `execution-report.md`. Auto-corrects, then continues to Verify & Fix.
 
 **Halt condition:** if any agent returned a `file-size-guard` BLOCK that wasn't resolved -> display the report and halt before Phase 3.
+
+---
+
+## STEP 3.2 — Unit tests (Franco, T1+)
+
+Before the quality gate runs, make sure the new logic has unit tests. **Skip on T0.**
+
+~~~
+Agent({
+  description: "Franco unit tests for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/franco.md and follow it>
+
+           Invoke Skill('unit-tests') and write unit tests for the new or changed logic in
+           this run's files (git diff --stat HEAD). Plan: .noxa/<slug>/plan.md (its Test
+           scenarios, including the Unit line). Use the project's runner; if it has none and
+           the plan did not approve one, return NEEDS ANSWER. Do not change app code: a test
+           that shows a real bug is a finding for its owner. Return your Unit tests report."
+})
+~~~
+
+Add the report to `.noxa/<slug>/execution-report.md`. A bug Franco found goes to its owner
+(Jazelei or Omhar) to fix before STEP 3.5. `NEEDS ANSWER` is handled as in STEP 0.1.
 
 ---
 

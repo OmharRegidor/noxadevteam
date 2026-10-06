@@ -213,6 +213,7 @@ For each route/handler/migration:
 - Empty state: <expected UI>
 - Error state: <expected UI>
 - Auth/permission cases: <list, or "N/A">
+- Unit: <the logic Franco unit-tests, or "N/A">. If the project has no test runner, write "adds Vitest (new dependency)" so the user approves it at the checkpoint
 
 ## Risks & scope-creep watch
 - <Risk>: <mitigation>

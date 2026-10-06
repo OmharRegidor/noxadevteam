@@ -35,6 +35,7 @@ Mapping:
 - STEP 4 Gate #2 — human checkpoint: the user approves the plan page (`plan-page`)
 - STEP 4.5 Gate #3: Mockup (Gemini, Mode E), screens only; the user approves the look before any code
 - STEP 5 → **PHASE 2 / Wave 1** Execute (Jazelei + Omhar, strict reuse)
+- STEP 5.2 Unit tests (`unit-tests`, Franco) — T1+; tests for the new logic before the gate
 - STEP 5.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
 - STEP 6 → **PHASE 3 / Wave 2** Verify & Fix loop (with regression sweep)
 - STEP 6.5 → **Completion Mandate** (`completion-mandate`: simplify·code-review·reuse·dead-code·re-gate·Diwa-learning; BLOCKING; T1+; GREEN only)
@@ -448,6 +449,29 @@ After both return:
 - Any agent returned a Protected-file-modified error → halt; display the protected file path.
 - `BYPASSED > 0` in the reuse audit summary → halt; display the bypass evidence (which file, which existing thing should have been reused).
 - Any `file-size-guard` BLOCK unresolved → halt; display the offending file.
+
+---
+
+## STEP 5.2 — Unit tests (Franco, T1+)
+
+Before the quality gate runs, make sure the new logic has unit tests. **Skip on T0.**
+
+~~~
+Agent({
+  description: "Franco unit tests for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/franco.md and follow it>
+
+           Invoke Skill('unit-tests') and write unit tests for the new or changed logic in
+           this run's files (git diff --stat HEAD). Plan: .noxa/<slug>/plan.md (its Test
+           scenarios, including the Unit line). Use the project's runner; if it has none and
+           the plan did not approve one, return NEEDS ANSWER. Do not change app code: a test
+           that shows a real bug is a finding for its owner. Return your Unit tests report."
+})
+~~~
+
+Add the report to `.noxa/<slug>/execution-report.md`. A bug Franco found goes to its owner
+(Jazelei or Omhar) to fix before STEP 5.5. `NEEDS ANSWER` is handled as in STEP 0.1.
 
 ---
 
