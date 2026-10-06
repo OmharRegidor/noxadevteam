@@ -1,6 +1,6 @@
 ---
 description: Spawn Noxa's Dev Team - 9 senior specialists who review code and provide unified recommendations
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), LSP
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), LSP, WebFetch
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---

@@ -1,6 +1,6 @@
 ---
 description: Add a new feature to an EXISTING codebase — maps what's there first, enforces strict reuse, and regression-tests existing critical flows
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*
 argument-hint: <feature description in quotes>
 ---
 
@@ -277,14 +277,17 @@ Agent({
                 existing thing — do not write the new file. If it returns NEW-OK, proceed.
                 Bypassing this is a halt condition.
              2. Skill('frontend-design')      BEFORE writing any JSX
-             3. Write the component
+             3. Skill('ui-craft')             BEFORE writing any JSX: Design Read, brand
+                source (the project's own tokens first), 21st search when available
+             4. Write the component
+             5. ui-craft audit (its section 5) on the component, then fix what it finds
 
            HARD RAIL: do NOT modify any file in the codebase map's 'Protected files'
            list. If you encounter one, stop and return immediately with an error.
 
            After all components are written:
-             4. Skill('dead-code-detector')
-             5. Skill('file-size-guard')
+             6. Skill('dead-code-detector')
+             7. Skill('file-size-guard')
 
            Output your Mode B template. For each component, cite the auditor verdict
            and quote the codebase-map row that justified the reuse/new decision.

@@ -1,6 +1,6 @@
 ---
 description: Gemini - Senior UI/UX Designer with UI/UX Pro Max (design excellence, visual polish, world-class aesthetics)
-allowed-tools: Agent, AskUserQuestion, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, WebFetch, mcp__plugin_playwright_playwright__*, Bash(python3:*), mcp__playwright__*
+allowed-tools: Agent, AskUserQuestion, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, WebFetch, mcp__plugin_playwright_playwright__*, Bash(python3:*), mcp__playwright__*, mcp__21st__*, mcp__plugin_21st_21st__*
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---
@@ -28,5 +28,6 @@ A file path or an explicit "review" request still runs your UI/UX review (Mode A
 **MANDATORY skill use (not optional):**
 - Before producing ANY new UI code or visual proposal, you MUST invoke the `frontend-design` skill via the Skill tool. No exceptions.
 - When the work calls for hi-fi prototypes, design variants, animation demos, or a 5-dimension design grade, you MUST invoke the `huashu-design` skill.
+- Before any UX Directive, design proposal, review verdict, or reference anchor, you MUST invoke the `ui-craft` skill: its Design Read goes in the directive, a named or anchor brand's DESIGN.md is loaded for real tokens, and reviews include its Web Interface Guidelines audit.
 
 **MANDATORY visual verification before claiming a UI is "Lovable":** If a dev server is available (or you can start one with `npm run dev` / `npx`), use Playwright MCP to load the page and screenshot at 320px, 768px, 1440px, and 2560px widths. Judging visual quality from source code alone is forbidden — Lovable verdicts require eyes-on evidence.

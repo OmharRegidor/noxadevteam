@@ -3,6 +3,51 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.17.0] - 2026-10-06
+
+### Added
+- **`ui-craft` skill: one UI craft standard built from four outside sources.** Each answers one
+  question, and the skill says where each applies:
+  - **taste-skill** v2 ([Leonxlnx](https://github.com/Leonxlnx/taste-skill), MIT): will this
+    look templated? Design Read, three dials, the AI-tell bans and a 62-box Pre-Flight.
+    Marketing surfaces only, as taste-skill scopes itself.
+  - **Web Interface Guidelines** ([Vercel](https://github.com/vercel-labs/web-interface-guidelines), MIT):
+    is it built right? Accessibility, focus, forms, motion, performance, i18n, hydration. Every
+    screen. Includes the desktop-overscroll rule Vercel added on 5 Oct 2026.
+  - **awesome-design-md** ([VoltAgent](https://github.com/VoltAgent/awesome-design-md), MIT):
+    what does the named brand really use? A catalog of 74 brand DESIGN.md files, fetched when
+    needed with a tested verbatim WebFetch prompt, with rules for borrowing a system without
+    copying the brand.
+  - **21st MCP** ([21st.dev](https://github.com/21st-dev/magic-mcp), ISC; Magic MCP's successor):
+    does a good component already exist? Optional. Used only when connected; paid generation
+    and paid components need the user's go-ahead.
+- **A "Which rule wins" order** for clashes between sources and with existing team skills,
+  with 13 clashes decided up front. Examples: `ui-ux-psychology` beats taste-skill's advice to
+  invent realistic names, testimonials and numbers, and its first-person CTAs ("Get My Quote")
+  beat Vercel's second-person rule; Vercel's `transition: all` ban beats taste-skill's dial
+  table; Zelix skills keep Google Fonts, `100svh` and a passive scroll listener on Zelix
+  builds; inside `/noxa-build`, where Gemini may not ask, the Design Read records its
+  assumptions instead. taste-skill's Pre-Flight counts an overridden box as a pass.
+- Third-party notices in `skills/ui-craft/references/LICENSES.md` and the README.
+
+### Changed
+- **Jazelei** must invoke `ui-craft` before UI code: Design Read, 21st search before
+  hand-building a standard block, a Web Interface Guidelines audit on every changed file, and
+  the Pre-Flight on marketing pages. Reports carry a "UI Craft" block.
+- **Gemini** must invoke `ui-craft` before a UX Directive, proposal or verdict. The UX
+  Directive gains a "Design Read" section, and reference anchors load the brand's real
+  DESIGN.md when one exists (6 of Gemini's 8 anchors have one).
+- `/noxa-build` and `/noxa-extend` add `Skill('ui-craft')` to Jazelei's mandatory skill order.
+- `/jazelei` and `/gemini` grant the 21st MCP tools; `/noxa-build` and `/noxa-extend` grant
+  them plus WebFetch, so the DESIGN.md fetch works inside the pipelines. `/noxa-verify` and
+  `/noxadevteam` grant WebFetch, since both dispatch Gemini reviews.
+- **The validator now reads the skill files.** It used to look for `.md` files directly in
+  `skills/`, but every skill is a folder, so no `SKILL.md` was ever checked (30 files then,
+  67 now). It also now catches prose references written as "the `name` skill", not just
+  `Skill("name")`. That prose form is how the missing `huashu-design` passed CI: Gemini
+  referred to it in prose, in a file the validator already read. Skills that ship elsewhere
+  (`frontend-design`, `code-review`, `superpowers`) are listed in `EXTERNAL_SKILLS`.
+
 ## [1.16.0] - 2026-09-24
 
 ### Added

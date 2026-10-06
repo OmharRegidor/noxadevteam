@@ -85,6 +85,7 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `huashu-design` | Show-don't-describe design artifacts (prototypes, variants, decks, motion) + the 5-dimension grade |
 | `plain-language-brief` | Bryl's plain-English rule for every report a human reads; freezes everything agents read |
 | `video-capture` | Records motion on video, cuts it into frames an AI can read, and reports the timing the page's CSS declares. Franco's motion lane in the verify loop |
+| `ui-craft` | The UI craft standard from four sources: taste-skill (anti-slop rules for marketing pages), Vercel's Web Interface Guidelines (every screen), awesome-design-md (74 brand DESIGN.md files), and the 21st MCP (component catalog, optional). Sets which rule wins on a clash. Jazelei and Gemini |
 
 ## Memory & privacy (cross-run conventions)
 

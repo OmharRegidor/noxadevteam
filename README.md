@@ -220,6 +220,7 @@ skills/
   huashu-design.md        # Show-don't-describe: prototypes · variants · decks · motion + 5-dim grade
   plain-language-brief.md # Bryl's plain-English rule for every report a human reads
   video-capture/         # Record motion on video → frames an AI can read + declared CSS timings (Python + FFmpeg)
+  ui-craft/              # UI craft standard: taste-skill + Vercel Web Interface Guidelines + DESIGN.md brands + 21st MCP
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration
@@ -233,3 +234,9 @@ scripts/
 ## License
 
 MIT © Omhar Regidor
+
+`skills/ui-craft/` includes material from [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT),
+Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) (MIT),
+[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) and
+[21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) (ISC). Their notices are in
+`skills/ui-craft/references/LICENSES.md`.

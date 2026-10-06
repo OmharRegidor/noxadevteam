@@ -1,6 +1,6 @@
 ---
 description: Plan -> Execute -> Verify & Fix a feature end-to-end with Noxa's Dev Team (auto-fixes bugs before handing to you)
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*
 argument-hint: <feature description in quotes>
 ---
 
@@ -289,10 +289,13 @@ Agent({
            MANDATORY skill order, per component:
              1. Skill('code-reuse-auditor')  BEFORE writing each component
              2. Skill('frontend-design')      BEFORE writing any JSX
-             3. Write the component
+             3. Skill('ui-craft')             BEFORE writing any JSX: Design Read, brand
+                source, 21st search when available
+             4. Write the component
+             5. ui-craft audit (its section 5) on the component, then fix what it finds
            After all components are written:
-             4. Skill('dead-code-detector')
-             5. Skill('file-size-guard')
+             6. Skill('dead-code-detector')
+             7. Skill('file-size-guard')
 
            Output your Mode B template. Cite the auditor verdict per component.
            Return: paths to files written + Build report (Mode B format)."
