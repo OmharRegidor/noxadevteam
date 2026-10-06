@@ -1,0 +1,122 @@
+---
+name: grill-me
+description: This skill should be used by the main session only, never inside a subagent, as the first step of /noxa-build, /noxa-extend and /noxadevteam:plan, and when the user says 'grill me', 'interview me', 'ask me questions first' or 'make sure you understand what I want'. Bryl asks the user rounds of plain-language questions, each with a recommended answer, until nothing about what to build is left unclear. Bryl looks facts up in the code instead of asking, never decides for the user, and ends with a "Here's what I understood" the user must confirm. Writes the agreed brief to .noxa/<slug>/inputs/brief.md.
+---
+
+# Grill Me
+
+Nothing gets sized, planned or built until the team knows what the user wants. Bryl asks
+until it is clear. There is no question limit: some features need 3 questions, some need 40.
+
+The method is Matt Pocock's grilling skill ([mattpocock/skills](https://github.com/mattpocock/skills),
+MIT): rounds, a recommended answer on every question, facts looked up rather than asked, and
+a confirmation before anyone acts. This file adapts it to Noxa's Dev Team.
+
+## Where it runs
+
+**In the main session only.** Asking the user (`AskUserQuestion`) does not work inside a
+subagent. In `/noxa-build`, `/noxa-extend` and `/noxadevteam:plan`, the orchestrator runs this
+skill itself, as Bryl. Every later agent reads `brief.md` instead of asking again.
+
+Every word the user reads follows `plain-language-brief`: its question rules (one question
+the user can answer without searching, every option a full phrase) and its banned words.
+
+## The rules
+
+1. **Facts are yours. Decisions are the user's.** Before each round, look up anything the
+   request, `.noxa/memory/codebase-map.md`, `package.json` or the code already answers. For a
+   wide search, dispatch an Explore agent and ask the questions that do not depend on it
+   meanwhile. Never ask the user a fact you could find. Never answer a decision for them.
+2. **Work in rounds.** Each decision opens more decisions, like branches. A round asks every
+   open decision whose earlier decisions are already settled. A question that depends on
+   another question still open waits for the next round.
+3. **One `AskUserQuestion` call per round, up to 4 questions.** If more than 4 are open, ask
+   the 4 that unblock the most others; the rest come next round.
+4. **Every question carries your recommendation.** 2 to 4 options, the recommended one first
+   with "(Recommended)" in its label and the reason in its description, in one line. The user
+   can always type their own answer.
+5. **Never ask twice.** Skip anything the request, an earlier round, or an existing
+   `brief.md` already settles.
+6. **Contradictions are decisions.** If an answer conflicts with an earlier one, ask which wins.
+7. **The user can stop the grilling.** In round 1, say once: "Say 'use your recommendations'
+   at any point and I'll fill in the rest." When they do, take the recommended answer for
+   every open question, mark each one "assumed" in the brief, and go to the summary. An
+   assumed answer counts as settled: later steps do not ask it again.
+8. **A small, clear request skips the rounds.** If nothing is open, go straight to the summary.
+
+## Where to start
+
+Common first branches for a new feature or system. Skip any the request settles or that do
+not apply. Each answer opens deeper questions: "Payments: yes" leads to "Which provider?",
+then "One-off or subscription?", then "What happens when a payment fails?".
+
+| Branch | A first question |
+|---|---|
+| Who and why | Who will use this, and what are they trying to get done? |
+| The main path | What does the user do, step by step, from start to finish? |
+| Not now | What should the first version leave out? |
+| Data | What gets saved? Who can see it or change it? How long is it kept? |
+| Accounts | Who needs to sign in? Are there roles, such as admin, staff and customer? |
+| When things go wrong | What should happen when it fails, is empty, or is slow? |
+| Outside services | Does it need payments, email, SMS or WhatsApp, maps, or calendars? Which provider? |
+| Look and feel | Is there a site or app it should feel like? An existing brand? |
+| Devices | Phone, computer, or both? Which matters most? |
+| Size | About how many users or records in the first year? |
+| Done means | How will you know it worked? |
+| Timing | When is it needed? What could wait for a later version? |
+| Existing app (`/noxa-extend`) | What must not change? Which existing screens or parts should it reuse? |
+
+## The ending: "Here's what I understood"
+
+When no question is left open, show this, in plain words, at most 150 words:
+
+```
+Here's what I understood
+- Building: <1 sentence>
+- For: <who>, so they can <goal>
+- Main steps: <3 to 6 short steps>
+- Not in this version: <list>
+- Decided: <each key decision, 1 line>
+- Assumed: <answers you filled in with your recommendation, or "none">
+```
+
+Then ask with `AskUserQuestion`: "Is this what you want to build?" Options: **Yes, that's it**,
+**Something's off** and **Stop here**. On "Something's off", ask what, reopen that branch, and
+run another round. On "Stop here", write `brief.md` with what is settled, list the rest under
+"Open items", and stop the run. **Never move on without a yes.**
+
+## Output: `brief.md`
+
+Inside a pipeline or `/noxadevteam:plan`, write `.noxa/<slug>/inputs/brief.md`. Its headings
+are read by other agents, so keep them exactly:
+
+```markdown
+# Brief: <feature>
+
+## Summary
+<the confirmed "Here's what I understood", word for word>
+
+## Decisions
+| # | Question | Answer | Source |
+|---|---|---|---|
+| 1 | <question> | <answer> | user / assumed |
+
+## Facts found
+- <fact>: <where it was found, a path or a file>
+
+## Target user
+- Persona: <who, or "not settled">
+- Job-to-be-done: <...>
+- Usage context: <device, place, how often>
+- Tech proficiency: <novice to power user>
+- Accessibility / constraints: <...>
+
+## Open items
+- none
+```
+
+Fill the "Target user" fields that the grilling settled; Gemini's intake asks only the rest.
+Outside a pipeline, the confirmed summary in the chat is the result; write no file unless asked.
+
+On a second run for the same feature, read the existing `brief.md` first and ask only about
+what changed.

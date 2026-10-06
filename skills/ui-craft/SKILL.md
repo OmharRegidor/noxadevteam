@@ -79,11 +79,13 @@ clash in your report in one line so the table can grow.
    has a Design Read, reuse it, assumptions included, instead of writing a new one.
 2. **Dials** (marketing surfaces only). Set `DESIGN_VARIANCE`, `MOTION_INTENSITY` and
    `VISUAL_DENSITY` from the brief using taste section 1, and say why in one line each.
-3. **Brand source.** The base is the project's own DESIGN.md or tokens, when it has them. A
+3. **Brand source.** When the user approved a mockup (`.noxa/<slug>/mockup/index.html`), it is the
+   look to match, and the sources below only fill what it does not show. Otherwise, the base
+   is the project's own DESIGN.md or tokens, when it has them. A
    brand the user named comes next: load its DESIGN.md (`references/design-md.md`) and let it
    fill what the project leaves open, without replacing the project's identity. With no named
-   brand, Gemini's anchor is loaded the same way when it is in the catalog, as inspiration
-   only. If none apply, write "none". If WebFetch is not available in this run, write
+   brand and no look of the project's own, Gemini's anchor is loaded the same way when it is
+   in the catalog, as inspiration only. If none apply, write "none". If WebFetch is not available in this run, write
    "\<brand> (not fetched)" and use the brand in words only; do not quote token values from memory.
 4. **Look for an existing component** with the 21st MCP (section 4) before hand-building a
    standard block: hero, navbar, pricing table, testimonials, footer, logo wall, feature grid.
@@ -157,6 +159,9 @@ format, grouped by file. What to check and what to do depends on the job:
 - **Fix pass** (Jazelei Mode C, the verify loop): check only the lines you changed. Older
   problems you see in a touched file are new findings for the loop to triage; report them,
   do not fix them in this pass.
+- **Mockup** (Gemini Mode E): it is a picture, not production code. Check only the rules a
+  picture can break: contrast, visible labels, readable sizes, copy and sample content. Skip
+  code-level rules such as hydration, `autocomplete` or virtualized lists.
 - **Reviewing** (read-only runs, Gemini Mode A): check the files under review and report at your
   persona's severity scale. Accessibility failures from this list are at least P1.
 - The guidelines' copy rules apply to UI strings, after the casing and first-person rows of

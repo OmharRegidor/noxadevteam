@@ -47,8 +47,9 @@ is found automatically (Obsidian's own config) or via `NOXA_OBSIDIAN_VAULT`.
 | Command | What it does | Edits files? |
 |---------|--------------|--------------|
 | `/noxadevteam` | Coordinated multi-persona review, synthesized by Bryl | No (read-only) |
-| `/noxa-build` | Greenfield pipeline: UX Discovery → Pressure-test → Plan → Execute → Verify & Fix | Yes |
-| `/noxa-extend` | Brownfield pipeline: map existing code → Pressure-test → Plan (strict reuse) → Execute → Verify & Fix + regression sweep | Yes |
+| `/noxa-build` | Greenfield pipeline: Grill → UX Discovery → Pressure-test → Plan (+ plan page) → Mockup → Execute → Verify & Fix | Yes |
+| `/noxa-extend` | Brownfield pipeline: Grill → map existing code → Pressure-test → Plan (strict reuse, + plan page) → Mockup → Execute → Verify & Fix + regression sweep | Yes |
+| `/plan` | Grill → plan page → mockup, each approved by you, then stops before any code. `/noxa-build <slug>` or `/noxa-extend <slug>` builds from it later | Writes only `.noxa/<slug>/` and two `.gitignore` lines |
 | `/noxa-verify` | Verify-and-fix loop on existing code (no build phase) | Yes (fixes only) |
 | `/bryl` `/jazelei` `/omhar` `/custodio` `/franco` `/manny` `/gab` `/gemini` `/android` | Run one specialist solo | Mostly read-only (jazelei/gemini build, franco debugs) |
 | `/log` | Diwa logs a piece of knowledge to your Obsidian vault (auto-classified Dev/Life) | Writes to the vault, not the repo |
@@ -85,6 +86,9 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `huashu-design` | Show-don't-describe design artifacts (prototypes, variants, decks, motion) + the 5-dimension grade |
 | `plain-language-brief` | Bryl's plain-English rule for every report a human reads; freezes everything agents read |
 | `video-capture` | Records motion on video, cuts it into frames an AI can read, and reports the timing the page's CSS declares. Franco's motion lane in the verify loop |
+| `grill-me` | Bryl asks the user rounds of plain questions, each with a recommended answer, until nothing is unclear; facts are looked up, never asked; ends with a confirmed "Here's what I understood" saved as `brief.md`. The first step of every new feature or system |
+| `plan-page` | Bryl turns `plan.md` into a plain-words web page with flow diagrams for the user to approve (`template.html`); opened in the browser and, when available, a private claude.ai link |
+| `goal-and-loop` | When to use Claude Code's `/goal` (keep working until a checkable finish line is true; only the user can start it, so Bryl writes the line to paste, e.g. after an `ESCALATE`) and `/loop` (Gab watches a deploy, CI run, migration or DNS on a timer, after the user agrees) |
 | `ui-craft` | The UI craft standard from four sources: taste-skill (anti-slop rules for marketing pages), Vercel's Web Interface Guidelines (every screen), awesome-design-md (74 brand DESIGN.md files), and the 21st MCP (component catalog, optional). Sets which rule wins on a clash. Jazelei and Gemini |
 
 ## Memory & privacy (cross-run conventions)

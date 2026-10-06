@@ -55,7 +55,7 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 `/noxa-build`, `/noxa-extend`, and `/noxa-verify` share one engine: the **`verify-and-fix-loop` skill**.
 `/noxadevteam` is kept deliberately read-only — a safe "advisor that never touches my files."
 
-### Build a new feature (Plan → Execute → Verify & Fix)
+### Build a new feature (Grill → Plan → Mockup → Execute → Verify & Fix)
 
 ~~~
 /noxa-build "add Stripe checkout for premium users"
@@ -64,16 +64,19 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 
 `/noxa-build` runs the pipeline:
 
-**Triage first** — every run is scored into a tier (**T0 solo · T1 pair · T2 squad · T3 full**) that right-sizes the steps below; anything touching auth/payments/infra is forced to at least T2. Tiers ≥ T1 also get **per-agent contracts** with exclusive file ownership, **enforced after the build** — any change a builder makes outside its lane is reverted. (`triage-tiers`, `contract-authoring`, `enforce-ownership`)
+**Grilled first.** Before anything is sized or planned, Bryl asks you rounds of plain questions, each with a recommended answer, until nothing about what to build is unclear. Facts come from your code, never from you; there is no question limit, and you can say "use your recommendations" at any time. It ends with a "Here's what I understood" you confirm, saved as `.noxa/<slug>/inputs/brief.md` for every later step. (`grill-me`)
+
+**Then triage** — every run is scored into a tier (**T0 solo · T1 pair · T2 squad · T3 full**) that right-sizes the steps below; anything touching auth/payments/infra is forced to at least T2. Tiers ≥ T1 also get **per-agent contracts** with exclusive file ownership, **enforced after the build** — any change a builder makes outside its lane is reverted. (`triage-tiers`, `contract-authoring`, `enforce-ownership`)
 
 **T3 features also get a PRD** — Manny writes a product spec (user stories + acceptance criteria, Mermaid diagrams, and prior art) before Bryl plans, via `write-prd` and `diagram`.
 
 0. **UX Discovery** *(UI-facing features only)* — Gemini asks **who the target user is** (a hard gate), then writes `.noxa/<slug>/inputs/ux-directive.md` (target user + simplest journey + acceptance criteria) that Bryl plans around and Jazelei builds to. Backend-only features skip this step.
 1. **Pressure-test** *(non-trivial features)* — before investing in a full plan, a 4-lens panel (Omhar feasibility · Custodio security · Manny scope · Gemini UX) votes **GO / CAUTION / STOP** on the proposed approach. STOP pauses for you; CAUTION constraints become mandatory plan requirements. See `predict-pressure-test`.
-2. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists.
-3. **Checkpoint** — you approve, revise, or cancel the plan. *(The only human gate.)*
-4. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
-5. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
+2. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists. Then Bryl turns it into **a web page for you**: the same plan in plain words, with flow diagrams, who does what, the risks, and what saying yes costs. (`plan-page`)
+3. **Plan checkpoint**: the page opens in your browser (and as a private claude.ai link when available); you approve, revise, or cancel.
+4. **Mockup** *(features with screens)*: Gemini mocks up the main screens, desktop and phone, in your project's real look, and you approve how it looks **before any code is written**. Jazelei builds to it, and the final visual review compares the real screens against it. (`huashu-design`, `ui-craft`)
+5. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files).
+6. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
 
@@ -90,7 +93,7 @@ Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.
 
 **Cost shape:** every persona runs on Opus 4.8 (no Sonnet tier), so quality is uniform but cost is higher than a mixed-model setup. The verify-and-fix loop can also run multiple rounds, so cost scales with how many bugs need fixing (clean features finish in one round, buggy ones cost more as they loop).
 
-### Add to an existing codebase (Map → Plan → Execute → Verify & Fix + Regression sweep)
+### Add to an existing codebase (Grill → Map → Plan → Mockup → Execute → Verify & Fix + Regression sweep)
 
 ~~~
 /noxa-extend "add team invitations to the org settings page"
@@ -99,12 +102,22 @@ Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.
 
 When you already have a working app and want to add a feature *into* it (not from scratch), `/noxa-extend` runs a 4-phase pipeline:
 
-1. **Map** — Bryl (Opus) scans the codebase and writes `.noxa/<slug>/codebase-map.md`: stack, existing schemas, reusable components, design tokens, critical user flows, and protected files (middleware, auth, migrations).
-2. **Gate #1** — you approve / revise / cancel the map. If Bryl misread something, fix it here before it taints planning.
-3. **Plan** — Bryl writes `plan.md` with two extra sections vs `/noxa-build`: a **Reuse plan** (what we will NOT build) and an **Extension contract** (new files, files-to-modify, files-not-touched). Protected files are blocked at this stage — if the plan tries to touch one, the orchestrator rejects it before you ever see it.
-4. **Gate #2** — you approve / revise / cancel the plan.
-5. **Execute** — Jazelei + Omhar build with `code-reuse-auditor` running mandatorily before every file write. Bypassing the auditor or touching a Protected file is a halt condition.
-6. **Verify & Fix** — the same loop as `/noxa-build`, plus a **regression sweep**: Franco drives the critical existing flows from the codebase map through Playwright. Any regression auto-escalates to P1 minimum severity. GREEN requires zero open regressions.
+1. **Grill**: the same questions as `/noxa-build`, plus what must not change and what to reuse.
+2. **Map** — Bryl (Opus) scans the codebase and writes `.noxa/<slug>/codebase-map.md`: stack, existing schemas, reusable components, design tokens, critical user flows, and protected files (middleware, auth, migrations).
+3. **Gate #1** — you approve / revise / cancel the map. If Bryl misread something, fix it here before it taints planning.
+4. **Plan** — Bryl writes `plan.md` (and the plan page) with two extra sections vs `/noxa-build`: a **Reuse plan** (what we will NOT build) and an **Extension contract** (new files, files-to-modify, files-not-touched). Protected files are blocked at this stage — if the plan tries to touch one, the orchestrator rejects it before you ever see it.
+5. **Gate #2**: you approve, revise or cancel the plan page.
+6. **Gate #3, the mockup**: Gemini mocks up the screens in the look of your existing app; you approve it before any code is written.
+7. **Execute** — Jazelei + Omhar build with `code-reuse-auditor` running mandatorily before every file write. Bypassing the auditor or touching a Protected file is a halt condition.
+8. **Verify & Fix** — the same loop as `/noxa-build`, plus a **regression sweep**: Franco drives the critical existing flows from the codebase map through Playwright. Any regression auto-escalates to P1 minimum severity. GREEN requires zero open regressions.
+
+### Plan only, no building
+
+```
+/noxadevteam:plan "a booking system for a dental clinic"
+```
+
+Runs the front half of `/noxa-build` or `/noxa-extend` (whichever fits) and stops before any code is written: the grill, the plan page, and the mockup, each approved by you. To build it later, run `/noxadevteam:noxa-build <slug>` (or `noxa-extend`); it finds the approved plan and starts from there.
 
 > **When to use which:** `/noxa-build` for empty/greenfield. `/noxa-extend` for "I have a working app, add this feature without breaking what's there." `/noxa-verify` for "I have code that already exists, just QA + fix it."
 
@@ -201,6 +214,7 @@ commands/
   log.md                # Diwa: log a learning to your Obsidian vault (write)
   recall.md             # Diwa: recall what you've logged about a topic (read-only)
   record.md             # Franco: record a site's motion on video → frames + declared timings
+  plan.md               # Grill → plan page → mockup, then stop before any code (write)
   {name}.md             # Solo-review wrapper for each specialist
   agents/
     {name}.md           # Full persona definition for each specialist
@@ -221,6 +235,9 @@ skills/
   plain-language-brief.md # Bryl's plain-English rule for every report a human reads
   video-capture/         # Record motion on video → frames an AI can read + declared CSS timings (Python + FFmpeg)
   ui-craft/              # UI craft standard: taste-skill + Vercel Web Interface Guidelines + DESIGN.md brands + 21st MCP
+  grill-me/              # Bryl asks rounds of questions until the feature is clear → brief.md
+  plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
+  goal-and-loop/         # When to use /goal (Bryl writes the line) and /loop (Gab watches deploys/CI)
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration

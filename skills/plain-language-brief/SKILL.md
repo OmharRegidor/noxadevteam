@@ -83,7 +83,7 @@ Nothing above the first bullet changed in either block.
 
 1. You rename `## Component breakdown (Jazelei's deliverables)`. Jazelei cannot find her section. No frontend code is written.
 2. You replace `src/components/BookingForm.tsx` with "the booking form file". The builder edits the wrong one.
-3. You leave the body text jargon-heavy because "the file is for agents". Wrong too. The user reads `plan.md` at the checkpoint. Headings are fixed. The sentences under them are not.
+3. You leave the body text jargon-heavy because "the file is for agents". Wrong too. The user can open `plan.md` from the plan page. Headings are fixed. The sentences under them are not.
 
 ### 4 more boundary rules
 
@@ -105,14 +105,14 @@ Nothing above the first bullet changed in either block.
 | A path becomes a description | The builder, then `enforce-ownership` | The builder guesses a path. That path is in no contract, so enforce-ownership reverts the file. |
 | `## Protected files (DO NOT modify without permission)` renamed | The `/noxa-extend` protected-file check | The plan may edit `middleware.ts`. Live login can break. |
 | `## Critical existing flows (regression-test these)` renamed | Franco's regression sweep | No regression test runs. A broken login launches. |
-| `Tier: T2` becomes "Tier: small team" | The tier flags in `/noxa-build` | `plan+checkpoint` never fires. The run skips the only human gate. |
+| `Tier: T2` becomes "Tier: small team" | The tier flags in `/noxa-build` | `plan+checkpoint` never fires. The run skips the plan checkpoint. |
 | `tsc` becomes "type checker" | `nine-gate-quality` and the fix loop | Bryl sends the wrong specialist. |
 
 Plain language is a rule about words. It is never a licence to rename a heading, a path, or a code.
 
 ---
 
-## 3. The 6 modes, and 2 more surfaces
+## 3. The 6 modes, and 4 more surfaces
 
 | Mode | The human reads | Never changes | Word limit |
 |---|---|---|---|
@@ -124,12 +124,16 @@ Plain language is a rule about words. It is never a licence to rename a heading,
 | 6. Architectural decisions | the whole answer, and every AskUserQuestion prompt | pattern names, library and version names, the diagram, the reference project names | 300 words of prose |
 | `/noxa-build` STEP 5 final report | the whole report | the verdict words, the counts, the artifact filenames | 250 words |
 | Human summary in `execution-report.md` | that summary only | every per-agent section, every path, every revert record | 150 words |
+| Grill questions (`grill-me`) | every question, every option, and the "Here's what I understood" summary | every heading inside `brief.md` | 1 question each; the summary 150 words |
+| Plan page (`plan-page`) | the whole page | the path to `plan.md`, the tier code | 450 words of prose; the box limits in `plan-page` |
+
+**On the plan page, code names become plain words** (`plan-page` rule 3). The exact names stay in `plan.md`, which keeps every rule above.
 
 **The word limit counts only the message you return. Free text inside `plan.md` and `codebase-map.md` has no word limit.** It obeys plain language and nothing else. The only size limit on `codebase-map.md` is `bryl.md:313`: keep the whole file under about 200 lines.
 
 Modes 3 and 5 write files other agents build from. In those 2 modes you rewrite almost nothing.
 
-**The checkpoint (mode 3) is the only place the human decides. Nothing else can happen until he approves it.** A short summary he cannot approve safely is a failure. It must carry all 6:
+**The plan checkpoint (mode 3) is where the user approves the plan. Nothing is built until they approve it, and, for work with screens, the mockup that follows.** A short summary they cannot approve safely is a failure. It must carry all 6:
 
 1. What we will build, in 1 sentence.
 2. What we will not build, in 1 sentence.

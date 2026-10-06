@@ -1,0 +1,270 @@
+<!doctype html>
+<!--
+  plan-page template (skills/plan-page/SKILL.md). Copy this file to .noxa/<slug>/plan.html and
+  fill it. Replace every double-curly placeholder and both example diagrams. Delete a whole section
+  when it does not apply (never leave an empty heading). Keep the CSS and the script as they are.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{FEATURE_SHORT_NAME}} plan</title>
+<meta name="description" content="{{ONE_SENTENCE_WHAT_WE_WILL_BUILD}}">
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --muted: #5f5f5a;
+    --line: #e2e2dc;
+    --accent: #2f5bd3;
+    --accent-soft: #e8eefc;
+    --ok: #1f7a4d;
+    --warn: #a15c07;
+    --warn-soft: #fdf3e3;
+    --radius: 12px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413;
+      --surface: #1d1d1b;
+      --text: #ededea;
+      --muted: #a5a59e;
+      --line: #33332f;
+      --accent: #8aa8ff;
+      --accent-soft: #1f2a44;
+      --ok: #5cc493;
+      --warn: #f0b45a;
+      --warn-soft: #3a2d17;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141413;
+    --surface: #1d1d1b;
+    --text: #ededea;
+    --muted: #a5a59e;
+    --line: #33332f;
+    --accent: #8aa8ff;
+    --accent-soft: #1f2a44;
+    --ok: #5cc493;
+    --warn: #f0b45a;
+    --warn-soft: #3a2d17;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { margin-bottom: 28px; }
+  .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+  h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; text-wrap: balance; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .meta li {
+    padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--muted); font-size: 14px;
+  }
+  .meta li.status { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  section {
+    margin: 0 0 16px; padding: 22px 22px 18px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    break-inside: avoid;
+  }
+  h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.3; }
+  p { margin: 0 0 10px; }
+  .answer { background: var(--accent-soft); border-color: var(--accent); }
+  .answer dl { margin: 0; display: grid; gap: 10px; }
+  .answer dt { font-weight: 600; }
+  .answer dd { margin: 0; }
+  .diagram { overflow-x: auto; padding: 8px 0; }
+  .diagram pre.mermaid { margin: 0; background: none; text-align: center; font: inherit; }
+  .caption { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .risk { color: var(--warn); font-weight: 600; }
+  .costs { background: var(--warn-soft); }
+  .next { text-align: center; background: none; border-style: dashed; }
+  .next p { margin: 0; }
+  .next .path { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+  .render-error { color: var(--warn); font-size: 14px; }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    h1 { font-size: 26px; }
+    section { padding: 18px 16px 14px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; }
+    section { border-color: #ccc; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Plan from Noxa's Dev Team</p>
+    <h1>{{FEATURE_NAME_IN_PLAIN_WORDS}}</h1>
+    <ul class="meta">
+      <li>{{DATE, e.g. 6 October 2026}}</li>
+      <li>{{JOB SIZE IN WORDS + CODE, e.g. Risky or wide job (T2)}}</li>
+      <li class="status">Waiting for your approval</li>
+    </ul>
+  </header>
+
+  <section class="answer" id="short-answer">
+    <h2>The short answer</h2>
+    <dl>
+      <dt>We will build</dt>
+      <dd>{{1 sentence}}</dd>
+      <dt>We will not build</dt>
+      <dd>{{1 sentence}}</dd>
+    </dl>
+  </section>
+
+  <section id="who">
+    <h2>Who it's for</h2>
+    <p>{{Who, and what they want to get done. 1 or 2 sentences.}}</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  A([Customer opens the booking page]) --> B[Picks a service]
+  B --> C[Picks a free time]
+  C --> D{Time still free?}
+  D -->|Yes| E[Enters name and phone]
+  D -->|No| C
+  E --> F([Gets a confirmation message])
+</pre>
+    </div>
+    <p class="caption">{{Optional: 1 line that says what the diagram shows.}}</p>
+  </section>
+
+  <!-- Delete this section when nothing is saved and no server work is planned. -->
+  <section id="behind">
+    <h2>Behind the scenes</h2>
+    <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  P[Booking page] --> S[Booking server]
+  S --> DB[(Saved bookings)]
+  S --> M[WhatsApp message]
+</pre>
+    </div>
+    <p class="caption">{{Optional: 1 line.}}</p>
+  </section>
+
+  <section id="make">
+    <h2>What we'll make</h2>
+    <table>
+      <thead><tr><th>Part</th><th>How many</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Screens</td><td class="num">{{n}}</td><td>{{plain names}}</td></tr>
+        <tr><td>Server tasks</td><td class="num">{{n}}</td><td>{{plain names}}</td></tr>
+        <tr><td>Saved data</td><td class="num">{{n}}</td><td>{{plain names}}</td></tr>
+        <tr><td>Files changed</td><td class="num">{{n}}</td><td>{{new and changed}}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="who-does">
+    <h2>Who does what</h2>
+    <table>
+      <thead><tr><th>Who</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini</td><td>{{e.g. Designs the mockup you approve next}}</td></tr>
+        <tr><td>Jazelei</td><td>{{e.g. Builds the 3 screens}}</td></tr>
+        <tr><td>Omhar</td><td>{{e.g. Builds the server and saved data}}</td></tr>
+        <tr><td>Franco</td><td>{{e.g. Tests every step on phone and computer}}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="risks">
+    <h2>Risks</h2>
+    <ul>
+      <li><span class="risk">{{Risk, plain words}}</span>: {{what the plan already does about it}}</li>
+    </ul>
+  </section>
+
+  <section class="costs" id="costs">
+    <h2>What saying yes costs</h2>
+    <p><strong>Time:</strong> {{a range, and what it depends on}}</p>
+    <p><strong>Hard to undo:</strong> {{e.g. a change to saved data, a new paid service, or "nothing"}}</p>
+  </section>
+
+  <section id="checks">
+    <h2>How we'll check it works</h2>
+    <ul>
+      <li>{{Test in plain words}}</li>
+    </ul>
+    <p class="caption">{{n}} tests in total.</p>
+  </section>
+
+  <section class="next" id="next">
+    <p><strong>Answer in the chat: Approve, Revise or Cancel.</strong></p>
+    <p class="path">Full technical plan: .noxa/{{slug}}/plan.md</p>
+  </section>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const root = document.documentElement;
+  const dark = root.dataset.theme === "dark" ||
+    (root.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  // useMaxWidth false: a wide diagram keeps readable text and scrolls inside its box instead of shrinking.
+  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "neutral", flowchart: { useMaxWidth: false } });
+  try {
+    await mermaid.run({ querySelector: "pre.mermaid" });
+  } catch (err) {
+    document.querySelectorAll("pre.mermaid:not([data-processed])").forEach((el) => {
+      const note = document.createElement("p");
+      note.className = "render-error";
+      note.textContent = "This diagram could not be drawn.";
+      el.after(note);
+    });
+    console.error(err);
+  }
+  // Fit each diagram: shrink it to the box only down to 75% (text stays readable);
+  // past that, keep full size, open it at its center, and say it scrolls.
+  const fit = () => {
+    document.querySelectorAll(".diagram").forEach((box) => {
+      const svg = box.querySelector("svg");
+      if (!svg) return;
+      const natural = svg.viewBox.baseVal.width || svg.getBoundingClientRect().width;
+      const room = box.clientWidth;
+      const next = box.nextElementSibling;
+      const hint = next && next.classList.contains("swipe") ? next : null;
+      svg.style.height = "auto";
+      if (natural <= room || room / natural >= 0.75) {
+        svg.style.width = Math.min(natural, room) + "px";
+        if (hint) hint.remove();
+        return;
+      }
+      svg.style.width = natural + "px";
+      box.scrollLeft = (box.scrollWidth - room) / 2;
+      if (!hint) {
+        const note = document.createElement("p");
+        note.className = "caption swipe";
+        note.textContent = "Scroll sideways to see the whole diagram.";
+        box.after(note);
+      }
+    });
+  };
+  fit();
+  addEventListener("resize", fit);
+</script>
+</body>
+</html>

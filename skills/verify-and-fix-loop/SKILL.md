@@ -34,6 +34,9 @@ this loop **detects → triages → fixes → re-verifies** until the feature ac
   profile + journey + per-goal acceptance criteria, from `/noxa-build` Phase 0). When present,
   Franco adds a **Simplicity walk** (Mode E) to the functional lane and the gate requires zero
   open P0/P1 `clarity` findings. If omitted, the simplicity lane does not run.
+- `mockup` *(optional)* — path to `.noxa/<slug>/mockup/index.html`, the look the user approved
+  before the build (Gemini's Mode E). When present, the visual lane compares each built screen
+  with its mockup screen, and an unplanned difference is a P1 `ui-visual` finding.
 
 ## Outputs
 
@@ -129,8 +132,10 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
 - Spawn Gemini with the running base URL + the routes/flows to inspect. Gemini uses
   Playwright MCP to navigate, resize to 320/768/1440/2560, screenshot each state into
   `.noxa/<slug>/artifacts/screens/`, then reviews the **rendered** UI (not source).
-- Read `commands/agents/gemini.md`, Mode A. Each issue → a finding (`source: gemini-visual`,
+- Read `commands/agents/gemini.md`, Mode C (the visual lane). Each issue → a finding (`source: gemini-visual`,
   `category: ui-visual`) citing the screenshot in `evidence`.
+- When `mockup` was passed, also give Gemini its path, so the lane compares each built screen with the
+  approved mockup (Mode C step 4).
 
 **Functional / QA lane — Franco (model: opus):**
 - Spawn Franco with the running base URL + diff + plan scenarios. Franco uses Playwright

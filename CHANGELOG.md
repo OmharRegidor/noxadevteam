@@ -3,6 +3,53 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.18.0] - 2026-10-06
+
+### Added
+- **`grill-me` skill: Bryl asks until the team understands.** The first step of every new
+  feature or system. Rounds of plain questions through `AskUserQuestion`, up to 4 at a time,
+  each with Bryl's recommended answer first. A round asks every open decision whose earlier
+  decisions are settled; questions that depend on an open answer wait. Facts come from the
+  code and the project map, never from the user. No question limit; "use your
+  recommendations" fills in the rest, marked as assumed. Ends with a "Here's what I
+  understood" the user must confirm, saved as `.noxa/<slug>/inputs/brief.md`. The method is
+  Matt Pocock's grilling skill (mattpocock/skills, MIT), credited in the skill.
+- **`plan-page` skill: the plan as a web page for the user.** Bryl turns the agent-facing
+  `plan.md` into `.noxa/<slug>/plan.html`: the short answer, who it's for, a flow diagram of
+  the user's steps, a diagram of what happens behind the scenes, what gets made, who does what,
+  risks, what saying yes costs, and how it will be checked. Plain words, no code names, word
+  limits per box, 450 words of prose at most. A fixed `template.html` (light and dark mode,
+  phone width, print, Mermaid from jsDelivr) keeps every plan looking the same. The page is
+  opened in the browser and, when the Artifact tool is available, published as a private link.
+- **A mockup step before any code is written** (Gemini's new Mode E). After the plan is
+  approved, for features with screens, Gemini mocks up the main screens in one self-contained
+  page, desktop and phone, with the states that matter, in the project's real look (the code
+  map's tokens in `/noxa-extend`), with sample content marked. The user approves it, or asks
+  for changes; a change that alters the plan goes back to Bryl first. One design by default,
+  2 or 3 options on request.
+- **`goal-and-loop` skill: the team uses Claude Code's `/goal` and `/loop`.** `/goal` keeps
+  Claude working until a checkable finish line is true. Only the user can start it, so Bryl
+  writes the exact line to paste: every run that ends `ESCALATE` now offers one, with the
+  check, the scope, a way out and the rails. `/loop` watches something slow on a timer; Gab
+  proposes it for deploys, CI runs, migrations and DNS, says what it checks, how often and
+  when it stops, and the main session starts it only after the user agrees.
+- **`/noxadevteam:plan <feature>`**: grill, plan page and mockup, each approved, then stop
+  before any code. `/noxadevteam:noxa-build <slug>` (or `noxa-extend`) later finds the
+  approved plan through `.noxa/<slug>/approved.md` and builds from it.
+
+### Changed
+- `/noxa-build` and `/noxa-extend`: new STEP 0.1 Grill, run by the orchestrator as Bryl,
+  since subagents cannot ask the user; every later step reads `brief.md`, and Gemini's
+  target-user intake skips what the grill settled. The plan checkpoint shows the plan page.
+  New mockup gate (`/noxa-build` STEP 2.5, `/noxa-extend` STEP 4.5). Jazelei builds to the
+  approved mockup, and Gemini's visual lane in the verify loop reports an unplanned difference
+  from it as P1. Agents that hit an unanswered decision return `NEEDS ANSWER` instead of
+  guessing; the orchestrator asks the user and re-dispatches.
+- `plain-language-brief` covers the grill questions and the plan page; the plan checkpoint is
+  no longer described as the only human gate.
+- The validator allows `/plan` to write (only under `.noxa/<slug>/`, plus two `.gitignore` lines),
+  and knows the built-in `loop` skill is not missing.
+
 ## [1.17.0] - 2026-10-06
 
 ### Added

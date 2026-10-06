@@ -121,6 +121,8 @@ Read `.noxa/<slug>/verify-report.md` and display:
 
 ## Still needs you (ESCALATE only)
 [remaining P0/P1 with file:line + suggested fix + what was tried each round]
+[To let Claude keep fixing until it is done: the ready `/goal` line from the `goal-and-loop`
+ skill, in a fenced block, for the user to paste. Never start it yourself.]
 
 ## SLC verdict
 | Pillar | Status | Notes |

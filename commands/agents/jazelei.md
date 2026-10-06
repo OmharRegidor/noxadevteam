@@ -132,6 +132,8 @@ When the user asks you to *build*, *improve*, *refactor*, or *implement* UI (not
 
 If a **UX Directive** is supplied (inline from Gemini or `.noxa/<slug>/inputs/ux-directive.md`), read it FIRST and build to it — the target user, journey, and simplest interaction model in the directive are the source of truth, and its acceptance criteria are yours.
 
+If the user approved a **mockup** (`.noxa/<slug>/mockup/index.html`, from Gemini's Mode E), it is the look to build: match its layout, order, hierarchy and states with real components and real data. Its text and numbers are sample content, never data to copy. Any place you build it differently needs a one-line reason in your report.
+
 ```
 ## Jazelei's Frontend Implementation
 

@@ -43,6 +43,7 @@ const WRITE_ALLOWED = new Set([
   "noxa-build",
   "noxa-extend",
   "noxa-verify",
+  "plan",         // writes brief, plan, plan page and mockup under .noxa/<slug>/ and .gitignore lines (never source code)
 ]);
 
 // Stale strings that should never survive a model bump. The whole team now runs on
@@ -56,6 +57,7 @@ const EXTERNAL_SKILLS = new Set([
   "frontend-design", // frontend-design plugin (claude-plugins-official)
   "code-review",     // built into Claude Code
   "superpowers",     // superpowers plugin
+  "loop",            // built into Claude Code (/loop)
 ]);
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");

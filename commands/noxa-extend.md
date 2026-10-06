@@ -1,6 +1,6 @@
 ---
 description: Add a new feature to an EXISTING codebase — maps what's there first, enforces strict reuse, and regression-tests existing critical flows
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*
 argument-hint: <feature description in quotes>
 ---
 
@@ -26,10 +26,14 @@ Example: `"Add team invitations to the org settings page"` → `add-team-invitat
 
 Mapping:
 - STEP 0 Initialize — pre-phase
+- STEP 0.1 Grill (`grill-me`, you as Bryl): ask the user until the feature is clear; writes brief.md
+- STEP 0.5 Triage (`triage-tiers`)
 - STEP 1 → **PHASE 0** Map (Bryl, Codebase Mapping Mode)
 - STEP 2 Gate #1 — human checkpoint
+- STEP 2.7 Wave 0 PRD (`write-prd`, Manny), T3 only
 - STEP 3 → **PHASE 1** Plan (Bryl, extend-aware Planning Mode)
-- STEP 4 Gate #2 — human checkpoint
+- STEP 4 Gate #2 — human checkpoint: the user approves the plan page (`plan-page`)
+- STEP 4.5 Gate #3: Mockup (Gemini, Mode E), screens only; the user approves the look before any code
 - STEP 5 → **PHASE 2 / Wave 1** Execute (Jazelei + Omhar, strict reuse)
 - STEP 5.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
 - STEP 6 → **PHASE 3 / Wave 2** Verify & Fix loop (with regression sweep)
@@ -40,11 +44,22 @@ Mapping:
 
 ## STEP 0 — Initialize
 
+0. **Resume an approved plan.** If `$ARGUMENTS` is the name of a folder under `.noxa/` that holds
+   an `approved.md` (written by `/noxadevteam:plan`, or by an earlier run's checkpoints):
+   - If its `Pipeline:` line says `noxa-build`, say "This plan was made for /noxadevteam:noxa-build. Run
+     /noxadevteam:noxa-build <slug> instead." and stop.
+   - Otherwise ask once via `AskUserQuestion`: "A plan for this was approved on <date>. Build from it?"
+   - On **yes**, use that folder as `<slug>` and read its `inputs/brief.md`, `inputs/triage.md`, `codebase-map.md` and `plan.md`. If `approved.md` has a
+     `Mockup approved` or `Mockup: none` line, go straight to STEP 5; otherwise go to
+     STEP 4.5, because the mockup was never approved.
+   - On **no**, delete that `approved.md`, ask "What do you want to build? (one sentence)", and
+     start fresh below with that answer as the feature request.
 1. Create directories:
    - `mkdir -p .noxa/<slug>/inputs`
    - `mkdir -p .noxa/<slug>/artifacts`
    - Make sure the project's `.gitignore` ignores run artifacts. If it has no `.noxa/*/artifacts/` line,
      append one (create the file if needed). Recordings and screenshots must never be committed.
+     Add a `.playwright-mcp/` line too, the browser tool's own output folder.
 2. Capture context:
    - Run `git status` and `git log -5 --oneline`. Save outputs.
    - Run `git ls-files` and note the count of returned files.
@@ -68,16 +83,35 @@ Mapping:
 
 ---
 
+## STEP 0.1 — Grill (Bryl's questions, asked by you)
+
+Before sizing, mapping or planning anything, make sure the team knows what the user wants.
+Subagents cannot ask the user, so YOU run this step as Bryl: read the "Grill Mode" section of
+`commands/agents/bryl.md`, then invoke `Skill("grill-me")` and follow it until the user answers
+**Yes, that's it**. Include its "Existing app" branch: what must not change, and what to reuse.
+
+- Give it `$ARGUMENTS`, `.noxa/<slug>/inputs/feature.md` and `.noxa/memory/codebase-map.md`.
+  Facts come from the code and the map, never from the user.
+- It writes `.noxa/<slug>/inputs/brief.md`. Every later step reads it.
+- A small, clear request skips the rounds and goes straight to the "Here's what I understood" check.
+- If the user picks **Stop here**, halt: "Stopped after the questions. Your answers are saved in
+  .noxa/<slug>/inputs/brief.md."
+- **`NEEDS ANSWER` from any later agent:** ask that question the same way (one `AskUserQuestion`,
+  recommended answer first), add the answer to the Decisions table in `brief.md`, then
+  re-dispatch that agent with the answer.
+
+---
+
 ## STEP 0.5 — Triage (triage-tiers)
 
-Right-size the run before mapping and planning. Invoke `Skill("triage-tiers")` with the feature
-description and `.noxa/memory/codebase-map.md` (the durable map loaded in STEP 0). It writes
+Right-size the run before mapping and planning. Invoke `Skill("triage-tiers")` with the confirmed
+feature (`brief.md`'s Summary and Decisions) and `.noxa/memory/codebase-map.md` (the durable map loaded in STEP 0). It writes
 `.noxa/<slug>/inputs/triage.md` with the tier and the derived flags `run_pressure_test`,
 `run_plan_and_checkpoint`, plus `builders` and `review_lanes`. Print:
 `🧭 Triage: <tier> (<name>) — <n files · domains · risk> → proceeding. Reply 'tier T<n>' to override.`
 - **T0 (solo) → fast-path.** Dispatch ONE specialist (dominant domain) to implement inline using
-  `.noxa/memory/codebase-map.md` for context (strict reuse still applies); run a static check, show
-  `git diff --stat HEAD`, then go to STEP 7. Skip the per-run map, both gates, pressure-test, and
+  `brief.md` and `.noxa/memory/codebase-map.md` for context (strict reuse still applies); run a static check, show
+  `git diff --stat HEAD`, then go to STEP 7. Skip the per-run map, all gates, pressure-test, and
   multi-agent review.
 - **T1/T2/T3** continue: the per-run Codebase Map + gates run as today, with the pressure-test
   (`tier ≥ T2`) and review depth gated by tier.
@@ -98,6 +132,7 @@ Agent({
 
            Feature: <$ARGUMENTS>
            Inputs:  .noxa/<slug>/inputs/feature.md  (read it)
+                    .noxa/<slug>/inputs/brief.md  (read it: the user's confirmed answers, including what must not change; map the area they point at)
                     .noxa/memory/codebase-map.md  (read it IF it exists — the durable project map. Treat it as your STARTING POINT: verify it still matches the repo, correct anything stale, and extend it for the area this feature touches. Do not re-map sections it already covers accurately.)
 
            Follow your Codebase Mapping Mode procedure EXACTLY:
@@ -149,7 +184,7 @@ If **Approve**: continue to STEP 3.
 For T3 features, write a product spec before planning. **Gate:** run only if `tier == T3` (from the
 STEP 0.5 triage). Gather prior art from `.noxa/<slug>/codebase-map.md` + `.noxa/memory/` and a Diwa
 recall (`Skill("knowledge-vault")` mode=recall). Dispatch Manny in PRD Mode (read
-`commands/agents/manny.md`) to write `.noxa/<slug>/inputs/prd.md` via `Skill("write-prd")` and
+`commands/agents/manny.md`, and pass `.noxa/<slug>/inputs/brief.md`) to write `.noxa/<slug>/inputs/prd.md` via `Skill("write-prd")` and
 `Skill("diagram")`. Read it back; it feeds the pressure-test and Bryl's plan.
 
 ---
@@ -159,7 +194,7 @@ recall (`Skill("knowledge-vault")` mode=recall). Dispatch Manny in PRD Mode (rea
 **Gate:** run the pressure-test only if `run_pressure_test` (tier ≥ T2; from STEP 0.5 triage).
 
 **Pre-plan pressure-test (non-trivial features).** Before spawning Bryl, draft a 3–6 line
-proposed approach from the approved `codebase-map.md` (what to add, what to reuse, the
+proposed approach from the approved `codebase-map.md` and `brief.md` (what to add, what to reuse, the
 data/route shape) and invoke `Skill("predict-pressure-test")` with `feature`, `approach`, and
 `context` (paths to `feature.md`, `.noxa/<slug>/codebase-map.md`, `ux-directive.md` if present).
 Handle the verdict: **GO/CAUTION** → proceed, carrying each must-address constraint into Bryl's
@@ -179,6 +214,9 @@ Agent({
 
            Feature:       <$ARGUMENTS>
            Inputs:        .noxa/<slug>/inputs/feature.md  (read it)
+                          .noxa/<slug>/inputs/brief.md  (read it: the user's confirmed
+                          answers. Plan to its decisions; never re-decide one. If the plan
+                          needs an answer it does not have, return NEEDS ANSWER)
                           .noxa/<slug>/inputs/pressure-test.md  (read it IF it exists — every
                           'must-address constraint' is a REQUIREMENT your plan must satisfy)
            Codebase map:  .noxa/<slug>/codebase-map.md   (read it FIRST — it is the
@@ -201,7 +239,11 @@ Agent({
            Invoke Skill('react-best-practices') and Skill('typescript-best-practices')
            so planning is stack-aware (use the stack from codebase-map.md).
 
-           Return: path to plan.md + a 5-line summary."
+           After plan.md and its contracts, invoke Skill('plan-page') and write
+           .noxa/<slug>/plan.html. On this page, 'What we'll make' also counts what is
+           reused.
+
+           Return: paths to plan.md and plan.html + a 5-line summary."
 })
 ~~~
 
@@ -211,7 +253,7 @@ For `tier ≥ T1`, `plan.md` ends with a `## Per-agent contracts` section — on
 contract per builder, honoring the codebase map's Protected files (never owned). Bryl produces it
 via `Skill("contract-authoring")` in his Planning mode.
 
-1. Read `.noxa/<slug>/plan.md`.
+1. Read `.noxa/<slug>/plan.md`. If Bryl returned `NEEDS ANSWER`, handle it as in STEP 0.1.
 2. Read `.noxa/<slug>/codebase-map.md` again and extract the "Protected files" list.
 3. **Protected-files hard rail check:** scan `plan.md`'s 'Extension contract' "Files to MODIFY" list against the Protected files list. If any overlap exists, do NOT show the plan to the user — re-spawn Bryl with: original prompt + "Your plan modifies <path>, which is in the codebase-map's Protected files list. Re-plan without touching that file, or escalate it under 'Open questions for the human' so the user can decide."
 4. Repeat the rail check up to 3 times. If Bryl can't avoid touching a Protected file after 3 attempts, surface the issue to the user at Gate #2 with the violating file highlighted.
@@ -221,7 +263,11 @@ via `Skill("contract-authoring")` in his Planning mode.
 ## STEP 4 — Gate #2: Plan review (human checkpoint)
 
 Display to the user:
-- Plan summary: scope, # of new components, # of backend tasks, # of files modified, test scenarios.
+- **The plan page.** Open `.noxa/<slug>/plan.html` in the user's browser and, when the Artifact
+  tool is available, publish it as a private claude.ai link, as the `plan-page` skill's
+  "Showing it to the user" section says. Give the link or the path.
+- The 6-part checkpoint summary from `plain-language-brief` (mode 3): what we build, what we do
+  not, the counts, the biggest risk and its fix, what saying yes costs (from the page), and the path.
 - **Reuse summary**: count of REUSE / EXTEND / NEW verdicts from the plan.
 - **Files to modify**: full list from the Extension contract.
 - Path to full plan: `.noxa/<slug>/plan.md`.
@@ -229,22 +275,74 @@ Display to the user:
 Ask via `AskUserQuestion`:
 - Question: "Approve plan and proceed with execution?"
 - Options:
-  - **Approve** — continue to STEP 5
+  - **Approve** — continue to STEP 4.5 (the mockup), or STEP 5 when there are no screens
   - **Revise** — describe what to change; re-spawn Bryl with revision notes
   - **Cancel** — halt; .noxa/<slug>/ preserved
 
 If **Revise**:
 - Ask: "What would you like changed in the plan?"
-- Re-spawn Bryl (Planning Mode) with: original prompt + revision notes + "Update .noxa/<slug>/plan.md in place."
+- Re-spawn Bryl (Planning Mode) with: original prompt + revision notes + "Update .noxa/<slug>/plan.md in place, then rebuild plan.html."
 - Re-run the protected-files rail check (STEP 3 step 3).
-- Re-display, re-ask.
+- Re-display (re-open the page, republish the same link), re-ask.
 - After 3 revise cycles, ask: "Continue revising or cancel?"
 
 If **Cancel**:
 - Output: "Pipeline cancelled. Artifacts preserved at .noxa/<slug>/."
 - Halt.
 
-If **Approve**: continue to STEP 5.
+If **Approve**: write `.noxa/<slug>/approved.md` with two lines, `Pipeline: noxa-extend` and
+`Plan approved: <date>`. Continue to STEP 4.5.
+
+---
+
+## STEP 4.5 — Gate #3: Mockup (Gemini, Mode E)
+
+The user sees the screens before any code is written. **Gate:** run only if the approved plan's
+"Component breakdown" has tasks. With no screens to build, append `Mockup: none (no screens)` to
+`approved.md` and go to STEP 5.
+
+1. **Dispatch Gemini:**
+~~~
+Agent({
+  description: "Gemini mockup for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/gemini.md and follow it>
+
+           You are invoked in MODE E: MOCKUP for /noxa-extend, before any code is written.
+
+           Plan:          .noxa/<slug>/plan.md  (approved by the user)
+           Brief:         .noxa/<slug>/inputs/brief.md
+           Codebase map:  .noxa/<slug>/codebase-map.md  (read it FIRST: the mockup must look
+                          like the app it joins, with its design tokens and existing components)
+
+           One design, unless brief.md says the user wants options. Write
+           .noxa/<slug>/mockup/index.html, check it at 1280 and 390, delete your screenshots,
+           and return your Mode E report. Do not ask the user anything."
+})
+~~~
+2. **Show it:** open `.noxa/<slug>/mockup/index.html` in the user's browser and, when the Artifact
+   tool is available, publish it as a private claude.ai link (same steps as the plan page). Show
+   Gemini's list of screens and states.
+3. Ask via `AskUserQuestion`:
+   - Question: "Approve this look and start building?"
+   - Options:
+     - **Approve**: continue to STEP 5
+     - **Revise**: say what to change
+     - **Cancel**: halt; .noxa/<slug>/ preserved
+
+If **Revise**:
+- Ask: "What would you like changed in the mockup?"
+- Re-dispatch Gemini (Mode E) with the notes and "Update .noxa/<slug>/mockup/index.html in place."
+- If Gemini returns `PLAN CHANGE`, the note changes what gets built: re-spawn Bryl to update
+  `plan.md` and `plan.html` first (re-run the protected-files rail check), then run Gate #2
+  again (show the page, ask, and on Approve update the date in `approved.md`). Then send the
+  note back to Gemini.
+- Re-display (re-open, republish the same link), re-ask.
+- After 3 revise cycles, ask: "Continue revising or cancel?"
+
+If **Cancel**: same as Gate #2.
+
+If **Approve**: append `Mockup approved: <date>` to `.noxa/<slug>/approved.md`. Continue to STEP 5.
 
 ---
 
@@ -268,6 +366,9 @@ Agent({
            Plan:          .noxa/<slug>/plan.md           (read fully)
            Codebase map:  .noxa/<slug>/codebase-map.md   (read fully — source of truth
                           for existing patterns, components, design tokens, protected files)
+           Mockup:        .noxa/<slug>/mockup/index.html  (read it IF it exists: the look the
+                          user approved. Match its layout, order, hierarchy and states with the
+                          app's real components and real data. Its content is sample content.)
 
            Your tasks: the 'Component breakdown' section of the plan.
 
@@ -393,6 +494,7 @@ Pass it:
 - `plan`             = `.noxa/<slug>/plan.md`
 - `cap`              = 3
 - `regression_flows` = <list extracted from codebase-map.md "Critical existing flows">
+- `mockup`           = `.noxa/<slug>/mockup/index.html` (pass it IF it exists: Gemini's visual lane compares the built screens with the approved mockup; add that lane on every tier when a mockup exists)
 
 The skill runs the full detect → triage → fix → re-verify loop. Franco's runtime lane
 will drive BOTH new-feature flows (Group A) AND the regression flows (Group B).
@@ -468,6 +570,8 @@ Display to the user:
 
 ## Still needs you (ESCALATE only)
 [remaining P0/P1 with file:line + suggested fix + what was tried each round]
+[To let Claude keep fixing until it is done: the ready `/goal` line from the `goal-and-loop`
+ skill, in a fenced block, for the user to paste. Never start it yourself.]
 
 ## Security governance (VETOED / KILLED only)
 [VETOED] Custodio vetoed a ship-blocking security issue — <finding + file:line>. Bryl's
@@ -476,8 +580,10 @@ recommendation: <…>. Ship is blocked pending your decision (fix / accept-risk 
 with a revised approach (suggested direction in verify-report.md).
 
 ## Phase artifacts (in .noxa/<slug>/)
+- inputs/brief.md      — what you told Bryl in the grill, confirmed
 - codebase-map.md      — Bryl's read of the existing codebase
-- plan.md              — Approved extension plan
+- plan.md              — Approved extension plan (plan.html is the page you approved)
+- mockup/index.html    — the look you approved (when the feature has screens)
 - execution-report.md  — Build report (+ reuse audit summary)
 - verify-report.md     — Verify & Fix loop result (incl. regression sweep)
 
@@ -519,6 +625,8 @@ the durable map in Phase 0, this keeps it accurate for the next run.)
 | User REVISEs the map 3 times | Pause at Gate #1 | "Continue or cancel?" |
 | Plan proposes touching a Protected file | Auto-reject, re-spawn Bryl (up to 3 retries) | After 3 retries, surfaced at Gate #2 with violating file highlighted |
 | User REVISEs the plan 3 times | Pause at Gate #2 | "Continue or cancel?" |
+| User REVISEs the mockup 3 times | Pause at Gate #3 | "Continue or cancel?" |
+| User says "Something's off" at the end of the grill | Another round of questions on that part | The corrected "Here's what I understood" |
 | code-reuse-auditor BYPASSED in Execute | Halt at Phase 2 | execution-report + bypass evidence (file + which existing thing should have been used) |
 | Agent modified a Protected file | Halt at Phase 2 | execution-report + protected file path |
 | file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
