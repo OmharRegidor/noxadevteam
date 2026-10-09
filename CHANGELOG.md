@@ -3,6 +3,28 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.19.0] - 2026-10-09
+
+### Added
+- **`search-visibility` skill: every public website gets strong SEO, AEO and GEO.** Built from
+  three research passes checked on 9 Oct 2026 against Google Search Central, the Bing Webmaster
+  Guidelines, the OpenAI, Anthropic and Perplexity crawler docs, and published studies. The core
+  finding: the three overlap, Google uses no special AI markup, and most AI crawlers cannot run
+  JavaScript. Rules cover server rendering, `noindex`, canonical, robots.txt, sitemap, status
+  codes, titles, structured data that still earns results, AI search bots versus training bots,
+  answer-first content, checkable facts, freshness, and business identity. A myths list covers
+  `llms.txt`, FAQ and HowTo markup, and "AI schema".
+- **Who does what:** the grill asks the target searches, the area and the AI-training choice;
+  Bryl's plan gains a `## Search visibility` section; Jazelei builds the pages and Omhar the
+  server side; Franco runs a pre-launch search check (raw HTML without JavaScript, status codes,
+  robots.txt, sitemap, JSON-LD), which the verify loop fixes like any finding.
+
+### Changed
+- The Zelix `seo-aeo` and `geo` skills no longer teach outdated advice: FAQPage is optional
+  (Google ended FAQ rich results on 7 May 2026), `llms.txt` is dropped, the AI bot list now
+  separates search bots from training bots, and an unsupported "1.8x more citations" schema
+  claim is replaced. Where they disagree with `search-visibility`, that skill wins.
+
 ## [1.18.2] - 2026-10-06
 
 ### Changed

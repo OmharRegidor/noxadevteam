@@ -391,6 +391,9 @@ Agent({
              6. Skill('dead-code-detector')
              7. Skill('file-size-guard')
 
+           Public website: also follow Skill('search-visibility') sections 1, 2 and 4, and the
+           plan's 'Search visibility' section, on every public page.
+
            Output your Mode B template. For each component, cite the auditor verdict
            and quote the codebase-map row that justified the reuse/new decision.
            Return: paths to files written + Build report (Mode B format)."
@@ -422,6 +425,9 @@ Agent({
            After all files are written:
              3. Skill('dead-code-detector')
              4. Skill('file-size-guard')
+
+           Public website: also build the server side of Skill('search-visibility'): status
+           codes, redirects, sitemap.xml, robots.txt, and the IndexNow ping.
 
            Output your Mode B template. Cite the auditor verdict per file.
            Return: paths to files written + Build report (Mode B format)."

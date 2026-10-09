@@ -62,6 +62,7 @@ then "One-off or subscription?", then "What happens when a payment fails?".
 | Look and feel | Is there a site or app it should feel like? An existing brand? |
 | Devices | Phone, computer, or both? Which matters most? |
 | Size | About how many users or records in the first year? |
+| Being found (public sites) | Which searches or questions should bring people here? Which city or area? May AI companies use the site to train their models? |
 | Done means | How will you know it worked? |
 | Timing | When is it needed? What could wait for a later version? |
 | Existing app (`/noxa-extend`) | What must not change? Which existing screens or parts should it reuse? |

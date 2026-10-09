@@ -239,6 +239,7 @@ skills/
   plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
   goal-and-loop/         # When to use /goal (Bryl writes the line) and /loop (Gab watches deploys/CI)
   unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
+  search-visibility/     # SEO + AEO + GEO for every public site: plan, build, and a pre-launch check
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration

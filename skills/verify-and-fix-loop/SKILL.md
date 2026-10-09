@@ -205,6 +205,9 @@ For any flow with a hover, scroll reveal, transition, preloader, menu or carouse
    - once a round's findings are written, Franco copies only the frames he cites into
      `.noxa/<slug>/artifacts/evidence/` and deletes the rest of that round's runs with `clean`
 
+**Search lane, inside Franco, on public websites.** Franco runs the search check from the
+`search-visibility` skill (section 6) on every public route; each failure is a `static` finding.
+
 **Flow lane, inside Franco, every run with a user flow.** Franco runs his "Flow check on video" on
 the plan's main journey: a Playwright Test spec that keeps a video only when the flow fails, into
 `.noxa/<slug>/artifacts/flow-video`. A failing step is a `functional` finding with its frame and

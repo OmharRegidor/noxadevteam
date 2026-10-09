@@ -9,6 +9,12 @@ This skill implements production-grade SEO and AEO (Answer Engine Optimization) 
 
 Read this entire file before writing any frontend code. Apply after the design pattern is selected and alongside zeta-web-standards.
 
+> **Updated October 2026.** Where this file disagrees with the `search-visibility` skill, that
+> skill wins: it was checked against current Google, Bing and AI-vendor docs. In short: FAQ and
+> HowTo rich results are gone, `llms.txt` has no effect, and only search bots decide AI-search
+> visibility.
+
+
 ## Relationship to zeta-web-standards
 
 zeta-web-standards Section 7 covers basic SEO: title tag, meta description, canonical URL, heading hierarchy, alt text, semantic HTML, and basic LocalBusiness schema. **This skill replaces and extends Section 7 entirely.** Everything in zeta Section 7 still applies, but this skill adds layers on top. If there is a conflict, this skill wins for SEO-related decisions.
@@ -162,7 +168,7 @@ Choose schemas based on the client's vertical. Most pages need 2-4 schema types 
 
 **1. Primary Business Schema** — always include. Use the most specific `@type` from the table above.
 
-**2. FAQPage Schema** — include whenever the page has an FAQ section (which should be most landing pages). This is a top priority because it directly powers rich snippets and AI search answers.
+**2. FAQPage Schema** — optional. Google ended FAQ rich results on 7 May 2026, and the markup showed no AI-citation lift in studies. A visible FAQ section still helps answers (AEO): keep every question and answer in the page text.
 
 **3. BreadcrumbList Schema** — include on all pages. Even single-page sites benefit from a breadcrumb showing Home > Page Name.
 
@@ -444,7 +450,7 @@ Run this checklist after the zeta-web-standards self-review pass. Every item mus
 
 **Structured data:**
 - [ ] Primary business schema present (most specific `@type` for the vertical)
-- [ ] FAQPage schema present (if page has FAQ section)
+- [ ] FAQ answers are visible page text (FAQPage schema optional: no rich result since May 2026)
 - [ ] BreadcrumbList schema present
 - [ ] Service schema present (if page describes services)
 - [ ] All schemas combined in a single `@graph` JSON-LD block

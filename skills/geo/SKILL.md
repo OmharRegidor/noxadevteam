@@ -8,6 +8,12 @@ description: Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix 
 This skill makes every client page citable by AI search engines. It sits on top of traditional SEO (handled by the seo-aeo skill) and adds the content structure, entity signals, and technical patterns that determine whether AI engines extract, cite, and recommend a page.
  
 Read this entire file before writing any frontend code.
+
+> **Updated October 2026.** Where this file disagrees with the `search-visibility` skill, that
+> skill wins: it was checked against current Google, Bing and AI-vendor docs. In short: FAQ and
+> HowTo rich results are gone, `llms.txt` has no effect, and only search bots decide AI-search
+> visibility.
+
  
 ## Why This Matters
  
@@ -51,7 +57,7 @@ What this skill adds:
 - Citation block patterns
 - Fan-out query coverage
 - Passage-level optimisation
-- llms.txt guidance
+- AI crawler access (robots.txt)
 ---
  
 ## 1. Quick Answer Block
@@ -233,7 +239,7 @@ AI engines weight recency when selecting sources. Content from 2024 without upda
  
 ## 7. AI Crawler Accessibility
  
-AI crawlers (GPTBot, ClaudeBot, PerplexityBot, GoogleOther) must be able to read the page content.
+AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot, plus Googlebot and Bingbot) must be able to read the page content.
  
 ### Rules
  
@@ -243,38 +249,9 @@ AI crawlers (GPTBot, ClaudeBot, PerplexityBot, GoogleOther) must be able to read
  
 **Schema in the HTML**: JSON-LD must be in the initial page source, not injected by JS.
  
-**robots.txt guidance**: Flag to client that their robots.txt should not block AI crawlers. Recommend allowing:
-```
-User-agent: GPTBot
-Allow: /
- 
-User-agent: ClaudeBot
-Allow: /
- 
-User-agent: PerplexityBot
-Allow: /
- 
-User-agent: Google-Extended
-Allow: /
-```
- 
-**llms.txt** (optional, flag to client): A plain text file at the site root that helps AI systems understand the site structure. Similar to robots.txt but for LLMs. Format:
- 
-```
-# [Business Name]
-> [One-line description]
- 
-## Services
-- [Service 1]: [URL]
-- [Service 2]: [URL]
- 
-## Contact
-- Phone: [number]
-- WhatsApp: [number]
-- Address: [address]
-```
- 
-Flag llms.txt as a recommendation in the handoff document. Do not block delivery on it.
+**robots.txt guidance**: allow the search bots, which decide whether AI assistants can find and cite the page: OAI-SearchBot and ChatGPT-User (ChatGPT), Claude-SearchBot and Claude-User (Claude), PerplexityBot (Perplexity), Googlebot (Google, AI Overviews), Bingbot (Bing, Copilot). The training bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) only feed model training: allow or block them as the client chooses; blocking them does not hide the site from AI search. Also check the client's CDN or firewall bot settings. Full table: the `search-visibility` skill, section 3.
+
+**No llms.txt.** Google does not use it, and no AI system was found to read it (checked October 2026). Do not add it or recommend it.
  
 ---
  
@@ -317,9 +294,9 @@ This pattern is optional but recommended for pricing sections and key service de
 These extend the seo-aeo schema rules with GEO-specific additions.
  
 ### Triple schema stacking
-Research shows pages with Article + ItemList + FAQPage get 1.8x more citations than single-schema pages. For service business landing pages, the equivalent triple stack is:
+Schema alone did not raise AI citations in a 2026 study of 1,885 pages, so treat it as an accuracy and identity signal, not a citation boost. The usual stack for a service business page is:
  
-**AutoRepair (or vertical-specific) + FAQPage + BreadcrumbList + Service**
+**AutoRepair (or vertical-specific) + BreadcrumbList + Service** (FAQPage optional: no rich result since May 2026)
  
 The seo-aeo skill already requires these. This skill adds:
  

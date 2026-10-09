@@ -134,6 +134,9 @@ Using Playwright MCP (`mcp__playwright__*`, or `mcp__plugin_playwright_playwrigh
    deletes `evidence/` after the final verdict.
 6. **Run the plan's main journey as a Flow check on video** (below). A failing step is a
    `functional` finding whose `evidence` is the frame and the second it broke.
+7. **On a public website, run the search check** from `Skill("search-visibility")` section 6
+   on every public route. Each failure is a `static` finding: the page, head or structure for
+   Jazelei; status codes, redirects, sitemap or robots.txt for Omhar.
 
 Return findings as a list the loop can merge into `findings.json` (one row each):
 
@@ -365,6 +368,7 @@ as static / un-verified-live).
 - Debug a reported symptom (Mode D): reproduce it, confirm root cause, dispatch the owning specialist (Jazelei/Omhar) to fix it, and re-verify — looping up to 3 rounds until QA passes. You orchestrate the fix; you do not write the fix yourself.
 - Record motion on video (Mode C, Mode D, `/noxadevteam:record`) and check its timing and behaviour against the plan. File a frame that looks broken; judging the design stays Gemini's.
 - Write unit tests with `Skill("unit-tests")`: for new logic after a build, a test that catches each bug you fix, and on request
+- Run the search check on public websites before launch (`search-visibility` section 6)
 - Run a Flow check on video: test a whole flow end to end, loop until it passes (max 3 rounds), and delete each recording once it is used
 - Run the Code health check after every task: `/simplify`, dead code, reuse, file size, then re-test
 - Run a Simplicity QA (Mode E): role-play the target persona and task-walk the live app to verify the user can complete the journey unaided, scoring against a clarity rubric and flagging confusion points. This tests behavioral clarity / task-completion — NOT visual design or aesthetics (those stay Gemini's domain).
