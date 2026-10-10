@@ -3,6 +3,29 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.20.0] - 2026-10-10
+
+### Added
+- **`secret-safety` skill**, from the user's API security guidelines: where keys leak (built JS,
+  public env-var prefixes, browser calls to paid APIs, browser storage, git), the backend-proxy
+  pattern, and Custodio's pre-launch scan of the build output. A leaked secret is P0 and the key
+  must be rotated. Wired into Custodio (mandatory), Omhar and Jazelei.
+- **`/noxadevteam:demo-video <url>` and the `demo-video` skill: narrated demo videos.** Franco
+  writes a short script (what to say, what to click), the user approves the words, then
+  `skills/demo-video/scripts/demo.py` makes the voice first, records the browser doing each
+  step while its voice plays (a drawn cursor glides to each target and shows a click ring;
+  typing is visible), and joins voice, video and captions into one MP4 (H.264, AAC, a caption
+  track, plus a `.srt`). It installs itself on first run, shares Chromium with
+  `video-capture`, and deletes its working files.
+- **Voices:** ElevenLabs or OpenAI when a key is set, otherwise the computer's own voice
+  (macOS `say`, preferring a Premium voice if installed; Windows built-in; Linux espeak-ng).
+  Kokoro and Piper were tested and left out: Kokoro needs Python 3.10+, and Piper's macOS
+  package fails on Python 3.9.
+- **Tested on macOS:** a 5-step demo of a sample booking site came out at 21 s and 0.7 MB in
+  34 s, including the first-run install; audio, captions and the on-screen steps lined up.
+  Windows and Linux voices are written but untested.
+- The build reports' "Suggested next step" mentions the demo video on GREEN.
+
 ## [1.19.0] - 2026-10-09
 
 ### Added

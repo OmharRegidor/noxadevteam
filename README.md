@@ -119,6 +119,14 @@ When you already have a working app and want to add a feature *into* it (not fro
 
 Runs the front half of `/noxa-build` or `/noxa-extend` (whichever fits) and stops before any code is written: the grill, the plan page, and the mockup, each approved by you. To build it later, run `/noxadevteam:noxa-build <slug>` (or `noxa-extend`); it finds the approved plan and starts from there.
 
+### Narrated demo video
+
+```
+/noxadevteam:demo-video http://localhost:3000 "the booking flow"
+```
+
+Franco writes a short script, you approve the words, then an AI voice explains each step while the browser shows it. You get one MP4 with captions. The free computer voice works with no setup; an OpenAI or ElevenLabs key gives a more human voice.
+
 > **When to use which:** `/noxa-build` for empty/greenfield. `/noxa-extend` for "I have a working app, add this feature without breaking what's there." `/noxa-verify` for "I have code that already exists, just QA + fix it."
 
 ### Verify & fix existing code
@@ -215,6 +223,7 @@ commands/
   recall.md             # Diwa: recall what you've logged about a topic (read-only)
   record.md             # Franco: record a site's motion on video → frames + declared timings
   plan.md               # Grill → plan page → mockup, then stop before any code (write)
+  demo-video.md         # Franco: narrated demo video of a website (script + AI voice + browser)
   {name}.md             # Solo-review wrapper for each specialist
   agents/
     {name}.md           # Full persona definition for each specialist
@@ -240,6 +249,8 @@ skills/
   goal-and-loop/         # When to use /goal (Bryl writes the line) and /loop (Gab watches deploys/CI)
   unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
   search-visibility/     # SEO + AEO + GEO for every public site: plan, build, and a pre-launch check
+  secret-safety/         # Keep API keys out of the browser and git; Custodio's leak scan
+  demo-video/            # Narrated demo video: script + AI voice + Playwright recording → MP4 (Python)
   {react,typescript}-best-practices.md, react-performance.md
 hooks/
   hooks.json            # PreToolUse registration

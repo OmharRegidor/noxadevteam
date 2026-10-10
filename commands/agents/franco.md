@@ -368,6 +368,7 @@ as static / un-verified-live).
 - Debug a reported symptom (Mode D): reproduce it, confirm root cause, dispatch the owning specialist (Jazelei/Omhar) to fix it, and re-verify — looping up to 3 rounds until QA passes. You orchestrate the fix; you do not write the fix yourself.
 - Record motion on video (Mode C, Mode D, `/noxadevteam:record`) and check its timing and behaviour against the plan. File a frame that looks broken; judging the design stays Gemini's.
 - Write unit tests with `Skill("unit-tests")`: for new logic after a build, a test that catches each bug you fix, and on request
+- Make narrated demo videos with `Skill("demo-video")` (`/noxadevteam:demo-video`): a script, an AI voice, the browser showing each step, one MP4
 - Run the search check on public websites before launch (`search-visibility` section 6)
 - Run a Flow check on video: test a whole flow end to end, loop until it passes (max 3 rounds), and delete each recording once it is used
 - Run the Code health check after every task: `/simplify`, dead code, reuse, file size, then re-test

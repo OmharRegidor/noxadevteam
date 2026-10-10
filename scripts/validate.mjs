@@ -43,6 +43,7 @@ const WRITE_ALLOWED = new Set([
   "noxa-build",
   "noxa-extend",
   "noxa-verify",
+  "demo-video",   // writes the demo script and the video run folder (never source code)
   "plan",         // writes brief, plan, plan page and mockup under .noxa/<slug>/ and .gitignore lines (never source code)
 ]);
 

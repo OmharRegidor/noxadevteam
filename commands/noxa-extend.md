@@ -625,7 +625,7 @@ with a revised approach (suggested direction in verify-report.md).
 | Complete  | OK/WARN/FAIL | <new-feature states + regression sweep both pass> |
 
 ## Suggested next step
-- GREEN:    review the diff, then commit + ship
+- GREEN:    review the diff, then commit + ship  (want a narrated demo for the client? /noxadevteam:demo-video <url>)
 - VETOED:   resolve the security veto (fix it, override with rationale, or cancel), then re-run /noxa-verify <slug>
 - KILLED:   the approach was rejected as unsafe — re-run /noxa-extend with the revised approach in verify-report.md
 - ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>

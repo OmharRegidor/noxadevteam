@@ -54,6 +54,7 @@ is found automatically (Obsidian's own config) or via `NOXA_OBSIDIAN_VAULT`.
 | `/bryl` `/jazelei` `/omhar` `/custodio` `/franco` `/manny` `/gab` `/gemini` `/android` | Run one specialist solo | Mostly read-only (jazelei/gemini build, franco debugs) |
 | `/log` | Diwa logs a piece of knowledge to your Obsidian vault (auto-classified Dev/Life) | Writes to the vault, not the repo |
 | `/record` | Franco records a website's motion on video and describes it back in words + numbers, so an effect you can't describe can be rebuilt | Writes only its own recordings (scratchpad or `.noxa/<slug>/artifacts/`) |
+| `/demo-video` | Franco makes a narrated demo video of a website: a short script you approve, an AI voice explaining each step while the browser shows it, one MP4 with captions | Writes only its run folder (scratchpad or `.noxa/<slug>/artifacts/demo`) |
 | `/recall` | Diwa recalls what you've logged about a topic | No (read-only) |
 
 The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `/gab`,
@@ -88,6 +89,8 @@ The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `
 | `video-capture` | Records motion on video, cuts it into frames an AI can read, and reports the timing the page's CSS declares. Franco's motion lane in the verify loop |
 | `grill-me` | Bryl asks the user rounds of plain questions, each with a recommended answer, until nothing is unclear; facts are looked up, never asked; ends with a confirmed "Here's what I understood" saved as `brief.md`. The first step of every new feature or system |
 | `plan-page` | Bryl turns `plan.md` into a plain-words web page with flow diagrams for the user to approve (`template.html`); opened in the browser and, when available, a private claude.ai link |
+| `secret-safety` | Keeps API keys out of the browser and git: backend proxy, server-only env vars, `HttpOnly` cookies, a build-output key scan. Custodio checks it (leak = P0 + rotate the key); Omhar and Jazelei build to it. From the user's API security guidelines |
+| `demo-video` | Script + AI voice + browser recording = one narrated MP4 with captions. Free computer voice by default; OpenAI or ElevenLabs when a key is set. Installs itself on first run. Franco |
 | `search-visibility` | Every public website gets strong SEO, AEO and GEO, from research checked on 9 Oct 2026: server-rendered pages, clean titles, canonical, sitemap and status codes; answer-first content; AI search bots allowed (training bots per client); structured data that matches the page. Bryl plans it, Jazelei and Omhar build it, Franco checks it before launch |
 | `unit-tests` | Franco writes unit tests with the project's runner (Vitest or Jest): the new logic after each build, a test for every bug he fixes, and on request. Fast, isolated, edge cases included; a new runner needs your approval |
 | `goal-and-loop` | When to use Claude Code's `/goal` (keep working until a checkable finish line is true; only the user can start it, so Bryl writes the line to paste, e.g. after an `ESCALATE`) and `/loop` (Gab watches a deploy, CI run, migration or DNS on a timer, after the user agrees) |
