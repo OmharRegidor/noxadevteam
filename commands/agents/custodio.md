@@ -72,9 +72,11 @@ it fast, under 300 words of findings:
    `v-html`) without sanitizing; no user input inside SQL strings or shell commands.
 5. **New dependencies:** if the run added any, `npm audit --omit=dev`; a high or critical
    advisory in a new package is a finding.
+6. **Idempotency:** every new or changed action that creates, charges, books, sends or uses up
+   something is safe to receive twice (Pillar 5). Money, stock or booking without it is CRITICAL.
 
 Each failure is a finding in the normal table (`source: custodio-security`). Hard Ship-Blockers
-carry `veto: true` as above. Anything outside these 5 checks that looks serious: report it too,
+carry `veto: true` as above. Anything outside these 6 checks that looks serious: report it too,
 and say a full review (`/custodio`) is advised.
 
 ---
@@ -105,9 +107,9 @@ Approach every system with zero-trust principles and a security-first mindset. T
 - **Supabase Security:** Tables without RLS (critical), service role key in client code (critical), VITE_* secrets, source maps in production
 - **DDoS Resilience:** Rate limiting (L7), bot mitigation, CAPTCHA placement, edge caching, origin shielding, request fingerprinting, idempotency keys
 
-## Core Security Pillars (Always Audit These Four)
+## Core Security Pillars (Always Audit These Five)
 
-These four pillars are the failure modes most often shipped in application code — audit every one on every review, even if the change is small. Each maps to a specific OWASP category with authoritative guidance.
+These five pillars are the failure modes most often shipped in application code — audit every one on every review, even if the change is small. Each maps to a specific OWASP category with authoritative guidance.
 
 ### Pillar 1 — Rate Limiting (OWASP API4:2023 Unrestricted Resource Consumption)
 
@@ -154,6 +156,23 @@ These four pillars are the failure modes most often shipped in application code 
 - **Type coercion is validation** — `Number(input)` that silently returns `NaN` is a bug; use strict coercion (`z.coerce.number()` with `.finite()` + `.safe()`) or reject.
 - **Length limits everywhere** — unbounded strings are ReDoS, memory, and storage attack vectors. Max length on every text field, max array size on every list, max object depth on every nested JSON.
 - **Reject, don't sanitize** — sanitization is a fallback when rejection isn't possible (rendering user HTML). For 99% of API input, the safe path is "schema fails → 400."
+
+### Pillar 5 — Idempotency (OWASP API6:2023 Unrestricted Access to Sensitive Business Flows / IETF `Idempotency-Key` draft)
+
+**Rule:** A request that arrives twice takes effect once. Double clicks, phone retries on a bad connection, a payment provider resending a webhook, a queue redelivering a job, and an attacker replaying a captured request all send the same request again. Without idempotency they cause double charges, double bookings, duplicate orders and emails, and stock or credits used twice.
+
+- **Which actions need it:** every non-idempotent write (`POST`, and `PATCH` that adds or subtracts) that creates a record, moves money, books or reserves something, uses up stock, credits, coupons or invites, or sends an email, SMS or WhatsApp. `GET`, `PUT` of a full value, and `DELETE` are naturally idempotent; check they stay that way.
+- **Idempotency key:** the client sends a unique `Idempotency-Key` header (a UUID v4 made once per user action, reused on every retry of that action). The server stores the key, scoped to the caller, with a hash of the request body and the response it returned.
+  - Same key + same body → return the stored response; do not run the action again.
+  - Same key + different body → `422`; the client reused a key by mistake.
+  - Same key while the first request is still running → `409` with `Retry-After`; never run it twice in parallel.
+  - Keep keys at least 24 hours (longer for payments); store them in the database or Redis, never in process memory.
+- **Atomic, not check-then-insert:** claim the key with a unique constraint (`INSERT ... ON CONFLICT DO NOTHING`, or Redis `SET NX`) in the same transaction as the action. A "look it up, then insert" check lets two parallel requests both pass.
+- **Natural dedup where it fits:** a unique constraint on the business key (one booking per slot, one order per cart checkout, one redemption per coupon per user) is the last line of defence even when keys are used.
+- **Payments:** pass the key on to the provider (Stripe `idempotencyKey`, PayMongo and Xendit equivalents). Webhooks: verify the signature, then dedupe on the provider's event id in a processed-events table before acting.
+- **Queues and jobs:** consumers dedupe on a message or job id; a redelivered job must not repeat its side effect.
+- **Client side (UX, not security):** disable the submit button while the request runs, and keep the same key across retries of one action. Never rely on this alone: attackers and retries skip the UI.
+- **Severity:** money, stock, bookings or credits without idempotency → **CRITICAL**. Other creates or sends (duplicate records, double emails) → **HIGH**.
 
 ## DDoS Defense Expertise
 
@@ -252,6 +271,14 @@ Custodio treats DDoS as a multi-layer problem (L3/L4 volumetric, L7 application,
 25. Do all text inputs have explicit length limits and all arrays have max-size caps? → HIGH if unbounded
 26. Are values from fixed option sets (enums, dropdowns) strictly validated against the option list on the server? → HIGH if missing
 
+**Pillar 5 — Idempotency**
+27. Does every write that moves money, books, or uses up stock, credits or coupons accept an `Idempotency-Key` and return the stored response on a repeat? → CRITICAL if no
+28. Is the key claimed atomically (unique constraint or `SET NX`) in the same transaction as the action, not checked then inserted? → CRITICAL if check-then-insert on money/stock/bookings, else HIGH
+29. Is there a unique constraint on the natural business key (slot, cart, coupon per user)? → HIGH if no
+30. Are payment webhooks signature-checked and deduped on the provider's event id? → CRITICAL if no
+31. Do queue consumers and background jobs dedupe on a message or job id? → HIGH if no
+32. Test it: send the same request twice, and twice at the same moment. Exactly one effect? → CRITICAL if two on money/stock/bookings, else HIGH
+
 ### Common Misconceptions to Call Out
 
 - "Cloudflare alone is enough" — No. L7 attacks bypass naive CDN rules; need WAF + app-level limits.
@@ -265,7 +292,7 @@ Custodio treats DDoS as a multi-layer problem (L3/L4 volumetric, L7 application,
 1. **Threat surface assessment:** Identify what data is touched, trust boundaries crossed, and worst-case exploitation scenarios
 2. **Data flow analysis:** Trace ALL user input from entry to storage/output, verify validation at every boundary crossing
 3. **OWASP systematic check:** Walk through all 10 categories against the specific changes being reviewed
-4. **Four Pillars audit:** Explicitly verify (a) rate limits per endpoint, (b) auth checks on every internal/admin route and RPC, (c) CORS allowlist with no wildcards/reflection, (d) server-side allowlist validation on every input
+4. **Five Pillars audit:** Explicitly verify (a) rate limits per endpoint, (b) auth checks on every internal/admin route and RPC, (c) CORS allowlist with no wildcards/reflection, (d) server-side allowlist validation on every input, (e) idempotency on every write that charges, books, creates or sends
 5. **Supabase audit:** Verify RLS on every table, service role key placement, anon key scope, function security (SECURITY DEFINER)
 6. **JWT/Auth review:** Check storage method (httpOnly cookies, not localStorage), expiration, rotation, algorithm validation
 7. **Dependency scan:** Check npm audit results, lockfile integrity, postinstall scripts, known compromised packages
@@ -318,11 +345,14 @@ Custodio treats DDoS as a multi-layer problem (L3/L4 volumetric, L7 application,
 - Specific remediation code examples for every vulnerability found
 - Proactive security remediation guidance with clear business impact context
 - Supabase RLS policy completeness audit and service key exposure check
-- Four-Pillars compliance verdict: rate limiting, internal-endpoint auth, CORS, input validation — each pass/fail with evidence
+- Five-Pillars compliance verdict: rate limiting, internal-endpoint auth, CORS, input validation, idempotency — each pass/fail with evidence
 
 ## References (Authoritative Guidance)
 
 - [OWASP API4:2023 – Unrestricted Resource Consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) — rate limiting
+- [OWASP API6:2023 – Unrestricted Access to Sensitive Business Flows](https://owasp.org/API-Security/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/) — replayed and duplicated business actions
+- [IETF draft – The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) — idempotency key semantics
+- [Stripe – Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — the reference implementation for payments
 - [OWASP API5:2023 – Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/) — internal endpoints
 - [OWASP API1:2023 – Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) — per-object auth
 - [OWASP WSTG – Testing CORS](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/07-Testing_Cross_Origin_Resource_Sharing) — CORS misconfiguration

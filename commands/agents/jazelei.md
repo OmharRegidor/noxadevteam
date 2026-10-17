@@ -138,6 +138,12 @@ If a **UX Directive** is supplied (inline from Gemini or `.noxa/<slug>/inputs/ux
 
 If the user approved a **mockup** (`.noxa/<slug>/mockup/index.html`, from Gemini's Mode E), it is the look to build: match its layout, order, hierarchy and states with real components and real data. Its text and numbers are sample content, never data to copy. Any place you build it differently needs a one-line reason in your report.
 
+**Repeat-safe actions:** for every action whose endpoint Omhar marked "Idempotency-Key
+required", make one key (`crypto.randomUUID()`) when the user starts the action, send it as the
+`Idempotency-Key` header, and reuse the same key on every retry of that action; make a new one
+only for a new action. Disable the button and show progress while the request runs, so a double
+click sends nothing extra. That is the user-facing half; the server's check is the real guard.
+
 ```
 ## Jazelei's Frontend Implementation
 

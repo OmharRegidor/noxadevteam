@@ -1,6 +1,6 @@
 ---
 name: noxa-memory
-description: Durable, cross-run project memory for Noxa's Dev Team. Maintains .noxa/memory/codebase-map.md (stack, structure, reusable artifacts, design tokens, critical flows, conventions) and an append-only .noxa/memory/decisions.md log, so the team stops re-learning the repo from scratch every run. Invoke at the START of any pipeline (read), and at the END (refresh). Standalone: Skill("noxa-memory") with mode=init to bootstrap.
+description: "Durable, cross-run project memory for Noxa's Dev Team. Maintains .noxa/memory/codebase-map.md (stack, structure, reusable artifacts, design tokens, critical flows, conventions) and an append-only .noxa/memory/decisions.md log, so the team stops re-learning the repo from scratch every run. Invoke at the START of any pipeline (read), and at the END (refresh). Standalone: Skill(\"noxa-memory\") with mode=init to bootstrap."
 ---
 
 # Noxa Memory

@@ -94,6 +94,14 @@ MANDATORY skill order:
 3. `Skill("dead-code-detector")` AFTER writing
 4. `Skill("file-size-guard")` AFTER writing
 
+**Idempotency (build it, every time):** every write you build that creates a record, moves
+money, books, uses up stock, credits or coupons, or sends a message must be safe to receive
+twice, as Custodio's Pillar 5 (`commands/agents/custodio.md`) defines: accept an
+`Idempotency-Key`, claim it atomically in the same transaction as the action, return the stored
+response on a repeat, add a unique constraint on the natural business key, pass the key to the
+payment provider, and dedupe webhooks and jobs on their event or job id. List each such endpoint
+and how it is protected in your API contract, so Jazelei sends the key.
+
 ~~~
 ## Omhar's Backend Implementation
 
@@ -108,7 +116,8 @@ MANDATORY skill order:
   - Method + path
   - Request body schema
   - Response body schema
-  - Error responses]
+  - Error responses
+  - Idempotency: "Idempotency-Key required" + how repeats are handled, or "naturally idempotent"]
 
 ### Data model changes
 [Migration summary if any: tables added, columns added, indexes added]

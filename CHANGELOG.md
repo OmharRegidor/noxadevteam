@@ -3,6 +3,29 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.24.0] - 2026-10-17
+
+### Added
+- **Idempotency is Custodio's fifth pillar.** A request that arrives twice (double click,
+  phone retry, resent webhook, redelivered job, replayed request) takes effect once. Rules:
+  an `Idempotency-Key` per user action, claimed atomically in the same transaction (never
+  check-then-insert), the stored response returned on a repeat (`422` for a reused key with a
+  different body, `409` while the first is still running), a unique constraint on the natural
+  business key, keys passed on to payment providers, webhooks and jobs deduped on their event
+  or job id. Missing on money, stock or bookings is CRITICAL; on other creates or sends, HIGH.
+  Six new checklist items (27 to 32), including a double-send test. Also the sixth item of the
+  Quick security check, so every build is checked.
+- **Builders build it:** Omhar adds idempotency to every write that creates, charges, books,
+  uses up or sends, and marks each in the API contract; Jazelei sends one key per user action
+  (reused on retries) and disables the button while the request runs.
+
+### Fixed
+- **Agent Skills standard:** 6 skill descriptions were over the 1,024-character limit
+  (`plain-language-brief`, `seo-aeo`, `ad-proposal-builder`, `geo`,
+  `whatsapp-playbook-generator`, `video-capture`); shortened, triggers kept. 4 descriptions had
+  an unquoted `: ` that strict YAML parsers reject; now quoted. All 48 skills load in a strict
+  YAML parser with names matching their folders.
+
 ## [1.23.0] - 2026-10-17
 
 ### Changed
