@@ -121,8 +121,10 @@ feature (`brief.md`'s Summary and Decisions) and `.noxa/memory/codebase-map.md` 
 `run_plan_and_checkpoint`, plus `builders` and `review_lanes`. Print:
 `🧭 Triage: <tier> (<name>) — <n files · domains · risk> → proceeding. Reply 'tier T<n>' to override.`
 - **T0 (solo) → fast-path.** Dispatch ONE specialist (dominant domain) to implement inline using
-  `brief.md` and `.noxa/memory/codebase-map.md` for context (strict reuse still applies); run a static check, show
-  `git diff --stat HEAD`, then go to STEP 7. Skip the per-run map, all gates, pressure-test, and
+  `brief.md` and `.noxa/memory/codebase-map.md` for context (strict reuse still applies); run a static check,
+  then dispatch Custodio for his **Quick security check** (`commands/agents/custodio.md`) on the
+  changed files (a finding goes back to the same specialist to fix the safe way, Custodio re-checks,
+  up to 2 rounds; anything still open is listed in the report), show `git diff --stat HEAD`, then go to STEP 7. Skip the per-run map, all gates, pressure-test, and
   multi-agent review.
 - **T1/T2/T3** continue: the per-run Codebase Map + gates run as today, with the pressure-test
   (`tier ≥ T2`) and review depth gated by tier.

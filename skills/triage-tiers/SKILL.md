@@ -30,8 +30,8 @@ T0/T1), regardless of score. State the override when it fires. The override only
 ## Tier → pipeline plan
 | Tier | UX discovery | Pressure-test | Plan + checkpoint | Builders | Review |
 |---|---|---|---|---|---|
-| T0 solo | no | no | no (inline) | 1 (dominant domain) | static only |
-| T1 pair | if UI | no | yes | 1–2 + contracts | verify-fix light (Franco + static) |
+| T0 solo | no | no | no (inline) | 1 (dominant domain) | static + Custodio quick security check |
+| T1 pair | if UI | no | yes | 1–2 + contracts | verify-fix light (Franco + static + Custodio quick security check) |
 | T2 squad | if UI | yes | yes | 2 + contracts | Gemini · Franco · Custodio |
 | T3 full | if UI | yes | yes | 2–3 + contracts | all reviewers; security always; +Manny, +Gab if infra, +Android if mobile |
 

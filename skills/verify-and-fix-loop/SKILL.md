@@ -168,8 +168,9 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
     `done`, `not done` or `waiting on you`. Each `not done` → finding with `category: goal`,
     severity P1 (P0 for G1, the main journey). He returns the goal table with his findings.
 
-**Security lane — Custodio (model: opus):** only if changed files warrant it (auth,
-data, payments, server input). Read `commands/agents/custodio.md`. Findings →
+**Security lane — Custodio (model: opus):** runs on **every** loop. On T0 and T1 he runs his
+**Quick security check**; on T2 and above, his full review, which goes deep on auth, data,
+payments and server input. Read `commands/agents/custodio.md`. Findings →
 `source: custodio-security`. On a **Hard Ship-Blocker** (RLS off · service key in client ·
 no rate limiting · admin route with no auth), Custodio sets `veto: true` and either
 `veto_kind: "veto"` (serious issue → must be fixed the safe way, never shipped as is) or

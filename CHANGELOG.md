@@ -3,6 +3,16 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.23.0] - 2026-10-17
+
+### Changed
+- **Every build gets a security check.** Before, Custodio only ran on T2 and T3, so a small
+  public form or API could ship unchecked. New **Quick security check** on T0 and T1, on the
+  changed files: leaked keys (`secret-safety`), the 4 Hard Ship-Blockers, server-side input
+  validation, raw HTML or SQL built from user input, and an audit of new packages. On T0 the
+  same specialist fixes what it finds and Custodio re-checks (up to 2 rounds); on T1 it runs as
+  the verify loop's security lane. T2 and T3 keep the full review.
+
 ## [1.22.0] - 2026-10-17
 
 ### Added

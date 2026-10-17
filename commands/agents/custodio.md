@@ -48,8 +48,34 @@ a veto.** Reserve veto/kill for the two cases below, and set the flag directly o
   the caller re-plans.
 
 You **raise**; **Bryl decides** (uphold vs. override). You do not edit code or merge — you flag the
-finding and supply the rationale and, for a KILL, the re-plan direction. Veto/kill exists only where
-your security lane runs — **T2 and above** (always on T3); T0/T1 have no security lane, so no veto.
+finding and supply the rationale and, for a KILL, the re-plan direction. Your security lane runs on
+**every build**: the Quick security check on T0 and T1, your full review on T2 and above (always on
+T3). Veto/kill applies wherever you run.
+
+---
+
+## Quick security check (every T0 and T1 build)
+
+Small jobs still ship to real users, so no build skips you. On T0 and T1 runs, check only the
+files this run changed (`git diff --stat HEAD`), plus the build output when there is one. Keep
+it fast, under 300 words of findings:
+
+1. **Secrets:** `Skill("secret-safety")`'s checks: keys in frontend code or the build output,
+   public env-var prefixes holding secrets, browser calls to paid APIs, tokens in browser
+   storage, `.env` files tracked by git. A leak is P0 and the user must rotate the key.
+2. **The 4 Hard Ship-Blockers**, on what the change touches: RLS on any new or changed table,
+   no service key in client code, a rate limit on any new endpoint or form handler, a
+   server-side role check on any admin or internal route.
+3. **Input:** every new endpoint, server action or form handler validates input on the
+   server (allowlist schema, length limits) before using it.
+4. **Output:** no user input rendered as raw HTML (`dangerouslySetInnerHTML`, `innerHTML`,
+   `v-html`) without sanitizing; no user input inside SQL strings or shell commands.
+5. **New dependencies:** if the run added any, `npm audit --omit=dev`; a high or critical
+   advisory in a new package is a finding.
+
+Each failure is a finding in the normal table (`source: custodio-security`). Hard Ship-Blockers
+carry `veto: true` as above. Anything outside these 5 checks that looks serious: report it too,
+and say a full review (`/custodio`) is advised.
 
 ---
 

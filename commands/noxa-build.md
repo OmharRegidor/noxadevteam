@@ -126,7 +126,10 @@ If the user replies `tier T<n>` before the next gate, update `triage.md` and rec
 The tier governs the rest of the pipeline:
 - **T0 (solo) → fast-path.** Skip STEP 0.5–4. Dispatch ONE specialist for the dominant domain
   (frontend → Jazelei, backend → Omhar, otherwise Bryl) to implement the change inline against
-  `feature.md` and `brief.md`. Then run a static check (`tsc --noEmit` / lint / build if the repo has them), show
+  `feature.md` and `brief.md`. Then run a static check (`tsc --noEmit` / lint / build if the repo has them),
+  then dispatch Custodio for his **Quick security check** (`commands/agents/custodio.md`) on the
+  changed files. A finding goes back to the same specialist to fix the safe way, and Custodio
+  re-checks, up to 2 rounds; anything still open is listed in the report. Show
   `git diff --stat HEAD`, and go to STEP 5. No checkpoint.
 - **T1/T2/T3** continue below, with each optional step gated by the triage flags.
 
@@ -567,7 +570,7 @@ Invoke the engine skill in the orchestrator session:
 Skill("verify-and-fix-loop")
 ~~~
 
-Select review lanes from triage's `review_lanes`: **T1** = light (Franco functional + static only);
+Select review lanes from triage's `review_lanes`: **T1** = light (Franco functional + static + Custodio's Quick security check);
 **T2** = Gemini · Franco · Custodio (the default below); **T3** = all reviewers with **security
 always** (Custodio), plus Manny (scope), Gab (if infra changed), Android (if mobile).
 **When an approved mockup exists, add Gemini's visual lane on every tier**, at least for the
@@ -590,7 +593,7 @@ The skill runs the full loop and owns the mechanics (see `skills/verify-and-fix-
      success, plus console errors and failed network requests.
    - **visual** — Gemini (opus) reviews the rendered screenshots.
    - **functional** — Franco (opus) verifies flows + edge cases.
-   - **security** — Custodio (opus) if changed files warrant it.
+   - **security** — Custodio (opus) on every run: Quick security check on T1, full review on T2+.
 2. **Triage** — Bryl dedupes, sets severity (with SLC escalation), assigns an owner.
 3. **Gate** — GREEN when zero P0/P1 remain, static passes, runtime passes (or is flagged
    unavailable), and visual review is clean.
