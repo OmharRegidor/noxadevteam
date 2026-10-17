@@ -144,7 +144,12 @@ They spend paid credits. Check `get_usage.aiGenerationEnabled` first; if a call 
 `ai_subscription_required`, stop and do not retry. **Do not** unlock or install a paid
 component without the user's go-ahead.
 
-**Logos:** `search_logo` returns a brand's logo as JSX, one brand per call. Use it for a real
+**Inspiration and themes (free):** `get_inspiration` reranks components, themes and templates
+against the need and gives reasons; `search` with `type: "theme"` and `get_theme` return full
+light and dark token sets. Use them to learn, then build to the project's own tokens.
+
+**Logos:** `search_logo` returns SVG file URLs (light, and dark when themed) from the open svgl
+library; fetch the URL for the SVG markup. Use it for a real
 "trusted by" wall (taste 4.8). Only show logos of brands that really are customers.
 
 **Setup** (for the human, done once): get a free key at https://21st.dev/mcp, then in a normal

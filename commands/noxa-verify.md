@@ -1,6 +1,6 @@
 ---
 description: Run Noxa's Dev Team verify-and-fix loop on existing code — detect bugs (static + runtime + visual), auto-fix them, and re-verify until green
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, Bash(graphify:*), mcp__graphify__*, Bash(strix:*), Bash(docker:*)
 argument-hint: <files | branch | feature description to verify>  (optional — defaults to current changes)
 ---
 

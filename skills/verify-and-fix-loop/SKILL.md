@@ -170,7 +170,11 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
 
 **Security lane — Custodio (model: opus):** runs on **every** loop. On T0 and T1 he runs his
 **Quick security check**; on T2 and above, his full review, which goes deep on auth, data,
-payments and server input. Read `commands/agents/custodio.md`. Findings →
+payments and server input. Read `commands/agents/custodio.md`. On T2 and above he also runs
+**Strix** (`strix-pentest`) against the source and the running dev server, in the background,
+in round 1 (and again in the last round if round 1 found anything); each proven vulnerability
+becomes a finding. Strix, Docker or the user's model key missing: `strix: not run (<why>)`, and
+the lane continues without it. Findings →
 `source: custodio-security`. On a **Hard Ship-Blocker** (RLS off · service key in client ·
 no rate limiting · admin route with no auth), Custodio sets `veto: true` and either
 `veto_kind: "veto"` (serious issue → must be fixed the safe way, never shipped as is) or
@@ -306,7 +310,9 @@ Each fix-pass:
 - Re-runs `dead-code-detector` + `file-size-guard` on touched files.
 - Returns per-finding outcome: `fixed` (with the change) or `wontfix` (with a reason).
 
-Update `findings.json`: `open → fixing → fixed`/`wontfix`. Increment `round`. Loop to ①.
+Update `findings.json`: `open → fixing → fixed`/`wontfix`. Increment `round`. When a code graph
+exists (`codebase-graph`), run `graphify update .` so the next round's lanes query the fixed code.
+Loop to ①.
 A fix that breaks something else will surface next round as a new or `reopened` finding.
 
 ---
@@ -316,7 +322,7 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 After the loop returns its FINAL verdict (not at the per-round teardown in the runtime protocol), delete
 what is left of the recordings: run the `video-capture` tool's `clean` on each run folder in
 `.noxa/<slug>/artifacts/video`, and delete `.noxa/<slug>/artifacts/flow-video`, `.noxa/<slug>/artifacts/goal-video` and
-`.noxa/<slug>/artifacts/evidence`. The tool is `skills/video-capture/scripts/capture.py` in the installed
+`.noxa/<slug>/artifacts/evidence`, and any `strix_runs/` folder left by the security lane. The tool is `skills/video-capture/scripts/capture.py` in the installed
 plugin (`ls -d ~/.claude/plugins/cache/omhar/noxadevteam/*/skills/video-capture/scripts/capture.py`, highest
 version). This is the user's standing rule;
 recordings are not kept after the loop. The report describes each motion finding in words and numbers,

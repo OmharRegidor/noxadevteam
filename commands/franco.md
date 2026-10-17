@@ -1,6 +1,6 @@
 ---
 description: Franco - Senior QA Engineer review (testing, edge cases, coverage)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, mcp__plugin_playwright_playwright__*, Bash(python3:*), mcp__playwright__*
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(npx:*), Bash(ls:*), Edit, Write, LSP, mcp__plugin_playwright_playwright__*, Bash(python3:*), mcp__playwright__*, Bash(graphify:*), mcp__graphify__*
 model: opus
 argument-hint: [file-to-review | symptom-to-debug]
 ---

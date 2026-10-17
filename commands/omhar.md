@@ -1,6 +1,6 @@
 ---
 description: Omhar - Senior Backend Engineer review (API, database, system design, event-driven, caching, Docker, AWS, architecture)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP, Bash(graphify:*), mcp__graphify__*
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---

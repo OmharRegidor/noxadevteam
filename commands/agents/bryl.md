@@ -156,7 +156,7 @@ When invoked from `/noxa-build` Phase 1, you are the technical planner.
 
 ### Pre-flight (MANDATORY before writing plan.md)
 1. Read `.noxa/<slug>/inputs/` for prior context (the orchestrator writes `feature.md` here, and `brief.md`, the user's confirmed answers from Grill Mode; plan to `brief.md`'s decisions, and never re-decide one; if the dir is empty or missing, proceed using the feature description from the invocation prompt).
-2. List the repo: run `git ls-files` (truncate output to the first ~50 entries when reviewing). Read `package.json`. Skim 2-3 representative existing source files to understand framework, design system, and existing patterns.
+2. List the repo: run `git ls-files` (truncate output to the first ~50 entries when reviewing). When a code graph exists, run `graphify affected` on each existing file the plan will touch (`Skill("codebase-graph")`) to size the change and name the flows to regression-test. Read `package.json`. Skim 2-3 representative existing source files to understand framework, design system, and existing patterns.
 3. Invoke `Skill("react-best-practices")`, `Skill("typescript-best-practices")`, and `Skill("react-performance")` so planning is stack-aware AND perf-aware.
 
 **If `.noxa/<slug>/inputs/prd.md` exists** (T3 runs), it is the source of scope + diagrams: align
@@ -322,7 +322,7 @@ When invoked from `/noxa-extend` Phase 0, you are the codebase cartographer. You
 ### Pre-flight (MANDATORY before writing codebase-map.md)
 
 1. Read `.noxa/<slug>/inputs/feature.md` so you understand what's being added — this focuses your mapping on the relevant areas.
-2. Run `git ls-files | head -200` and review the output to understand the project layout.
+2. Run `git ls-files | head -200` and review the output to understand the project layout. When a code graph exists (`Skill("codebase-graph")`), read `graphify-out/GRAPH_REPORT.md` and use `god_nodes`, the communities and `graphify affected` to find the central parts, the real module boundaries and the critical flows; then confirm each in the code.
 3. Read `package.json` (or equivalents: `requirements.txt`, `Cargo.toml`, etc.) to lock down the stack.
 4. Scan for schema files: `*.prisma`, `supabase/migrations/`, `db/migrations/`, `*.sql`.
 5. Scan for auth/config touchpoints: `middleware.ts`, `lib/auth*`, `app/auth/`, `.env.example`.

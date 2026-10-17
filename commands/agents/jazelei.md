@@ -138,6 +138,8 @@ If a **UX Directive** is supplied (inline from Gemini or `.noxa/<slug>/inputs/ux
 
 If the user approved a **mockup** (`.noxa/<slug>/mockup/index.html`, from Gemini's Mode E), it is the look to build: match its layout, order, hierarchy and states with real components and real data. Its text and numbers are sample content, never data to copy. Any place you build it differently needs a one-line reason in your report.
 
+**Shared components:** before you change a component other screens already use, run `graphify affected "<Component>"` when a code graph exists (`Skill("codebase-graph")`), and check each screen it lists after the change.
+
 **Repeat-safe actions:** for every action whose endpoint Omhar marked "Idempotency-Key
 required", make one key (`crypto.randomUUID()`) when the user starts the action, send it as the
 `Idempotency-Key` header, and reuse the same key on every retry of that action; make a new one

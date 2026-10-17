@@ -86,6 +86,7 @@ settles; use the same rounds and recommendations.
 | Errors | When something fails, what should the person see and be able to do next? |
 | Keys and accounts | Which outside services need a key, and do you have each one now? (Never paste it in chat; it goes in `.env.local`.) |
 | New tools | May we add a new library or test tool if the project lacks one, or only use what is there? |
+| Attack testing | May the team attack-test the app with Strix on your local dev server (recommended)? Also on a deployed staging or live address? (It uses your own AI model account.) |
 | Existing data (`/noxa-extend`) | What happens to records saved before this change? |
 
 ## The ending: "Here's what I understood"

@@ -1,6 +1,6 @@
 ---
 description: Bryl - Senior PM / Team Lead review (scope, risk, requirements validation)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP, WebFetch
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP, WebFetch, Bash(graphify:*), mcp__graphify__*
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---

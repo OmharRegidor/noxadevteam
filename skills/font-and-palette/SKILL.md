@@ -68,7 +68,10 @@ Write these down at the top of `research.md`.
    `bg`, `surface`, `text`, `muted`, `primary`, `on-primary`, `border`, `success`, `warning`,
    `error`, in light mode, and in dark mode when the product has one. Follow `ui-craft`'s taste
    rules (section 4.2): one accent, saturation under 80%, no beige-and-brass or purple-gradient
-   default. Note what each main colour means in the client's country and category.
+   default. Note what each main colour means in the client's country and category. When the
+   21st MCP is available, `search` with `type: "theme"` (and `color` when the brief names one)
+   and read the best 3 to 5 with `get_theme` (free): real, tested light and dark token sets to
+   learn from or adapt. A palette taken from a theme still passes every check below.
 6. **Check every palette** with this skill's `scripts/palette_check.py palettes.json`: WCAG 2.2
    contrast for text (4.5), buttons and input edges (3), and a colour-blindness simulation of
    success, warning, error and primary. Fix a FAIL by adjusting that role; drop the palette if

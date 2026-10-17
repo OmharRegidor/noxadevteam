@@ -83,6 +83,11 @@ Luxe — chosen by vertical/vibe using the skill's matrix.
 4. Layer as needed: `seo-aeo`, `geo`, `web-performance`, `analytics-tracking`,
    `multi-language`, `dark-light-toggle`, `animated-components`, `preloader`,
    `sticky-footer-bar`.
+5. **21st MCP** (`mcp__21st__*`, when available; rules in `ui-craft` section 4): `get_inspiration`
+   and `search` (free) to see how strong sections solve the same block before building it;
+   `search_logo` for real client and partner logos as SVG. Zelix pages are HTML, so translate any
+   React component into the page's own HTML, CSS and JS; never `generate`, and `get_component`
+   only when the user agrees (it is metered).
 
 ### Accessibility / quality baseline (per `zeta-web-standards`)
 - Respect `prefers-reduced-motion`; semantic HTML; descriptive `alt`; ≥13px mobile

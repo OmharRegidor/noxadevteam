@@ -17,6 +17,8 @@ In one sentence, what are you about to build? Example: "A primary CTA button wit
 
 ### Step 2: Search by artifact type
 
+**Code graph first, when one exists** (`codebase-graph`): `graphify query "<the purpose, in words>" --budget 1500` finds existing components, hooks, utils and handlers by what they do, not only by name. Confirm each hit by reading the file, then run the searches below for anything the graph does not cover.
+
 **For a UI component:**
 - `Glob` patterns: `**/components/**/*.{tsx,jsx}`, `**/ui/**/*.{tsx,jsx}`
 - `Grep` for component names that match the purpose: `Button|Cta|Action` for a button

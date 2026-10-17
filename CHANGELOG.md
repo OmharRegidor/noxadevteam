@@ -3,6 +3,34 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.25.0] - 2026-10-18
+
+### Added
+- **`codebase-graph` skill (Graphify).** When Graphify is installed, the pipelines build a local
+  knowledge graph of the code at the start of each run (`graphify extract . --code-only`, then
+  `graphify update .`; local, no model, no API key) and refresh it after each fix round. Bryl
+  uses it to map and size changes, Omhar to see every caller before changing shared code,
+  Franco for root causes and regression reach, Custodio to trace input to the database and find
+  unguarded routes, Jazelei before changing shared components, and the `code-reuse-auditor` to
+  find existing code by purpose. The graph is treated as a map: answers are confirmed in the
+  code. Not installed: normal search, never an install mid-run. The hosted Graphify Cloud is not
+  used unless the user set it up.
+- **`strix-pentest` skill (Strix).** Custodio attack-tests the app with Strix, which runs it in
+  a Docker sandbox and keeps only vulnerabilities it proves with a working exploit. Quick scan
+  on changed code in the verify loop on T2 and above, standard before launch, deep on request.
+  Only the user's own code and local dev server, or a deployed address the user approved in the
+  grill; never production data by default; the model account is the user's own. Proven findings
+  become verify-loop findings (a proven ship-blocker carries a veto), and `strix_runs/` is
+  deleted afterwards. Missing Strix, Docker or a configured model: the lane runs without it.
+
+### Changed
+- **21st MCP:** Gemini now uses it directly (`get_inspiration`, `search`, themes as a palette
+  source in Mode F, `search_logo`), and the Zelix Design Lead can use it for inspiration and
+  logos. `ui-craft` documents the free inspiration and theme tools and the current SVG logo
+  output. `/zelix` gains the 21st tools.
+- The grill asks whether the team may attack-test the local app, and a deployed address.
+- `.gitignore` setup adds `graphify-out/` and `strix_runs/`.
+
 ## [1.24.0] - 2026-10-17
 
 ### Added

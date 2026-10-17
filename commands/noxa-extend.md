@@ -1,6 +1,6 @@
 ---
 description: Add a new feature to an EXISTING codebase — maps what's there first, enforces strict reuse, and regression-tests existing critical flows
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch, Bash(strix:*), Bash(docker:*), Bash(graphify:*), mcp__graphify__*
 argument-hint: <feature description in quotes>
 ---
 
@@ -67,7 +67,8 @@ the user reads is the final report. Franco checks each of the user's goals on vi
    - `mkdir -p .noxa/<slug>/artifacts`
    - Make sure the project's `.gitignore` ignores run artifacts. If it has no `.noxa/*/artifacts/` line,
      append one (create the file if needed). Recordings and screenshots must never be committed.
-     Add a `.playwright-mcp/` line too, the browser tool's own output folder.
+     Add a `.playwright-mcp/` line too, the browser tool's own output folder, plus `graphify-out/`
+     (the code graph) and `strix_runs/` (attack-test runs).
 2. Capture context:
    - Run `git status` and `git log -5 --oneline`. Save outputs.
    - Run `git ls-files` and note the count of returned files.
@@ -88,6 +89,10 @@ the user reads is the final report. Franco checks each of the user's goals on vi
    `.noxa/memory/codebase-map.md` exists, it becomes the **base** for Phase 0 mapping — Bryl
    verifies and delta-maps it rather than re-discovering the whole repo from scratch. If it
    is missing, the skill runs `init`, and Phase 0 produces it for the first time.
+5. **Build the code graph** (`codebase-graph`). If `graphify --version` works, run
+   `graphify update .` when `graphify-out/graph.json` exists, else `graphify extract . --code-only`
+   (local, no model, nothing leaves the machine). Every agent can then ask it how the code fits
+   together. Not installed: note `graph: not available` and continue; never install it.
 
 ---
 

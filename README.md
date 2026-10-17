@@ -253,6 +253,8 @@ skills/
   unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames
+  codebase-graph/        # Graphify: a local knowledge graph of the code for mapping, impact, root cause and security tracing
+  strix-pentest/         # Custodio attack-tests the app with Strix (Docker sandbox, proven exploits only)
   font-and-palette/      # Gemini researches and ranks 3+ font pairs and 3+ palettes; you pick → look.md (Python, template.html)
   search-visibility/     # SEO + AEO + GEO for every public site: plan, build, and a pre-launch check
   secret-safety/         # Keep API keys out of the browser and git; Custodio's leak scan
