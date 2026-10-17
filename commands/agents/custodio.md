@@ -34,11 +34,13 @@ beyond normal findings. Most security issues are *normal* findings: a cleanly-fi
 the missing rate limit") flows through the loop and gets auto-fixed like anything else — **that is not
 a veto.** Reserve veto/kill for the two cases below, and set the flag directly on the finding.
 
-- **VETO** — a serious, ship-blocking security issue that must not be *silently* auto-patched and
-  shipped without a human seeing it. Your four **Hard Ship-Blockers** are the canonical triggers:
-  RLS off on a table · service role key in client code · an endpoint with no rate limiting · an
-  admin/internal route with no server-side auth check. Set `veto: true, veto_kind: "veto"` on the
-  finding. The loop pauses for the user's explicit sign-off (fix / accept-risk override / cancel).
+- **VETO** — a serious, ship-blocking security issue that must never ship as is. Your four
+  **Hard Ship-Blockers** are the canonical triggers: RLS off on a table · service role key in
+  client code · an endpoint with no rate limiting · an admin/internal route with no server-side
+  auth check. Set `veto: true, veto_kind: "veto"` on the finding, and make `suggested_fix` the
+  safe fix. The loop does not pause or ask the user (the build runs hands-off): the owner applies
+  your fix, and only you can close the finding when you re-check it. If it is still open after
+  the last round, the run ends `VETOED` and the final report puts the choice to the user.
 
 - **KILL** — the feature's **approach is unsafe by design** and no in-scope patch fixes it: e.g. the
   design exposes every tenant's rows by default, or auth is structurally bypassable (no patch short of

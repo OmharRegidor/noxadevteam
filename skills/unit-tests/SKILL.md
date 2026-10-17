@@ -23,8 +23,10 @@ file, or a `tests/` folder, whichever the project already uses.
 
 **No runner?** Do not add one on your own: it is a new dependency in the user's project.
 Inside a pipeline, Bryl's plan proposes Vitest and the user approves it at the plan
-checkpoint; if the plan did not, return `NEEDS ANSWER: add Vitest for unit tests?`. Outside a
-pipeline, ask the user first.
+checkpoint. If the plan did not, do not ask: the build runs hands-off (`hands-off-build`).
+Write no tests, list the tests you would write in your report, and return
+`DECIDED: no new test runner -> tests listed for later (the plan did not approve one)`.
+Outside a pipeline, ask the user first.
 
 ## 2. What to test
 

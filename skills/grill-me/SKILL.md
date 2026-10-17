@@ -38,8 +38,9 @@ the user can answer without searching, every option a full phrase) and its banne
 5. **Never ask twice.** Skip anything the request, an earlier round, or an existing
    `brief.md` already settles.
 6. **Contradictions are decisions.** If an answer conflicts with an earlier one, ask which wins.
-7. **The user can stop the grilling.** In round 1, say once: "Say 'use your recommendations'
-   at any point and I'll fill in the rest." When they do, take the recommended answer for
+7. **The user can stop the grilling.** In round 1, say once: "I'll ask everything now, so the
+   build runs without stopping you. Say 'use your recommendations' at any point and I'll fill in
+   the rest." When they do, take the recommended answer for
    every open question, mark each one "assumed" in the brief, and go to the summary. An
    assumed answer counts as settled: later steps do not ask it again.
 8. **A small, clear request skips the rounds.** If nothing is open, go straight to the summary.
@@ -59,13 +60,33 @@ then "One-off or subscription?", then "What happens when a payment fails?".
 | Accounts | Who needs to sign in? Are there roles, such as admin, staff and customer? |
 | When things go wrong | What should happen when it fails, is empty, or is slow? |
 | Outside services | Does it need payments, email, SMS or WhatsApp, maps, or calendars? Which provider? |
-| Look and feel | Is there a site or app it should feel like? An existing brand? |
+| Look and feel | Is there a site or app it should feel like? An existing brand: which fonts and colours are fixed? Any colour to avoid? (Gemini then researches and ranks at least 3 fonts and 3 palettes for you to pick.) |
+| New look (`/noxa-extend`) | Keep the app's current fonts and colours, or see 3 ranked new options? |
 | Devices | Phone, computer, or both? Which matters most? |
 | Size | About how many users or records in the first year? |
 | Being found (public sites) | Which searches or questions should bring people here? Which city or area? May AI companies use the site to train their models? |
-| Done means | How will you know it worked? |
+| Done means (always ask) | When you try it, what must you see to say "that's what I wanted"? |
 | Timing | When is it needed? What could wait for a later version? |
 | Existing app (`/noxa-extend`) | What must not change? Which existing screens or parts should it reuse? |
+
+## Before the ending: the readiness sweep
+
+Inside `/noxa-build` and `/noxa-extend` the build runs without asking the user anything
+(`hands-off-build`). So before the summary, read the settled answers as a builder would and ask
+every question a builder could otherwise stop on. Skip any the brief or the code already
+settles; use the same rounds and recommendations.
+
+| Builder would ask | A question |
+|---|---|
+| Done means | For each main step: what must be on screen for it to count as done? (These become the goals the team checks itself against on video.) |
+| Words on screen | Do you have the text, or should we write it? Any words or tone to avoid? |
+| Images and logo | Do you have a logo, photos or icons, or should we use plain placeholders? |
+| Sample data | What should empty screens show while there is no real data yet? |
+| Limits | Any limits: how many, how long, how big, which time zone, which currency, which languages? |
+| Errors | When something fails, what should the person see and be able to do next? |
+| Keys and accounts | Which outside services need a key, and do you have each one now? (Never paste it in chat; it goes in `.env.local`.) |
+| New tools | May we add a new library or test tool if the project lacks one, or only use what is there? |
+| Existing data (`/noxa-extend`) | What happens to records saved before this change? |
 
 ## The ending: "Here's what I understood"
 
@@ -76,6 +97,7 @@ Here's what I understood
 - Building: <1 sentence>
 - For: <who>, so they can <goal>
 - Main steps: <3 to 6 short steps>
+- Done means: <what you must see, 1 line per main step>
 - Not in this version: <list>
 - Decided: <each key decision, 1 line>
 - Assumed: <answers you filled in with your recommendation, or "none">

@@ -1,6 +1,6 @@
 ---
 description: Plan a new feature or system without building it. Bryl asks you questions until the team understands, writes the plan and shows it as a web page with diagrams, then Gemini mocks up the screens for you to approve. Stops before any code is written.
-allowed-tools: Agent, Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), Bash(npx:*), Bash(npm:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*
+allowed-tools: Agent, Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), Bash(npx:*), Bash(npm:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch
 argument-hint: <feature or system, in quotes>
 ---
 
@@ -25,8 +25,8 @@ system** and **Feature for an existing app**.
 
 | Pipeline | Steps |
 |---|---|
-| `/noxa-build` | STEP 0 (without its step 0, the resume) · 0.1 Grill · 0.25 Triage · 0.5 UX Discovery · 0.6 PRD · 0.75 Pressure-test · 1 Plan · 2 Plan checkpoint · 2.5 Mockup |
-| `/noxa-extend` | STEP 0 (without its step 0, the resume) · 0.1 Grill · 0.5 Triage · 1 Map · 2 Gate #1 · 2.7 PRD · 3 Plan · 4 Gate #2 · 4.5 Gate #3 Mockup |
+| `/noxa-build` | STEP 0 (without its step 0, the resume) · 0.1 Grill · 0.25 Triage · 0.5 UX Discovery · 0.6 PRD · 0.75 Pressure-test · 1 Plan (with Gemini's font and colour research) · 2 Plan checkpoint · 2.3 Fonts and colours · 2.5 Mockup |
+| `/noxa-extend` | STEP 0 (without its step 0, the resume) · 0.1 Grill · 0.5 Triage · 1 Map · 2 Gate #1 · 2.7 PRD · 3 Plan (with Gemini's research, for a new look) · 4 Gate #2 · 4.3 Fonts and colours · 4.5 Gate #3 Mockup |
 
 **The tier never skips the plan here.** Those pipelines send a T0 job straight to building. If
 triage gives T0, raise it to T1 with triage's own override (update `triage.md` and recompute its
@@ -34,7 +34,12 @@ flags) and say so in one line. The later build then runs the contracts and check
 
 **Change two questions' wording.** These steps were written for a run that builds next. Ask
 "Approve this plan?" where a step says "Approve plan and proceed with execution?", and "Approve
-this look?" where it says "Approve this look and start building?".
+this look?" where it says "Approve this look and start building?". Skip the "Building now" line
+those steps say on approval; nothing is built here.
+
+**Ask everything.** `/noxadevteam:noxa-build <slug>` later builds without asking anything
+(`hands-off-build`), so this run is the user's whole ask window: the grill with its readiness
+sweep, Bryl's pre-mortem questions, the plan page with its goals, and the mockup.
 
 ## 3. Stop
 
@@ -45,11 +50,13 @@ Stop after the mockup is approved, or after the plan is approved when there are 
 Plan ready: <feature, in plain words>
 - What you told us: .noxa/<slug>/inputs/brief.md
 - Plan page: <link, or path to .noxa/<slug>/plan.html>
+- Fonts and colours: <your picks, in words, or "kept the app's own"> (.noxa/<slug>/look.md)
 - Mockup: <link, or path to .noxa/<slug>/mockup/index.html, or "no screens">
-To build it: /noxadevteam:noxa-build <slug>
+- Goals we'll check on video: <count>, in .noxa/<slug>/goals.md
+To build it: /noxadevteam:noxa-build <slug>  (runs without asking you anything; shows you the result)
 ```
 
 Use `/noxadevteam:noxa-extend <slug>` in the last line when step 1 picked `/noxa-extend`. That
-command finds `.noxa/<slug>/approved.md` and, after one yes, builds from this plan.
+command finds `.noxa/<slug>/approved.md` and builds from this plan without asking again.
 
 Everything the user reads follows `plain-language-brief`.

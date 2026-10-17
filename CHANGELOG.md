@@ -3,6 +3,64 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.22.0] - 2026-10-17
+
+### Added
+- **`font-and-palette` skill: the user picks fonts and colours from ranked options.** In every
+  project with screens, Gemini (new Mode F) researches while Bryl plans: the real fonts and
+  colours of 5 to 8 leading sites in the category (read from the browser, not guessed), a
+  longlist of at least 12 fonts from Google Fonts and Fontshare, and at least 3 different
+  palette directions with every role in light and dark. Everything is scored on one rubric
+  (Fit 35, Readability 25, Stands out 20, Technical 20) and ranked. The user sees at least 3
+  font pairs and 3 palettes on a page with the real fonts embedded and a "try them together"
+  preview, and picks in one question. The pick is written to `.noxa/<slug>/look.md`.
+- `scripts/fonts.py`: `catalog` searches both free catalogs (category, language subset,
+  weights, variable, popularity, less-overused) and `embed` inlines the real fonts as base64
+  woff2. `scripts/palette_check.py`: WCAG 2.2 contrast for every role pair and a
+  colour-blindness simulation (Machado 2009). Standard library only. Tested on macOS: 5 fonts
+  embedded at 98 KB; the page drew every font at 390 and 1280 with no sideways scroll.
+
+### Changed
+- `/noxa-build` STEP 2.3 and `/noxa-extend` STEP 4.3: the font and colour pick, after the plan
+  and before the mockup. `/noxa-extend` runs it only for a new look or an app with none.
+- The mockup embeds the chosen fonts instead of a system stand-in; Jazelei builds `look.md` as
+  the design tokens; Gemini's visual lane reports any other font or colour as P1.
+- The grill asks which fonts and colours are fixed and which colours to avoid.
+- `WebSearch` added to `/gemini`, `/noxa-build`, `/noxa-extend` and `/noxadevteam:plan`.
+
+## [1.21.0] - 2026-10-17
+
+### Added
+- **`hands-off-build` skill: ask everything first, then build without asking.** A run now has an
+  ask window (grill, readiness sweep, map, pressure-test, plan page, mockup) and a build lock
+  (build, tests, gates, verify loop, mandate, report). After the mockup is approved, nobody calls
+  `AskUserQuestion` until the final report. An open question becomes a call the team makes in a
+  fixed order (brief, plan, project conventions, team standards, safest option) and logs in
+  `.noxa/<slug>/calls-made.md`. Nothing unapproved is added on its own (dependencies, paid
+  services, migrations); a missing key builds behind a placeholder and the goal is marked
+  "waiting on you".
+- **`goal-check` skill: the build is checked against what the user asked for, on video.** Bryl
+  writes `.noxa/<slug>/goals.md` from the brief's "Done means" (start, steps, what must be on
+  screen). Franco writes them as a Playwright spec with video on, cuts the video into frames, and
+  judges each goal `done`, `not done` or `waiting on you`. A missed goal is a P1 `goal` finding
+  (P0 for the main journey) that the verify loop fixes; GREEN needs every goal done. The spec
+  stays in the repo as an e2e test.
+
+### Changed
+- **Grill:** a readiness sweep before the summary (words on screen, images, sample data, limits,
+  errors, keys, new tools, existing data), and "Done means" is always asked.
+- **Bryl's plan:** new `Keys and accounts` and `Calls we'll make without asking` sections, a
+  builder pre-mortem that returns every open question at once, and `goals.md`.
+- **Plan page:** "How we'll know it's done" lists the goals; a new "Before we start" box shows the
+  keys to add and the small calls.
+- **Resuming an approved plan** (`/noxa-build <slug>`, `/noxa-extend <slug>`) no longer asks
+  "Build from it?"; typing the slug is the yes.
+- **Security veto no longer pauses the loop.** A vetoed finding becomes a P0 fixed the safe way;
+  only Custodio can close it. `VETOED` now means the safe fix failed after 3 rounds, and the
+  final report asks the user.
+- **Unit tests** with no approved runner: no question; the tests are listed for later.
+- Final reports lead with the goals and "Calls we made for you".
+
 ## [1.20.0] - 2026-10-10
 
 ### Added

@@ -80,7 +80,9 @@ clash in your report in one line so the table can grow.
 2. **Dials** (marketing surfaces only). Set `DESIGN_VARIANCE`, `MOTION_INTENSITY` and
    `VISUAL_DENSITY` from the brief using taste section 1, and say why in one line each.
 3. **Brand source.** When the user approved a mockup (`.noxa/<slug>/mockup/index.html`), it is the
-   look to match, and the sources below only fill what it does not show. Otherwise, the base
+   look to match, and the sources below only fill what it does not show. When the user chose
+   fonts and colours (`.noxa/<slug>/look.md`, from `font-and-palette`), use them exactly; no
+   source below overrides them. Otherwise, the base
    is the project's own DESIGN.md or tokens, when it has them. A
    brand the user named comes next: load its DESIGN.md (`references/design-md.md`) and let it
    fill what the project leaves open, without replacing the project's identity. With no named

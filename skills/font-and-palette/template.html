@@ -1,0 +1,285 @@
+<!doctype html>
+<!--
+  font-and-palette template (skills/font-and-palette/SKILL.md). Copy to .noxa/<slug>/look/index.html.
+  Fill only two places: paste the CSS from `fonts.py embed` into the style tag with id "fonts",
+  and replace the JSON in the script tag with id "look-data". Keep the rest as it is: the page
+  renders every card, swatch and preview from that JSON.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonts and colours</title>
+<meta name="description" content="Ranked font pairs and colour palettes to choose from.">
+<style id="fonts">
+/* paste the output of: python3 fonts.py embed ... --out fonts.css */
+</style>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #5f5f5a;
+    --line: #e2e2dc; --accent: #2f5bd3; --accent-soft: #e8eefc; --radius: 12px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413; --surface: #1d1d1b; --text: #ededea; --muted: #a5a59e;
+      --line: #33332f; --accent: #8aa8ff; --accent-soft: #1f2a44; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141413; --surface: #1d1d1b; --text: #ededea; --muted: #a5a59e;
+    --line: #33332f; --accent: #8aa8ff; --accent-soft: #1f2a44; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  .lead { color: var(--muted); margin: 0; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  }
+  .card.top { border: 2px solid var(--accent); }
+  .head { display: flex; align-items: baseline; gap: 10px; }
+  .head .name { min-width: 0; overflow-wrap: anywhere; }
+  .head .score, .head .rank { white-space: nowrap; flex: none; }
+  .rank {
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+    border-radius: 999px; padding: 2px 10px; font-size: .85rem;
+  }
+  .name { font-weight: 700; }
+  .score { margin-left: auto; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .why { margin: 0; }
+  .watch { margin: 0; color: var(--muted); font-size: .92rem; }
+  .meta { margin: 0; color: var(--muted); font-size: .82rem; }
+  .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; font-size: .8rem; color: var(--muted); align-items: center; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .specimen { border-top: 1px solid var(--line); padding-top: 12px; overflow-wrap: anywhere; }
+  .specimen .big { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.1; margin: 0 0 8px; }
+  .specimen p { margin: 0 0 6px; }
+  .specimen .small { font-size: .82rem; opacity: .8; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .sw { border-radius: 8px; height: 44px; border: 1px solid rgba(127,127,127,.25); }
+  .swl { font-size: .7rem; color: var(--muted); text-align: center; margin-top: 2px; overflow-wrap: anywhere; }
+  .mini { border-radius: 10px; padding: 14px; border: 1px solid rgba(127,127,127,.25); }
+  .mini .t { font-weight: 700; margin: 0 0 4px; }
+  .mini .m { margin: 0 0 10px; font-size: .9rem; }
+  .btn { display: inline-block; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: .9rem; }
+  .err { font-size: .85rem; margin: 8px 0 0; }
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  label { font-size: .9rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  select, .toggle {
+    font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; min-height: 40px;
+  }
+  .toggle { cursor: pointer; align-self: flex-end; }
+  select:focus-visible, .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .preview { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .pv-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid; }
+  .pv-body { padding: 32px 20px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
+  .pv-h { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.08; margin: 0 0 12px; }
+  .pv-p { margin: 0 0 18px; max-width: 46ch; }
+  .pv-card { border-radius: 12px; padding: 18px; border: 1px solid; }
+  .note { font-size: .75rem; opacity: .7; }
+  .next { margin-top: 40px; padding: 20px; border-radius: var(--radius); background: var(--accent-soft); }
+  .next p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Fonts and colours</h1>
+  <p class="lead" id="read"></p>
+
+  <h2>Fonts, ranked</h2>
+  <div class="grid" id="fonts-list"></div>
+
+  <h2>Colours, ranked</h2>
+  <div class="grid" id="palettes-list"></div>
+
+  <h2>Try them together</h2>
+  <div class="controls">
+    <label>Font <select id="pick-font"></select></label>
+    <label>Colours <select id="pick-palette"></select></label>
+    <button class="toggle" id="pick-mode" type="button" aria-pressed="false">Dark mode: off</button>
+  </div>
+  <div class="preview" id="preview">
+    <div class="pv-nav"><strong id="pv-brand"></strong><span class="btn" id="pv-navbtn"></span></div>
+    <div class="pv-body">
+      <div>
+        <h3 class="pv-h" id="pv-h"></h3>
+        <p class="pv-p" id="pv-p"></p>
+        <span class="btn" id="pv-btn"></span>
+      </div>
+      <div class="pv-card" id="pv-card">
+        <p class="t" id="pv-ct"></p>
+        <p class="m" id="pv-cb"></p>
+        <p class="err" id="pv-err"></p>
+        <p class="note" id="pv-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="next">
+    <p><strong>Answer in the chat: pick a font and a colour palette by number, or say what to change.</strong></p>
+  </div>
+</main>
+
+<script id="look-data" type="application/json">
+{
+  "project": "Example clinic booking",
+  "designRead": "Reading this as: a booking app for busy parents, with a calm and trustworthy language.",
+  "criteria": ["Fit", "Readability", "Stands out", "Technical"],
+  "sample": {
+    "brand": "Brightsmile", "nav": "Book now",
+    "heading": "Book a cleaning in under a minute",
+    "body": "Pick a time that suits you. We send a reminder the day before.",
+    "button": "Find a time", "cardTitle": "Deep clean", "cardBody": "3 hours, from 2,500 pesos",
+    "error": "That time was just taken. Pick another one.", "note": "Sample content"
+  },
+  "fonts": [
+    {
+      "rank": 1, "name": "Satoshi + Inter", "heading": "Satoshi", "headingWeight": 700,
+      "body": "Inter", "bodyWeight": 400, "score": 86,
+      "scores": { "Fit": 9, "Readability": 9, "Stands out": 8, "Technical": 8 },
+      "why": "Friendly round headings, very clear body text on small phones.",
+      "watch": "Satoshi has no Cyrillic or Greek.",
+      "source": "Fontshare + Google Fonts, free for commercial use"
+    }
+  ],
+  "palettes": [
+    {
+      "rank": 1, "name": "Harbor", "score": 84,
+      "scores": { "Fit": 9, "Readability": 9, "Stands out": 7, "Technical": 9 },
+      "why": "Calm teal reads as clean and medical without the usual hospital blue.",
+      "watch": "Teal is common in dental sites near you; the warm accent keeps it apart.",
+      "checks": "All contrast checks pass in light and dark.",
+      "light": { "bg": "#ffffff", "surface": "#f4f6f8", "text": "#0f172a", "muted": "#475569", "primary": "#0e7490", "on-primary": "#ffffff", "border": "#64748b", "success": "#15803d", "warning": "#b45309", "error": "#b91c1c" },
+      "dark": { "bg": "#0b1220", "surface": "#111a2e", "text": "#e2e8f0", "muted": "#94a3b8", "primary": "#22d3ee", "on-primary": "#0b1220", "border": "#64748b", "success": "#4ade80", "warning": "#fbbf24", "error": "#f87171" }
+    }
+  ]
+}
+</script>
+<script>
+  const data = JSON.parse(document.getElementById("look-data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const fam = (name) => `"${name}", system-ui, sans-serif`;
+  const sample = data.sample;
+
+  $("title").textContent = `Fonts and colours: ${data.project}`;
+  $("read").textContent = data.designRead || "";
+
+  function head(item) {
+    const h = el("div", "head");
+    h.append(el("span", "rank", `#${item.rank}`), el("span", "name", item.name),
+             el("span", "score", `${item.score}/100`));
+    return h;
+  }
+  function bars(scores) {
+    const b = el("div", "bars");
+    for (const [k, v] of Object.entries(scores || {})) {
+      const bar = el("div", "bar"), fill = el("span");
+      fill.style.width = `${Math.max(0, Math.min(10, v)) * 10}%`;
+      bar.append(fill);
+      b.append(el("span", null, k), bar, el("span", null, `${v}/10`));
+    }
+    return b;
+  }
+
+  const fonts = [...data.fonts].sort((a, b) => a.rank - b.rank);
+  const palettes = [...data.palettes].sort((a, b) => a.rank - b.rank);
+
+  for (const f of fonts) {
+    const c = el("article", f.rank === 1 ? "card top" : "card");
+    const s = el("div", "specimen");
+    const big = el("p", "big", sample.heading);
+    big.style.fontFamily = fam(f.heading);
+    big.style.fontWeight = f.headingWeight || 700;
+    const body = el("p", null, sample.body);
+    const small = el("p", "small", "0123456789  Aa Bb Gg Qq Rr  ! ? & @");
+    for (const n of [body, small]) { n.style.fontFamily = fam(f.body); n.style.fontWeight = f.bodyWeight || 400; }
+    s.append(big, body, small);
+    c.append(head(f), s, el("p", "why", f.why), el("p", "watch", `Watch out: ${f.watch}`), bars(f.scores),
+             el("p", "meta", `Headings: ${f.heading} ${f.headingWeight || 700}. Text: ${f.body} ${f.bodyWeight || 400}. ${f.source || ""}`));
+    $("fonts-list").append(c);
+  }
+
+  const ROLES = ["bg", "surface", "text", "muted", "primary", "on-primary", "border", "success", "warning", "error"];
+  function mini(pal) {
+    const m = el("div", "mini");
+    m.style.background = pal.surface; m.style.color = pal.text;
+    const t = el("p", "t", sample.cardTitle), d = el("p", "m", sample.cardBody);
+    d.style.color = pal.muted;
+    const b = el("span", "btn", sample.button);
+    b.style.background = pal.primary; b.style.color = pal["on-primary"];
+    const e = el("p", "err", sample.error);
+    e.style.color = pal.error;
+    m.append(t, d, b, e);
+    const wrap = el("div");
+    wrap.style.background = pal.bg; wrap.style.padding = "12px"; wrap.style.borderRadius = "12px";
+    wrap.append(m);
+    return wrap;
+  }
+  for (const p of palettes) {
+    const c = el("article", p.rank === 1 ? "card top" : "card");
+    const sw = el("div", "swatches");
+    for (const r of ROLES.filter((r) => p.light && p.light[r])) {
+      const box = el("div"), chip = el("div", "sw");
+      chip.style.background = p.light[r];
+      box.append(chip, el("div", "swl", `${r} ${p.light[r]}`));
+      sw.append(box);
+    }
+    c.append(head(p), sw, mini(p.light));
+    if (p.dark) c.append(mini(p.dark));
+    c.append(el("p", "why", p.why), el("p", "watch", `Watch out: ${p.watch}`), bars(p.scores),
+             el("p", "meta", p.checks || ""));
+    $("palettes-list").append(c);
+  }
+
+  fonts.forEach((f, i) => $("pick-font").append(new Option(`#${f.rank} ${f.name}`, i)));
+  palettes.forEach((p, i) => $("pick-palette").append(new Option(`#${p.rank} ${p.name}`, i)));
+  let dark = false;
+  function render() {
+    const f = fonts[$("pick-font").value || 0], p = palettes[$("pick-palette").value || 0];
+    const pal = dark && p.dark ? p.dark : p.light;
+    const pv = $("preview");
+    pv.style.background = pal.bg; pv.style.color = pal.text; pv.style.fontFamily = fam(f.body);
+    pv.style.fontWeight = f.bodyWeight || 400;
+    pv.querySelector(".pv-nav").style.borderColor = pal.border || pal.surface;
+    $("pv-brand").textContent = sample.brand; $("pv-brand").style.fontFamily = fam(f.heading);
+    for (const id of ["pv-navbtn", "pv-btn"]) {
+      $(id).style.background = pal.primary; $(id).style.color = pal["on-primary"];
+    }
+    $("pv-navbtn").textContent = sample.nav; $("pv-btn").textContent = sample.button;
+    $("pv-h").textContent = sample.heading; $("pv-h").style.fontFamily = fam(f.heading);
+    $("pv-h").style.fontWeight = f.headingWeight || 700;
+    $("pv-p").textContent = sample.body; $("pv-p").style.color = pal.muted;
+    const card = $("pv-card");
+    card.style.background = pal.surface; card.style.borderColor = pal.border || pal.surface;
+    $("pv-ct").textContent = sample.cardTitle; $("pv-ct").style.fontFamily = fam(f.heading);
+    $("pv-cb").textContent = sample.cardBody; $("pv-cb").style.color = pal.muted;
+    $("pv-err").textContent = sample.error; $("pv-err").style.color = pal.error;
+    $("pv-note").textContent = sample.note;
+    $("pick-mode").disabled = !p.dark;
+    $("pick-mode").textContent = p.dark ? `Dark mode: ${dark ? "on" : "off"}` : "No dark mode";
+    $("pick-mode").setAttribute("aria-pressed", String(dark && !!p.dark));
+  }
+  $("pick-font").addEventListener("change", render);
+  $("pick-palette").addEventListener("change", render);
+  $("pick-mode").addEventListener("click", () => { dark = !dark; render(); });
+  render();
+</script>
+</body>
+</html>

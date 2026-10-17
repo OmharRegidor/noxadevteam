@@ -14,7 +14,7 @@ tier has them).
 
 If no `plan.md` exists yet, say so and offer `/noxadevteam:plan`; never make a page without a plan.
 
-Read all that exist: `.noxa/<slug>/plan.md` (the source of truth), `inputs/brief.md`,
+Read all that exist: `.noxa/<slug>/plan.md` (the source of truth), `goals.md`, `inputs/brief.md`,
 `inputs/ux-directive.md`, `inputs/prd.md`, `inputs/pressure-test.md`, `inputs/triage.md`.
 
 ## The rules
@@ -28,7 +28,8 @@ Read all that exist: `.noxa/<slug>/plan.md` (the source of truth), `inputs/brief
    words, numerals for numbers, no idioms, no hedging, no em-dash or en-dash.
 3. **No code names on the page.** No paths, component names, table or field names, routes or
    status codes. "The booking form", not `BookingForm.tsx`. "Saved bookings", not `bookings`
-   table. The one path allowed is the link to `plan.md` in the last box.
+   table. The only code words allowed are the link to `plan.md` in the last box, and the key names
+   and `.env.local` in "Before we start", because the user has to type them.
 4. **Straight to the point.** No introduction, no "this page explains", no closing summary.
    Each box says its thing and stops. Word limits, prose only (tables and diagrams not counted):
 
@@ -42,7 +43,8 @@ Read all that exist: `.noxa/<slug>/plan.md` (the source of truth), `inputs/brief
 | Who does what | Table: each agent in this run and what they make | 1 line per agent |
 | Risks | The biggest risks and what the plan already does | at most 3, 1 line each |
 | What saying yes costs | Time as a range, and what becomes hard to undo | 2 lines |
-| How we'll check it works | The main checks in plain words, plus the total count | at most 5 lines |
+| How we'll know it's done | Every goal from `goals.md`, in the user's words, with what must be on screen; plus the count of other tests | 1 line per goal |
+| Before we start | The keys the user adds (from plan.md "Keys and accounts") and the small calls the team makes without asking (from "Calls we'll make without asking") | 1 line each |
 
    Whole page: at most 450 words of prose.
 5. **Diagrams speak the user's language.** Draw them fresh from `plan.md`'s User Flow and ERD,

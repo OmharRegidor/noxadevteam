@@ -207,11 +207,21 @@ flowchart TD
   </section>
 
   <section id="checks">
-    <h2>How we'll check it works</h2>
+    <h2>How we'll know it's done</h2>
     <ul>
-      <li>{{Test in plain words}}</li>
+      <li>{{G1 goal, plain words}}: {{what must be on screen}}</li>
     </ul>
-    <p class="caption">{{n}} tests in total.</p>
+    <p class="caption">We act out each goal in the browser and check it on video before we show you anything. Plus {{n}} other tests.</p>
+  </section>
+
+  <section id="before-build">
+    <h2>Before we start</h2>
+    <p><strong>Keys you add:</strong> {{each key and its service, "in .env.local", or "none"}}</p>
+    <p><strong>Small calls we'll make without asking:</strong></p>
+    <ul>
+      <li>{{a small choice and our default}}</li>
+    </ul>
+    <p class="caption">After you approve, we build without asking you anything and show you the result.</p>
   </section>
 
   <section class="next" id="next">

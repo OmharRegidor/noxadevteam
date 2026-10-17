@@ -37,6 +37,12 @@ this loop **detects → triages → fixes → re-verifies** until the feature ac
 - `mockup` *(optional)* — path to `.noxa/<slug>/mockup/index.html`, the look the user approved
   before the build (Gemini's Mode E). When present, the visual lane compares each built screen
   with its mockup screen, and an unplanned difference is a P1 `ui-visual` finding.
+- `goals` *(optional)* — path to `.noxa/<slug>/goals.md`, the user's goals the plan approved.
+  When present, Franco runs the **goal lane** (`goal-check`) and GREEN requires every goal done.
+
+**No questions inside the loop.** The loop runs inside the build lock (`hands-off-build`): it
+never calls `AskUserQuestion` and never waits for the user. Anything only the user can settle
+goes into `verify-report.md` and the final report.
 
 ## Outputs
 
@@ -80,13 +86,13 @@ start of round 1; update it every round.
 
 Field rules:
 - `source` — which lane found it: `static | runtime | gemini-visual | franco-qa | custodio-security`.
-- `category` — `ui-visual | ui-interaction | functional | backend | security | static | regression | clarity`.
+- `category` — `ui-visual | ui-interaction | functional | backend | security | static | regression | clarity | goal`.
 - `severity` — `P0 | P1 | P2 | P3` (apply SLC escalation, see Triage).
 - `owner` — `jazelei | omhar` (the only two specialists who edit code in the loop).
 - `status` — `open | fixing | fixed | wontfix | reopened`.
 - `history` — append `{round, status}` every round so escalation can show what was tried.
 - `veto` *(optional)* — `true` when the security lane (Custodio) marks this finding as **ship-blocking governance**, not a normal auto-fix. Absent / `false` on ordinary findings.
-- `veto_kind` *(optional)* — `"veto"` (pause + human sign-off) or `"kill"` (halt + re-plan). Only meaningful when `veto: true`. Set **only** by Custodio on a Hard Ship-Blocker — see `commands/agents/custodio.md`.
+- `veto_kind` *(optional)* — `"veto"` (must be fixed the safe way before ship) or `"kill"` (halt + re-plan). Only meaningful when `veto: true`. Set **only** by Custodio on a Hard Ship-Blocker — see `commands/agents/custodio.md`.
 - `verdict` (ledger-level) — `in_progress` during rounds; on exit one of `green | vetoed | killed | escalate | blocked` (the returned verdict is the upper-cased form).
 
 ---
@@ -136,6 +142,8 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
   `category: ui-visual`) citing the screenshot in `evidence`.
 - When `mockup` was passed, also give Gemini its path, so the lane compares each built screen with the
   approved mockup (Mode C step 4).
+- When `.noxa/<slug>/look.md` exists, give Gemini its path too: the fonts and colours the user chose
+  (Mode C step 5). Any other font or colour on screen is a P1 `ui-visual` finding.
 
 **Functional / QA lane — Franco (model: opus):**
 - Spawn Franco with the running base URL + diff + plan scenarios. Franco uses Playwright
@@ -155,12 +163,17 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
     → finding with `category: clarity`, `source: franco-qa`, severity by how badly it blocks
     the goal (blocking = P0/P1; non-blocking friction = P2/P3).
 
+  - **Group D — Goal lane** (only when `goals` is provided): Franco runs `Skill("goal-check")`
+    section 2: acts out each goal in the browser on video, watches the frames, and judges it
+    `done`, `not done` or `waiting on you`. Each `not done` → finding with `category: goal`,
+    severity P1 (P0 for G1, the main journey). He returns the goal table with his findings.
+
 **Security lane — Custodio (model: opus):** only if changed files warrant it (auth,
 data, payments, server input). Read `commands/agents/custodio.md`. Findings →
 `source: custodio-security`. On a **Hard Ship-Blocker** (RLS off · service key in client ·
 no rate limiting · admin route with no auth), Custodio sets `veto: true` and either
-`veto_kind: "veto"` (serious issue → human sign-off) or `veto_kind: "kill"` (approach unsafe
-by design → halt + re-plan). A cleanly-fixable security P0 is **not** a veto — it flows
+`veto_kind: "veto"` (serious issue → must be fixed the safe way, never shipped as is) or
+`veto_kind: "kill"` (approach unsafe by design → halt + re-plan). A cleanly-fixable security P0 is **not** a veto — it flows
 through the loop normally.
 
 Spawn the subagent lanes (Gemini / Franco / Custodio) **in a single message** so they run
@@ -228,13 +241,13 @@ runtime was not verified.
 `veto: true`, Bryl (the decider) resolves it before normal triage:
 - **`veto_kind: "kill"`** → set `verdict: killed`, write `verify-report.md` (the killing finding +
   Custodio's rationale + a suggested re-plan direction), and **exit the loop immediately — do not fix.**
-- **`veto_kind: "veto"`, Bryl upholds** → set `verdict: vetoed` and surface to the user via
-  `AskUserQuestion` with Bryl's recommendation and three choices:
-  *(a) fix-and-continue* → demote the finding to a normal **P0** and continue the loop;
-  *(b) accept risk + override* → record an explicit written override in `verify-report.md` and continue;
-  *(c) cancel* → exit the loop with `verdict: vetoed`.
-- **`veto_kind: "veto"`, Bryl overrides** (rare; requires written rationale) → demote to a normal
-  **P0** and continue — no user prompt.
+- **`veto_kind: "veto"`** → no pause, no question. It becomes a **P0** with `veto` kept on it,
+  and the owner fixes it the way Custodio's `suggested_fix` says: the safe way is the choice the
+  user would make. Custodio re-checks it next round; only Custodio can close it.
+  If it is still open when the loop ends, the verdict is `VETOED` (not `ESCALATE`), and the final
+  report asks the user to choose: fix it another way, accept the risk in writing, or drop that part.
+- **Bryl overrides a veto** (rare; requires written rationale in `verify-report.md`, e.g. the
+  finding is a false alarm) → demote to a normal finding and continue.
 
 If no finding carries `veto`, triage proceeds straight to the normal pass below.
 
@@ -242,7 +255,8 @@ Acting as Bryl (`commands/agents/bryl.md`), normalize the ledger:
 - **Dedupe** findings reported by multiple lanes (same `location` + same root cause).
 - **Severity** with the SLC pass: Lovable gaps (visual/polish from Gemini) and Complete
   gaps (missing states) escalate from P2/P3 to **P1**. SLC never demotes.
-- **Assign owner**: frontend/visual/interaction/clarity → `jazelei`; backend/data/server → `omhar`.
+- **Assign owner**: frontend/visual/interaction/clarity → `jazelei`; backend/data/server → `omhar`;
+  `goal` → by where the video shows it broke (screen → `jazelei`, data or server → `omhar`).
   Security findings → the owning engineer (attach Custodio's recommendation as guidance).
 - Update each finding's `history` for this round.
 - **Regression floor:** any finding with `category: regression` has minimum severity **P1**.
@@ -264,10 +278,13 @@ The feature is **GREEN** when ALL of:
 - **Zero `open` P0/P1 findings with `category: clarity`** — the feature stays red until the
   target persona can complete the journey unaided. Only applies when `ux_directive` was
   provided.
+- **Every goal `done` or `waiting on you` after the last fix** — zero open `goal` findings. Only
+  applies when `goals` was provided. If runtime is unavailable, the report says "goals not
+  checked on video".
+- **Zero open findings with `veto: true`.**
 
-**Governance verdicts short-circuit the gate.** If ② TRIAGE set `verdict: killed`, or exited with
-`verdict: vetoed` (user chose cancel), the loop has already terminated — the GREEN checklist above
-does not run. The full verdict set the loop can return is `GREEN | VETOED | KILLED | ESCALATE | BLOCKED`.
+**A kill short-circuits the gate.** If ② TRIAGE set `verdict: killed`, the loop has already
+terminated — the GREEN checklist above does not run. The full verdict set the loop can return is `GREEN | VETOED | KILLED | ESCALATE | BLOCKED`.
 
 If GREEN → set `verdict: green`, write `verify-report.md`, exit.
 Else → proceed to FIX.
@@ -297,18 +314,20 @@ A fix that breaks something else will surface next round as a new or `reopened` 
 
 After the loop returns its FINAL verdict (not at the per-round teardown in the runtime protocol), delete
 what is left of the recordings: run the `video-capture` tool's `clean` on each run folder in
-`.noxa/<slug>/artifacts/video`, and delete `.noxa/<slug>/artifacts/flow-video` and
+`.noxa/<slug>/artifacts/video`, and delete `.noxa/<slug>/artifacts/flow-video`, `.noxa/<slug>/artifacts/goal-video` and
 `.noxa/<slug>/artifacts/evidence`. The tool is `skills/video-capture/scripts/capture.py` in the installed
 plugin (`ls -d ~/.claude/plugins/cache/omhar/noxadevteam/*/skills/video-capture/scripts/capture.py`, highest
-version). On VETOED, clean only once the user has chosen cancel. This is the user's standing rule;
+version). This is the user's standing rule;
 recordings are not kept after the loop. The report describes each motion finding in words and numbers,
 so it stays readable after the videos are gone. Leave
 `.noxa/<slug>/artifacts/reference` alone; it is deleted when the feature ships.
 
 - **GREEN** — gate passed. Write `verify-report.md`, return verdict `GREEN`.
-- **VETOED** — a serious security issue needs explicit human sign-off before ship. The loop paused at
-  the user's choice (fix / override / cancel); on cancel it returns `VETOED`. Write `verify-report.md`
-  with the vetoed finding, Custodio's rationale, and Bryl's recommendation. Return verdict `VETOED`.
+- **VETOED** — `cap` rounds done and a vetoed security finding is still open: the team could not
+  fix it the safe way. Everything else was still fixed and checked. Write `verify-report.md` with
+  the vetoed finding, Custodio's rationale, what was tried, and Bryl's recommendation. Return
+  verdict `VETOED`; the final report asks the user to choose (another fix / accept the risk in
+  writing / drop that part).
 - **KILLED** — the feature's approach is unsafe by design; no in-scope patch fixes it. The loop halts
   without fixing. Write `verify-report.md` with the killing finding, Custodio's rationale, and a
   suggested re-plan direction. Return verdict `KILLED`. The caller should re-plan or abandon.
@@ -341,6 +360,10 @@ so it stays readable after the videos are gone. Leave
 - F-00x [P1] <flow name> @ <location> — <what broke> → <fix applied> (round <r>)
 - (or: "None — all regression flows passed.")
 
+## Goals (only when goals provided)
+- G1 <goal>: done | not done | waiting on you (<key>). <what the video showed, 1 line>
+- (or: "Not checked on video: <reason>")
+
 ## Clarity / Simplicity walk (only when ux_directive provided)
 - F-00x [Pn] <journey step> @ <location> — <confusion point> → <simplification applied> (round <r>)
 - (or: "None — the target persona completed the journey unaided.")
@@ -354,7 +377,7 @@ so it stays readable after the videos are gone. Leave
 - **Finding:** F-00x [P0] <location> — <the ship-blocking security issue>
 - **Custodio's rationale:** <why this is a Hard Ship-Blocker / why the approach is unsafe by design>
 - **Bryl's decision:** upheld | overridden (<rationale>)
-- **VETOED →** user's choice: fix-and-continue | accept-risk override (<rationale>) | cancel
+- **VETOED →** what was tried each round, and the choices for the user: another fix | accept the risk in writing | drop that part
 - **KILLED →** suggested re-plan direction: <what a safe approach looks like>
 
 ## Runtime evidence

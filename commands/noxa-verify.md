@@ -82,12 +82,15 @@ Invoke `Skill("verify-and-fix-loop")` with:
 - `regression_flows` *(optional)* = the "Critical flows" from `.noxa/memory/codebase-map.md`
   whose entry routes the target touches. Pass them so Franco also re-drives the existing flows
   this change could break. Omit if the memory map is absent or no flow is adjacent to the target.
+- `goals` *(optional)* = `.noxa/<slug>/goals.md` if it exists, so Franco re-checks the user's
+  goals on video.
 
 Let the skill run its full loop (detect → triage → fix → re-verify). It writes
 `.noxa/<slug>/artifacts/findings.json`, screenshots under `.noxa/<slug>/artifacts/screens/`,
 and `.noxa/<slug>/verify-report.md`, and returns a verdict
-(`GREEN | VETOED | KILLED | ESCALATE | BLOCKED`). On **VETOED** the loop paused for your sign-off;
-on **KILLED** the approach was rejected as unsafe by design.
+(`GREEN | VETOED | KILLED | ESCALATE | BLOCKED`). On **VETOED** a ship-blocking security issue could not be
+fixed the safe way in 3 rounds and needs your choice; on **KILLED** the approach was rejected as
+unsafe by design.
 
 ---
 

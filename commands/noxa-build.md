@@ -1,6 +1,6 @@
 ---
 description: Plan -> Execute -> Verify & Fix a feature end-to-end with Noxa's Dev Team (auto-fixes bugs before handing to you)
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch
 argument-hint: <feature description in quotes>
 ---
 
@@ -29,7 +29,9 @@ Mapping:
 - STEP 0.75 Pressure-test (`predict-pressure-test`) — pre-plan GO/CAUTION/STOP gate (non-trivial features)
 - STEP 1 → **PHASE 1** Plan (Bryl)
 - STEP 2 Plan checkpoint  — gate, not a phase; the user approves the plan page (`plan-page`)
+- STEP 2.3 Fonts and colours (Gemini, Mode F, researched in parallel with STEP 1) — screens only; the user picks from at least 3 ranked font pairs and 3 palettes → look.md
 - STEP 2.5 Mockup (Gemini, Mode E) + its checkpoint — screens only; the user approves the look before any code
+- ---- **Build lock** (`hands-off-build`): from here to the final report, nobody asks the user anything ----
 - STEP 3 → **PHASE 2 / Wave 1** Build — exclusive owners, enforced (Jazelei + Omhar)
 - STEP 3.2 Unit tests (`unit-tests`, Franco) — T1+; tests for the new logic before the gate
 - STEP 3.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
@@ -41,6 +43,12 @@ The old "Review" (Phase 3) and "Test" (Phase 4) stages are now subsumed by the V
 Fix loop: it runs the same review lanes (Custodio/Franco/Gemini) AND drives the app at
 runtime AND **fixes** what it finds, instead of halting and dumping reports.
 
+**Hands-off.** Invoke `Skill("hands-off-build")` at the start and follow it. Every question is
+asked in STEPS 0.1 to 2.5 (the ask window). After the user approves the mockup (or the plan, with
+no screens), the build lock starts: STEPS 3 to 5 never call `AskUserQuestion`, and the next thing
+the user reads is the final report. Franco checks each of the user's goals on video
+(`goal-check`) so the result matches what was asked.
+
 ---
 
 ## STEP 0 — Initialize
@@ -49,12 +57,11 @@ runtime AND **fixes** what it finds, instead of halting and dumping reports.
    an `approved.md` (written by `/noxadevteam:plan`, or by an earlier run's checkpoints):
    - If its `Pipeline:` line says `noxa-extend`, say "This plan was made for /noxadevteam:noxa-extend. Run
      /noxadevteam:noxa-extend <slug> instead." and stop.
-   - Otherwise ask once via `AskUserQuestion`: "A plan for this was approved on <date>. Build from it?"
-   - On **yes**, use that folder as `<slug>` and read its `inputs/brief.md`, `inputs/triage.md` and `plan.md`. If `approved.md` has a
-     `Mockup approved` or `Mockup: none` line, go straight to STEP 3; otherwise go to
-     STEP 2.5, because the mockup was never approved.
-   - On **no**, delete that `approved.md`, ask "What do you want to build? (one sentence)", and
-     start fresh below with that answer as the feature request.
+   - Otherwise do not ask: typing the slug is the yes. Say "Building from the plan approved on
+     <date>." Use that folder as `<slug>` and read its `inputs/brief.md`, `inputs/triage.md`,
+     `plan.md` and `goals.md`. If `approved.md` has a `Mockup approved` or `Mockup: none` line,
+     start the build lock and go straight to STEP 3. Otherwise, with no `Look chosen` or `Look:`
+     line, go to STEP 2.3 (the fonts and colours were never chosen); else go to STEP 2.5.
 1. Create directories:
    - `mkdir -p .noxa/<slug>/inputs`
    - `mkdir -p .noxa/<slug>/artifacts`
@@ -96,9 +103,12 @@ cannot ask the user, so YOU run this step as Bryl: read the "Grill Mode" section
 - A small, clear request skips the rounds and goes straight to the "Here's what I understood" check.
 - If the user picks **Stop here**, halt: "Stopped after the questions. Your answers are saved in
   .noxa/<slug>/inputs/brief.md."
-- **`NEEDS ANSWER` from any later agent:** ask that question the same way (one `AskUserQuestion`,
-  recommended answer first), add the answer to the Decisions table in `brief.md`, then
-  re-dispatch that agent with the answer.
+- **`NEEDS ANSWER` before the build lock** (STEPS 0.25 to 2.5): collect every open question,
+  ask them together (up to 4 per `AskUserQuestion`, recommended answer first), add the answers
+  to the Decisions table in `brief.md`, then re-dispatch that agent with the answers.
+- **After the build lock** (STEP 3 on): never ask. An agent returns `DECIDED` lines; if one still
+  returns `NEEDS ANSWER`, decide it yourself as Bryl in the `hands-off-build` order. Log every
+  call in `.noxa/<slug>/calls-made.md`.
 
 ---
 
@@ -229,7 +239,26 @@ The result is written to `.noxa/<slug>/inputs/pressure-test.md` and fed to Bryl 
 
 ---
 
-## STEP 1 — Plan (Bryl, Opus 4.8)
+## STEP 1 — Plan (Bryl, Opus 4.8), with Gemini's font and colour research alongside
+
+When the feature has screens (`run_ux`) and `brief.md` does not fix both the fonts and the
+colours, spawn Gemini (Mode F) **in the same message** as Bryl, so the research runs while Bryl
+plans:
+
+~~~
+Agent({
+  description: "Gemini fonts and colours for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/gemini.md and follow it>
+
+           You are invoked in MODE F — FONTS AND COLOURS for /noxa-build, in parallel with the plan.
+           Brief: .noxa/<slug>/inputs/brief.md · UX Directive: .noxa/<slug>/inputs/ux-directive.md (IF it exists)
+           Project look: .noxa/memory/codebase-map.md (IF it exists)
+           Invoke Skill('font-and-palette') and follow it: research, at least 3 font pairs and
+           3 palettes, scored and ranked, and the page at .noxa/<slug>/look/index.html.
+           Do not ask the user anything. Return your Mode F report."
+})
+~~~
 
 Spawn Bryl as a subagent:
 
@@ -254,9 +283,12 @@ Agent({
              2. Run pre-flight (git ls-files, package.json, sample files)
              3. Invoke Skill('react-best-practices') and Skill('typescript-best-practices')
              4. Produce .noxa/<slug>/plan.md per the exact skeleton in your persona
-             5. Invoke Skill('plan-page') and write .noxa/<slug>/plan.html from plan.md
+             5. Write .noxa/<slug>/goals.md (Skill('goal-check') section 1)
+             6. Run your Builder pre-mortem
+             7. Invoke Skill('plan-page') and write .noxa/<slug>/plan.html from plan.md
 
-           Return: paths to plan.md and plan.html + a 5-line summary."
+           Return: paths to plan.md, goals.md and plan.html + a 5-line summary + every
+           NEEDS ANSWER line from the pre-mortem, all at once."
 })
 ~~~
 
@@ -264,7 +296,10 @@ For `tier ≥ T1`, Bryl also invokes `Skill("contract-authoring")` so `plan.md` 
 `## Per-agent contracts` section (one disjoint-ownership contract per builder). The Execute step
 hands each builder its contract.
 
-Read `.noxa/<slug>/plan.md` after Bryl returns. If Bryl returned `NEEDS ANSWER`, handle it as in STEP 0.1.
+Read `.noxa/<slug>/plan.md` and `goals.md` after Bryl returns. If Bryl returned `NEEDS ANSWER`
+lines, ask them all now, as in STEP 0.1, then re-spawn Bryl with the answers to update `plan.md`,
+`goals.md` and `plan.html` before the checkpoint. The user should never see a plan that still has
+open questions.
 
 ---
 
@@ -289,7 +324,7 @@ Display to the user:
 Ask via `AskUserQuestion`:
 - Question: "Approve plan and proceed with execution?"
 - Options:
-  - **Approve** — continue to STEP 2.5 (the mockup), or STEP 3 when there are no screens
+  - **Approve** — continue to STEP 2.3 (fonts and colours), or STEP 3 when there are no screens
   - **Revise** — describe what to change; re-spawn Bryl with revision notes
   - **Cancel** — halt; .noxa/<slug>/ preserved
 
@@ -304,7 +339,28 @@ If **Cancel**:
 - Halt.
 
 If **Approve**: write `.noxa/<slug>/approved.md` with two lines, `Pipeline: noxa-build` and
-`Plan approved: <date>`. Continue to STEP 2.5.
+`Plan approved: <date>`. Continue to STEP 2.3.
+
+---
+
+## STEP 2.3 — Fonts and colours: the user picks (Gemini, Mode F)
+
+The user chooses the project's fonts and colours from ranked options. **Gate:** run only when the
+plan has screens and Gemini's research ran (brief.md did not fix both fonts and colours). Otherwise append `Look: none (no screens, or brand look fixed)` to `approved.md` and go to STEP 2.5.
+
+1. Gemini started the research in parallel with the plan (STEP 1). Wait for its report. If
+   it was not started (a resume, or the plan changed to add screens), dispatch it now with the
+   same prompt.
+2. **Show it:** open `.noxa/<slug>/look/index.html` in the user's browser and, when the Artifact
+   tool is available, publish it as a private claude.ai link. Show Gemini's ranked lists and
+   the category note.
+3. Ask the two questions from `font-and-palette` section 5 in one `AskUserQuestion` call
+   ("Which font pair?" and "Which colours?", #1 of each marked Recommended).
+4. A mix or a change request goes back to Gemini (Mode F) with the user's words; show the
+   updated page and ask again. After 3 rounds, ask: "Pick from these, or keep revising?"
+5. Send the pick to Gemini to write `.noxa/<slug>/look.md` (skill section 6), add it to
+   `brief.md`'s Decisions table, and append `Look chosen: <date>` to `approved.md`.
+   Continue to STEP 2.5.
 
 ---
 
@@ -326,6 +382,7 @@ Agent({
            Plan:         .noxa/<slug>/plan.md  (approved by the user)
            Brief:        .noxa/<slug>/inputs/brief.md
            UX Directive: .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists)
+           Look:         .noxa/<slug>/look.md  (read it IF it exists — the fonts and colours the user chose; use them exactly)
            Project look: .noxa/memory/codebase-map.md  (read it IF it exists — design tokens + components)
 
            One design, unless brief.md says the user wants options. Write
@@ -354,7 +411,9 @@ If **Revise**:
 
 If **Cancel**: same as STEP 2.
 
-If **Approve**: append `Mockup approved: <date>` to `.noxa/<slug>/approved.md`. Continue to STEP 3.
+If **Approve**: append `Mockup approved: <date>` to `.noxa/<slug>/approved.md`. Start the build
+lock: say "Building now. I won't ask you anything until it's done. You'll get the result and a
+list of the calls we made." Continue to STEP 3. (With no screens, say it when the plan is approved.)
 
 ---
 
@@ -377,6 +436,7 @@ Agent({
 
            Plan: .noxa/<slug>/plan.md  (read fully)
            UX Directive: .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists — build the simplest interaction model for the target user; its acceptance criteria are yours)
+           Look: .noxa/<slug>/look.md  (read it IF it exists — the fonts and colours the user chose. Make them the project's design tokens; load the fonts as its Load line says. No other fonts or colours.)
            Mockup: .noxa/<slug>/mockup/index.html  (read it IF it exists — the look the user approved. Match its layout, order, hierarchy and states with real components and real data. Its content is sample content, not data to copy.)
            Your tasks: the 'Component breakdown' section.
 
@@ -393,6 +453,11 @@ Agent({
 
            Public website: also follow Skill('search-visibility') sections 1, 2 and 4, and the
            plan's 'Search visibility' section, on every public page.
+
+           Build lock: follow Skill('hands-off-build') section 2. Never ask the user; decide in
+           its order and list each call as DECIDED. A missing key: build behind a named placeholder.
+           Goals: .noxa/<slug>/goals.md (Franco checks each on video after you; build so each
+           'Pass when' is visible on screen with the labels it names).
 
            Output your Mode B template. Cite the auditor verdict per component.
            Return: paths to files written + Build report (Mode B format)."
@@ -419,6 +484,10 @@ Agent({
            Public website: also build the server side of Skill('search-visibility'): status
            codes, redirects, sitemap.xml, robots.txt, and the IndexNow ping.
 
+           Build lock: follow Skill('hands-off-build') section 2. Never ask the user; decide in
+           its order and list each call as DECIDED. A missing key: build behind a named placeholder.
+           Goals: .noxa/<slug>/goals.md (each goal must work end to end through your server code).
+
            Output your Mode B template. Cite the auditor verdict per file.
            Return: paths to files written + Build report (Mode B format)."
 })
@@ -429,6 +498,7 @@ Pass each builder its contract from `plan.md` (`## Per-agent contracts`) in its 
 
 After both return:
 - Write `.noxa/<slug>/execution-report.md` consolidating both Build reports (one section per agent).
+- Copy every `DECIDED` line from both reports into `.noxa/<slug>/calls-made.md`.
 - Capture `git diff --stat HEAD` and append to the report.
 - **Enforce ownership:** invoke `Skill("enforce-ownership")` — it reverts any file a builder changed outside its contract's `Owns` lane (boundary violations + strays), keeps in-lane work, flags overlapping ownership (P1), and records the result in `execution-report.md`. Auto-corrects, then continues to Verify & Fix.
 
@@ -449,13 +519,14 @@ Agent({
            Invoke Skill('unit-tests') and write unit tests for the new or changed logic in
            this run's files (git diff --stat HEAD). Plan: .noxa/<slug>/plan.md (its Test
            scenarios, including the Unit line). Use the project's runner; if it has none and
-           the plan did not approve one, return NEEDS ANSWER. Do not change app code: a test
-           that shows a real bug is a finding for its owner. Return your Unit tests report."
+           the plan did not approve one, follow Skill('unit-tests') section 1 (DECIDED, never
+           ask). Do not change app code: a test that shows a real bug is a finding for its
+           owner. Return your Unit tests report."
 })
 ~~~
 
-Add the report to `.noxa/<slug>/execution-report.md`. A bug Franco found goes to its owner
-(Jazelei or Omhar) to fix before STEP 3.5. `NEEDS ANSWER` is handled as in STEP 0.1.
+Add the report to `.noxa/<slug>/execution-report.md` and its `DECIDED` lines to `calls-made.md`.
+A bug Franco found goes to its owner (Jazelei or Omhar) to fix before STEP 3.5.
 
 ---
 
@@ -508,6 +579,7 @@ Pass it:
 - `plan`  = `.noxa/<slug>/plan.md`
 - `ux_directive` = `.noxa/<slug>/inputs/ux-directive.md` (pass it IF it exists — enables the clarity / simplicity lane: Franco task-walks the journey as the target persona; GREEN then requires zero P0/P1 confusion points)
 - `mockup` = `.noxa/<slug>/mockup/index.html` (pass it IF it exists — Gemini's visual lane compares the built screens with the approved mockup)
+- `goals` = `.noxa/<slug>/goals.md` (pass it IF it exists — Franco acts out each goal on video; GREEN needs every goal done)
 - `cap`   = 3
 
 The skill runs the full loop and owns the mechanics (see `skills/verify-and-fix-loop.md`):
@@ -536,9 +608,10 @@ orchestrator does NOT need to pre-install Playwright — the runtime lane degrad
 
 **No mid-loop halt.** Unlike the old pipeline, P0 findings do not halt — they get fixed.
 Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app fundamentally
-won't build) — plus two **Wave 2 governance** exits: **VETOED** (Custodio flagged a serious
-ship-blocking security issue → the loop paused for your explicit sign-off) and **KILLED**
-(the approach is unsafe by design → the loop halted for a re-plan, no fix attempted).
+won't build) — plus two **Wave 2 governance** exits: **VETOED** (a serious ship-blocking
+security issue the team could not fix the safe way in 3 rounds; the loop never pauses for it, the
+final report asks) and **KILLED** (the approach is unsafe by design → the loop halted for a
+re-plan, no fix attempted).
 
 ---
 
@@ -569,14 +642,23 @@ delete it now with the `video-capture` tool's `clean` (the feature it described 
 in the report. Leave it on any other verdict, so the next run can still compare against it.
 
 Read all artifacts:
-- .noxa/<slug>/plan.md
+- .noxa/<slug>/plan.md and goals.md
+- .noxa/<slug>/calls-made.md
 - .noxa/<slug>/execution-report.md
 - .noxa/<slug>/verify-report.md  (from the Verify & Fix loop)
 
-Display to the user:
+Display to the user (the goals and the calls come first, as `hands-off-build` section 3 says):
 
 ~~~
 # /noxa-build: <slug> — Complete
+
+## Your goals
+G1 <goal>: done | not done | waiting on you (<what to add>). <what the video showed, 1 line>
+(or: "Goals not checked on video: <reason>")
+
+## Calls we made for you
+- <question>: <what we chose> (<why>). To change it: <how>
+(or: "None")
 
 ## Outcome
 **Verdict:** GREEN ✓ | VETOED ⛔ | KILLED ☠ | ESCALATE ⚠ | BLOCKED ✗   ·   **Verify rounds:** <n>/3
@@ -595,14 +677,18 @@ Display to the user:
  skill, in a fenced block, for the user to paste. Never start it yourself.]
 
 ## Security governance (VETOED / KILLED only)
-[VETOED] Custodio vetoed a ship-blocking security issue — <finding + file:line>. Bryl's
-recommendation: <…>. Ship is blocked pending your decision (fix / accept-risk override / cancel).
+[VETOED] A ship-blocking security issue the team could not fix the safe way in 3 rounds:
+<finding + file:line>, what was tried, Bryl's recommendation. Ship is blocked until you choose:
+another fix, accept the risk in writing, or drop that part.
 [KILLED] The approach is unsafe by design — <killing finding + rationale>. Re-run /noxa-build
 with a revised approach (suggested direction in verify-report.md).
 
 ## Phase artifacts (committed to .noxa/<slug>/)
 - inputs/brief.md     — what you told Bryl in the grill, confirmed
 - plan.md             — Bryl's approved plan (plan.html is the page you approved)
+- goals.md            — your goals; the e2e spec goals-<slug>.spec.ts re-checks them on every future run
+- calls-made.md       : every call the team made without asking you
+- look.md             — the fonts and colours you picked (look/index.html has every option and look/research.md the research)
 - mockup/index.html   — the look you approved (when the feature has screens)
 - execution-report.md — Build report
 - verify-report.md    — Verify & Fix loop result (detect → fix → re-verify)
@@ -647,7 +733,9 @@ the updated map instead of re-learning the repo.)
 | file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
 | 9-Gate fails after 3 rounds (Wave 1) | **BLOCKED** before Wave 2 | gate-report.md: failing gate + what was tried |
 | Verify loop finds P0/P1 bugs | **Auto-fixed and re-verified** (up to 3 rounds) | GREEN report; no manual action needed |
-| Custodio vetoes a security issue (Wave 2) | **VETOED** — loop pauses for your sign-off | verify-report.md: vetoed finding + Bryl's recommendation; choose fix / override / cancel |
+| Custodio vetoes a security issue (Wave 2) | Fixed the safe way inside the loop, no pause; **VETOED** only if still open after 3 rounds | Final report: the finding, what was tried, Bryl's recommendation; choose another fix / accept the risk / drop that part |
+| A goal fails on video | P1 `goal` finding (P0 for G1), fixed and re-checked in the loop | Final report: each goal done / not done |
+| An open question during the build | The team decides (`hands-off-build` order) and logs it | Final report: "Calls we made for you" |
 | Approach unsafe by design (Wave 2) | **KILLED** — loop halts, no fix attempted | verify-report.md: killing finding + rationale + suggested re-plan direction |
 | Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
 | App can't be built/run | BLOCKED (or runtime lane skipped) | verify-report.md: blocker / "runtime not verified" |
@@ -655,6 +743,7 @@ the updated map instead of re-learning the repo.)
 
 Phase 3 (Verify & Fix) **auto-fixes** what it finds and only hands the user a feature that
 is GREEN — or an ESCALATE report with a precise, attempted-fix history when a bug resists 3
-rounds. The one thing it will **not** silently auto-patch is a Custodio **veto/kill**: a serious
-ship-blocking security issue pauses for your sign-off (VETOED) and an unsafe-by-design approach
-halts for a re-plan (KILLED). Phases 1–2 still halt on hard blockers and produce clear artifacts.
+rounds. It never stops to ask you anything after you approve the mockup. A serious security
+issue is fixed the safe way, and only reaches you in the final report if that failed (VETOED);
+an unsafe-by-design approach ends the run for a re-plan (KILLED). Phases 1–2 still halt on hard
+blockers and produce clear artifacts.

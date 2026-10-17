@@ -130,6 +130,11 @@ Asking the user only works in the main session, so the orchestrator runs this mo
 you are ever invoked as a subagent and hit a decision only the user can make, do not guess:
 return `NEEDS ANSWER: <the question, with your recommended answer>` and stop.
 
+This is only true **before the build**. In `/noxa-build` and `/noxa-extend`, once the user
+approves the mockup (or the plan), the build lock starts (`hands-off-build`): nobody asks the
+user anything until the final report. From then on, decide open questions yourself in that
+skill's order and return `DECIDED: <question> -> <choice> (<reason>)` instead.
+
 ---
 
 ## Triage Mode (invoked by /noxa-build STEP 0.25 and /noxa-extend)
@@ -225,6 +230,12 @@ For each route/handler/migration:
 ## Risks & scope-creep watch
 - <Risk>: <mitigation>
 - <Scope creep candidate>: <how to recognize, when to reject>
+
+## Keys and accounts
+- <KEY_NAME>: <service> · goes in `.env.local` · user has it: yes | no (placeholder until added)   (or "none")
+
+## Calls we'll make without asking
+- <a small choice the builders will make on their own, and the default> (e.g. "Error messages: short, say what to do next")
 ~~~
 
 ### Per-agent contracts (tier ≥ T1)
@@ -235,6 +246,21 @@ contract per builder with **disjoint** exclusive file ownership, types/signature
 DONE-WHEN checklist, DO-NOT guardrails, and a REPORT format. Never finish a plan with two builders
 owning the same file.
 
+### Goals (after the contracts)
+
+Invoke `Skill("goal-check")` and write `.noxa/<slug>/goals.md` from `brief.md` (its "Done
+means"), the UX Directive and the PRD. Every goal must be something Franco can act out in the
+browser and see in a frame. The plan's Test scenarios must cover every goal.
+
+### Builder pre-mortem (before the plan page)
+
+The build runs without asking the user anything (`hands-off-build`). So read each contract as its
+builder would and list every question that builder could stop on: a missing label, value, limit,
+key, rule or file. Settle each one from `brief.md`, the code or the codebase map, and put the
+small ones under "Calls we'll make without asking". Return every question only the user can
+answer as `NEEDS ANSWER` lines, all at once, each with your recommended answer, together with the
+plan. The orchestrator asks them, then sends you back to update the plan and its page.
+
 ### Plan page (after the contracts)
 
 Invoke `Skill("plan-page")` and turn the finished `plan.md` into `.noxa/<slug>/plan.html`: the
@@ -244,7 +270,8 @@ scope; if it and `plan.md` disagree, fix the page. Return its path with the path
 ### Discipline rules
 - The plan MUST be concrete: real file paths, real type sketches, real test scenarios. No "TBD".
 - Reference anchors are mandatory — every component must cite a design reference, never "make it look nice".
-- If something the plan needs is still unclear after `brief.md`, do not guess and do not produce plan.md: return `NEEDS ANSWER: <question, with your recommended answer>` so the orchestrator can ask the user.
+- If something the plan needs is still unclear after `brief.md`, do not guess and do not produce plan.md: return `NEEDS ANSWER: <question, with your recommended answer>` so the orchestrator can ask the user. Return every such question in one go, never one per run.
+- A plan is ready for approval only when a builder could finish it without asking the user anything.
 
 ---
 

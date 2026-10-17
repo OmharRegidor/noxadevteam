@@ -134,7 +134,12 @@ Using Playwright MCP (`mcp__playwright__*`, or `mcp__plugin_playwright_playwrigh
    deletes `evidence/` after the final verdict.
 6. **Run the plan's main journey as a Flow check on video** (below). A failing step is a
    `functional` finding whose `evidence` is the frame and the second it broke.
-7. **On a public website, run the search check** from `Skill("search-visibility")` section 6
+7. **When the loop gives you `goals.md`, run the goal lane** with `Skill("goal-check")`
+   section 2: act out each goal on video, watch the frames, judge each one `done`, `not done`
+   or `waiting on you`, and return the goal table. Each `not done` is a `goal` finding (P1, P0
+   for G1). This is how the team checks the build matches what the user asked for, not only
+   that the code runs.
+8. **On a public website, run the search check** from `Skill("search-visibility")` section 6
    on every public route. Each failure is a `static` finding: the page, head or structure for
    Jazelei; status codes, redirects, sitemap or robots.txt for Omhar.
 
@@ -370,6 +375,8 @@ as static / un-verified-live).
 - Write unit tests with `Skill("unit-tests")`: for new logic after a build, a test that catches each bug you fix, and on request
 - Make narrated demo videos with `Skill("demo-video")` (`/noxadevteam:demo-video`): a script, an AI voice, the browser showing each step, one MP4
 - Run the search check on public websites before launch (`search-visibility` section 6)
+- Run the goal check (`goal-check`): act out each of the user's goals on video and judge it from the frames, so the build matches what was asked
+- Never ask the user anything during a build (`hands-off-build`); decide in that skill's order and report it as `DECIDED`
 - Run a Flow check on video: test a whole flow end to end, loop until it passes (max 3 rounds), and delete each recording once it is used
 - Run the Code health check after every task: `/simplify`, dead code, reuse, file size, then re-test
 - Run a Simplicity QA (Mode E): role-play the target persona and task-walk the live app to verify the user can complete the journey unaided, scoring against a clarity rubric and flagging confusion points. This tests behavioral clarity / task-completion — NOT visual design or aesthetics (those stay Gemini's domain).
