@@ -53,7 +53,10 @@ the user reads is the final report. Franco checks each of the user's goals on vi
 
 ## STEP 0 — Initialize
 
-0. **Resume an approved plan.** If `$ARGUMENTS` is the name of a folder under `.noxa/` that holds
+0. **A saved review is built with `/noxa-extend`.** If `$ARGUMENTS` starts with a folder under
+   `.noxa/` that holds `inputs/review.md`, say "A review is built with /noxadevteam:noxa-extend
+   <that folder>." and stop.
+   **Resume an approved plan.** If `$ARGUMENTS` is the name of a folder under `.noxa/` that holds
    an `approved.md` (written by `/noxadevteam:plan`, or by an earlier run's checkpoints):
    - If its `Pipeline:` line says `noxa-extend`, say "This plan was made for /noxadevteam:noxa-extend. Run
      /noxadevteam:noxa-extend <slug> instead." and stop.

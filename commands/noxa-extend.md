@@ -62,6 +62,19 @@ the user reads is the final report. Franco checks each of the user's goals on vi
      `codebase-map.md`, `plan.md` and `goals.md`. If `approved.md` has a `Mockup approved` or
      `Mockup: none` line, start the build lock and go straight to STEP 5. Otherwise, with no
      `Look chosen` or `Look:` line, go to STEP 4.3; else go to STEP 4.5.
+0b. **Build from a saved review.** If the first word of `$ARGUMENTS` is a folder under `.noxa/`
+   that holds `inputs/review.md` and no `approved.md` (a `/noxadevteam` review saved it), do not
+   ask whether to use it: typing the name is the yes. Use that folder as `<slug>`.
+   - The feature request is the review's `## Action plan for the build`, narrowed by any words
+     after the name ("only P0 and P1", "only A1, A3"). Write the chosen rows into `feature.md`.
+   - The grill (STEP 0.1) treats the chosen rows and the review's findings as settled facts. It
+     asks only what the rows leave open: every `Owner: decide` row, and anything the readiness
+     sweep needs. A clear action plan often needs no questions, only the "Here's what I
+     understood" check.
+   - Everything after that runs as normal: the map, the plan page with the goals (one goal per
+     chosen row, from its "Done when"), the mockup when screens change, then the hands-off build.
+   - On `/noxadevteam:noxa-build <slug>` with a review folder, say "A review is built with
+     /noxadevteam:noxa-extend <slug>." and stop.
 1. Create directories:
    - `mkdir -p .noxa/<slug>/inputs`
    - `mkdir -p .noxa/<slug>/artifacts`

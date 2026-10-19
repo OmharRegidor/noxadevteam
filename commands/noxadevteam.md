@@ -1,6 +1,6 @@
 ---
 description: Spawn Noxa's Dev Team - 9 senior specialists who review code and provide unified recommendations
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), LSP, WebFetch, Bash(graphify:*), mcp__graphify__*
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), LSP, WebFetch, Bash(graphify:*), mcp__graphify__*, Edit(.noxa/**)
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---
@@ -140,3 +140,33 @@ After teammates report back, synthesize into this format:
 - Always include positive findings
 - Provide a clear ship/no-ship recommendation
 - Flag systemic patterns
+
+## STEP 5: Save the action plan, so it can be built
+
+The review never changes the project's code. It saves one file, so the user can build what they
+agreed with, without explaining it again.
+
+1. `slug` = `review-<YYYY-MM-DD>-<target in kebab-case, about 30 characters>` (for example
+   `review-2026-10-19-booking-flow`).
+2. Write `.noxa/<slug>/inputs/review.md`: the whole unified review above, word for word, then
+   this section. `/noxa-extend` reads its headings, so keep them exactly:
+
+```
+## Action plan for the build
+| # | Severity | Area | What to change | Files | Owner | Done when |
+|---|---|---|---|---|---|---|
+| A1 | P0 | security | <the change, one line> | <paths> | omhar | <a check anyone can run> |
+```
+
+   One row per item in the Recommended Action Plan, in order, with its severity, the files it
+   touches, the owning engineer (`jazelei`, `omhar`, or `gab` for CI and deploy) and a done-when
+   check. Items that need a decision only the user can make get `Owner: decide` and the question
+   in "What to change".
+3. Write nothing else, and nothing outside `.noxa/`.
+4. End the review with these lines, in plain words:
+
+```
+Saved the action plan: .noxa/<slug>/inputs/review.md
+To build it: /noxadevteam:noxa-extend <slug>
+To build part of it: /noxadevteam:noxa-extend <slug> only P0 and P1   (or: only A1, A3)
+```

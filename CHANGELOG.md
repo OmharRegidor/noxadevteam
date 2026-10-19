@@ -3,6 +3,25 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.26.0] - 2026-10-19
+
+### Added
+- **Build straight from a review.** `/noxadevteam` now saves its unified review and a
+  structured `## Action plan for the build` (one row per item: severity, area, change, files,
+  owner, done-when) to `.noxa/review-<date>-<target>/inputs/review.md`, and ends with the ready
+  line `/noxadevteam:noxa-extend <slug>` (or `... <slug> only P0 and P1`). `/noxa-extend` uses
+  the saved rows as the request: the grill only asks what they leave open, each row's
+  "Done when" becomes a goal, and the plan page, mockup and hands-off build run as usual.
+  `/noxa-build` points a review folder to `/noxa-extend`.
+
+### Changed
+- `/noxadevteam` pre-approves writes only under `.noxa/` (`Edit(.noxa/**)`); it never edits
+  code. The validator allows that one path-scoped rule and still fails any other Edit/Write on a
+  read-only command.
+- **README corrected:** `allowed-tools` pre-approves tools and does not block others (Claude
+  Code docs), so "read-only" means the advisor commands never edit code and never pre-approve
+  edits; any edit would still ask the user. The old wording said "enforced".
+
 ## [1.25.0] - 2026-10-18
 
 ### Added

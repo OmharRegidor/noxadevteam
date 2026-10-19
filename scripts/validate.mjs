@@ -134,7 +134,9 @@ for (const file of lsMd("commands")) {
 
   // read-only commands must not be able to edit files
   const tools = fm["allowed-tools"] || "";
-  if (!WRITE_ALLOWED.has(slug) && /\b(Edit|Write)\b/.test(tools))
+  // A path-scoped Edit(.noxa/**) only lets a reviewer save its report under .noxa/.
+  const unscoped = tools.replace(/\bEdit\(\.noxa\/\*\*\)/g, "");
+  if (!WRITE_ALLOWED.has(slug) && /\b(Edit|Write)\b/.test(unscoped))
     fail(`${rel}: read-only command lists Edit/Write in allowed-tools (remove them, or add "${slug}" to WRITE_ALLOWED)`);
 }
 

@@ -46,9 +46,9 @@ is found automatically (Obsidian's own config) or via `NOXA_OBSIDIAN_VAULT`.
 
 | Command | What it does | Edits files? |
 |---------|--------------|--------------|
-| `/noxadevteam` | Coordinated multi-persona review, synthesized by Bryl | No (read-only) |
+| `/noxadevteam` | Coordinated multi-persona review, synthesized by Bryl; saves its action plan so `/noxa-extend <review-slug>` can build it | Never edits code; writes only `.noxa/<review-slug>/inputs/review.md` |
 | `/noxa-build` | Greenfield pipeline: Grill → UX Discovery → Pressure-test → Plan (+ plan page) → Mockup → Execute → Verify & Fix | Yes |
-| `/noxa-extend` | Brownfield pipeline: Grill → map existing code → Pressure-test → Plan (strict reuse, + plan page) → Mockup → Execute → Verify & Fix + regression sweep | Yes |
+| `/noxa-extend` | Brownfield pipeline: Grill → map existing code → Pressure-test → Plan (strict reuse, + plan page) → Mockup → Execute → Verify & Fix + regression sweep. `/noxa-extend <review-slug>` builds a saved `/noxadevteam` action plan | Yes |
 | `/plan` | Grill → plan page → mockup, each approved by you, then stops before any code. `/noxa-build <slug>` or `/noxa-extend <slug>` builds from it later | Writes only `.noxa/<slug>/` and two `.gitignore` lines |
 | `/noxa-verify` | Verify-and-fix loop on existing code (no build phase) | Yes (fixes only) |
 | `/bryl` `/jazelei` `/omhar` `/custodio` `/franco` `/manny` `/gab` `/gemini` `/android` | Run one specialist solo | Mostly read-only (jazelei/gemini build, franco debugs) |
@@ -58,7 +58,9 @@ is found automatically (Obsidian's own config) or via `NOXA_OBSIDIAN_VAULT`.
 | `/recall` | Diwa recalls what you've logged about a topic | No (read-only) |
 
 The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `/gab`,
-`/manny`, `/android`) cannot edit the working tree — this is enforced by their `allowed-tools`.
+`/manny`, `/android`) never edit the working tree and never pre-approve `Edit`/`Write` in their
+`allowed-tools` (the validator checks this). `allowed-tools` pre-approves; it does not block, so
+any edit would still ask the user. `/noxadevteam` may save its review under `.noxa/` only.
 
 ## Skills (`skills/`)
 

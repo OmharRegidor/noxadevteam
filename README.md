@@ -201,7 +201,11 @@ vault and tells you what you've already logged, with `[[links]]`. The vault is f
   `.env`, private keys, and credentials during a run. Override deliberately with
   `NOXA_ALLOW_SECRETS=1`.
 - **Read-only means read-only** — the advisor commands (`/noxadevteam`, `/bryl`, `/omhar`,
-  `/custodio`, `/gab`, `/manny`, `/android`) carry no `Edit`/`Write` permission. Enforced, not promised.
+  `/custodio`, `/gab`, `/manny`, `/android`) never edit your code, and none of them pre-approves
+  `Edit`/`Write` (the validator checks this on every push). `allowed-tools` pre-approves tools; it
+  does not block others, so any edit would still need your OK. The one exception: `/noxadevteam`
+  may save its report and action plan under `.noxa/` (`Edit(.noxa/**)`), so
+  `/noxadevteam:noxa-extend <review-slug>` can build it.
 - **Self-validation** — `node scripts/validate.mjs` (run in CI on every push/PR) checks every
   command's model, every `@agents/*.md` and `Skill("…")` reference, manifest validity, hook
   wiring, and guards against stale model strings. Broken references can't ship silently.
