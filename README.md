@@ -258,6 +258,12 @@ skills/
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames
   codebase-graph/        # Graphify: a local knowledge graph of the code for mapping, impact, root cause and security tracing
+  test-strategy/         # Risk-ranked test plan, test data, exploratory sessions, bug reports, mutation tests
+  accessibility-testing/ # WCAG 2.2 AA: axe scan in Playwright + keyboard, screen reader, zoom checks
+  performance-testing/   # Core Web Vitals budgets, Lighthouse, API p95, k6 load tests
+  cross-platform-testing/ # Chromium/Firefox/WebKit + phones, screenshot diffs, locales, Maestro/Detox
+  api-and-release-testing/ # API cases, Schemathesis, contracts, @smoke after deploy, live checks
+  ai-feature-evals/      # Golden sets, pass marks and a CI gate for AI features
   appsec-baseline/       # OWASP Top 10:2025 + ASVS 5.0 + headers, logins (NIST 800-63B r4), uploads, SSRF, logging
   supply-chain-security/ # Safe packages, lockfiles, SBOM, and the OWASP CI/CD Top 10 for pipelines
   ai-app-security/       # OWASP LLM Top 10 (2025) + Agentic Top 10: prompt injection, tool limits, cost caps

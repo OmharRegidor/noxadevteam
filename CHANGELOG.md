@@ -3,6 +3,39 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.29.0] - 2026-10-24
+
+### Added
+Six QA skills, so Franco tests like a senior QA engineer across web, mobile, API and AI work
+(sources checked 24 October 2026):
+- **`test-strategy`**: a risk-ranked test plan with entry and exit criteria, the right mix of test
+  types per kind of app, test data, factories, fakes (MSW) and real test databases, timed
+  exploratory sessions, a standard bug report, and proof the tests are good (Stryker mutation
+  testing and fast-check property tests on high-risk logic, a flaky-test rule).
+- **`accessibility-testing`**: WCAG 2.2 Level AA with an axe scan in Playwright on every page and
+  state, plus the manual checks automation misses (keyboard, screen reader, zoom and reflow,
+  target size, motion, forms and logins). Notes the EU Accessibility Act and EN 301 549 status.
+- **`performance-testing`**: Core Web Vitals budgets (LCP 2.5 s, INP 200 ms, CLS 0.1 at p75),
+  Lighthouse, bundle and image budgets, API p95 and slow queries, and k6 load tests (smoke,
+  average, stress, spike, soak, breakpoint) with pass/fail thresholds.
+- **`cross-platform-testing`**: Chromium, Firefox and WebKit plus phone presets in Playwright,
+  screenshot comparisons, a real-iPhone check before launch, offline and slow network, locales,
+  right-to-left and time zones, and mobile end-to-end tests with Maestro or Detox.
+- **`api-and-release-testing`**: per-endpoint API cases (validation, auth, permissions,
+  idempotency, rate limits), Schemathesis fuzzing from the OpenAPI schema, contract tests (shared
+  types, or Pact), webhook tests, a `@smoke` spec run after every deploy with rollback, and live
+  uptime and journey checks.
+- **`ai-feature-evals`**: golden sets with pass/fail rules, deterministic checks before AI judges,
+  a CI gate on every prompt, model or tool change, cost and speed tracked, drift checks after
+  launch.
+
+### Changed
+- Franco runs the QA lanes each build needs; the verify loop gains a QA lanes group.
+- Bryl's plan adds the risk-ranked test plan, supported browsers and devices, performance targets
+  and AI eval pass marks.
+- Gab wires the smoke test into every deploy and runs load tests on staging; Android runs mobile
+  end-to-end tests; Gemini designs to WCAG 2.2 AA.
+
 ## [1.28.0] - 2026-10-24
 
 ### Added

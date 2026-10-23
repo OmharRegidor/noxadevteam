@@ -219,6 +219,10 @@ For each route/handler/migration:
 - Empty state: <expected UI>
 - Error state: <expected UI>
 - Auth/permission cases: <list, or "N/A">
+- Risk-ranked test plan (`test-strategy` section 1): | feature | risk H/M/L | test types | QA skills |
+- Supported browsers and devices (`cross-platform-testing` section 1): <default list, or what brief.md says>
+- Performance targets (`performance-testing`): Core Web Vitals good, API p95 <ms>, load test: <expected users, or "not needed">
+- AI features (`ai-feature-evals`): <golden set size and pass mark, or "N/A">
 - Unit: <the logic Franco unit-tests, or "N/A">. If the project has no test runner, write "adds Vitest (new dependency)" so the user approves it at the checkpoint
 
 ## Search visibility (public sites only, else "N/A: behind a login")

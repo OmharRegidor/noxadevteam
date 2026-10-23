@@ -163,6 +163,7 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
     → finding with `category: clarity`, `source: franco-qa`, severity by how badly it blocks
     the goal (blocking = P0/P1; non-blocking friction = P2/P3).
 
+  - **Group E — QA lanes** (by what the build has): accessibility (`accessibility-testing`), performance (`performance-testing`), browsers and devices (`cross-platform-testing`), API cases (`api-and-release-testing`) and AI evals (`ai-feature-evals`). Round 1 runs every lane that applies; later rounds re-run the lanes with open findings and the lanes whose files the last fix touched.
   - **Group D — Goal lane** (only when `goals` is provided): Franco runs `Skill("goal-check")`
     section 2: acts out each goal in the browser on video, watches the frames, and judges it
     `done`, `not done` or `waiting on you`. Each `not done` → finding with `category: goal`,
