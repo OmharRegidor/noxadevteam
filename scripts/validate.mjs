@@ -60,6 +60,7 @@ const EXTERNAL_SKILLS = new Set([
   "superpowers",     // superpowers plugin
   "loop",            // built into Claude Code (/loop)
   "simplify",        // built into Claude Code (/simplify)
+  "claude-security:claude-security", // claude-security plugin (claude-plugins-official)
 ]);
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");

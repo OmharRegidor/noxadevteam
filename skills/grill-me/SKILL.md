@@ -64,6 +64,7 @@ then "One-off or subscription?", then "What happens when a payment fails?".
 | New look (`/noxa-extend`) | Keep the app's current fonts and colours, or see 3 ranked new options? |
 | Devices | Phone, computer, or both? Which matters most? |
 | Size | About how many users or records in the first year? |
+| Data and payments | Does it store personal data, and where do the users live (EU, Singapore, Philippines, elsewhere)? Does it take card payments? (This decides which privacy and payment rules apply.) |
 | Being found (public sites) | Which searches or questions should bring people here? Which city or area? May AI companies use the site to train their models? |
 | Done means (always ask) | When you try it, what must you see to say "that's what I wanted"? |
 | Timing | When is it needed? What could wait for a later version? |

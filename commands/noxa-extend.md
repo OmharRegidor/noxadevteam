@@ -639,6 +639,11 @@ and **KILLED** (the approach is unsafe by design → the loop halted for a re-pl
 
 ---
 
+**Claude Security inside the build.** When the user's original request (`$ARGUMENTS`) accepts
+that the Claude Security scan may take a long time and use a lot of tokens, run
+`Skill("final-security-scan")` here, after the loop and before the mandate, so its findings are
+fixed in this run. Otherwise it runs after the final report (STEP 7.1).
+
 ## STEP 6.5 — Completion Mandate (BLOCKING, T1+)
 
 The team is **not done until the mandate finishes.** Run it **only if the Wave 2 verdict was GREEN**
@@ -737,6 +742,17 @@ with a revised approach (suggested direction in verify-report.md).
 - ESCALATE: address the remaining P0/P1 items, then re-run /noxa-verify <slug>
 - BLOCKED:  see verify-report.md — the app couldn't be built/run
 ~~~
+
+### STEP 7.1 — Final security scan (Claude Security)
+
+Invoke `Skill("final-security-scan")` and follow it, on every verdict except `BLOCKED` and
+`KILLED` (T0 included). It runs Anthropic's Claude Security plugin in this session: a scoped
+"Scan codebase" over the directories this run changed, at the tier's effort. The plugin asks the user one fixed question
+about time and tokens before it starts (skipped only when the user's original request already
+accepted that cost; then this scan already ran after STEP 6). CRITICAL and HIGH findings are fixed
+the safe way without asking, re-gated and confirmed by Custodio; the result is added to the
+report under "Final security scan". Plugin or Workflow tool missing: say
+`claude-security: not run (<why>)` with the setup line, and finish.
 
 **On GREEN + COMPLETE, persist the run** (Bryl + Diwa):
 1. **Memory + ADR.** Invoke `Skill("noxa-memory")` with `mode=refresh`, passing this run's

@@ -258,6 +258,12 @@ skills/
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames
   codebase-graph/        # Graphify: a local knowledge graph of the code for mapping, impact, root cause and security tracing
+  appsec-baseline/       # OWASP Top 10:2025 + ASVS 5.0 + headers, logins (NIST 800-63B r4), uploads, SSRF, logging
+  supply-chain-security/ # Safe packages, lockfiles, SBOM, and the OWASP CI/CD Top 10 for pipelines
+  ai-app-security/       # OWASP LLM Top 10 (2025) + Agentic Top 10: prompt injection, tool limits, cost caps
+  mobile-security/       # OWASP Mobile Top 10 (2024) + MASVS, PWA rules, store-release checklist
+  cloud-and-privacy/     # Cloud access, containers, backups, SPF/DKIM/DMARC, GDPR/PDPA/PH DPA, PCI DSS
+  final-security-scan/   # Every build ends with Anthropic's Claude Security plugin; serious findings fixed
   strix-pentest/         # Custodio attack-tests the app with Strix (Docker sandbox, proven exploits only)
   font-and-palette/      # Gemini researches and ranks 3+ font pairs and 3+ palettes; you pick → look.md (Python, template.html)
   search-visibility/     # SEO + AEO + GEO for every public site: plan, build, and a pre-launch check

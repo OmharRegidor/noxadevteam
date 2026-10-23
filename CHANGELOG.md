@@ -3,6 +3,57 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.28.0] - 2026-10-24
+
+### Added
+Five security skills, built from the current standards (checked 24 October 2026), so every
+web, mobile, AI, cloud and pipeline project is checked against one baseline:
+- **`appsec-baseline`** (every build): OWASP Top 10:2025 mapped to where each risk is handled,
+  OWASP ASVS 5.0 (Level 1 for every app, Level 2 with logins, payments or personal data), a
+  5-line threat check in every plan, browser protection (XSS, CSP and security headers, cookie
+  flags, CSRF, SRI), logins to NIST SP 800-63B rev 4 (15-character passwords when used alone, no
+  composition rules or forced changes, breached-password check, passkeys offered, email never a
+  login factor, SMS restricted), sessions, JWT and OAuth with PKCE, file uploads, SSRF, path
+  traversal, errors that fail closed, and security logging and alerts.
+- **`supply-chain-security`**: checking a package before adding it (including AI-suggested names
+  that may not exist), lockfiles, install scripts, scanning, SBOM, update bots, and the OWASP
+  Top 10 CI/CD Security Risks for pipelines.
+- **`ai-app-security`**: the OWASP Top 10 for LLM Applications (2025) and the Top 10 for Agentic
+  Applications (December 2025): prompt injection from users and documents, tools that act with
+  the user's permissions and confirm destructive actions, model output treated as untrusted,
+  provider keys on the server, and cost and abuse limits.
+- **`mobile-security`**: the OWASP Mobile Top 10 (2024), the MASVS control groups, PWA rules and a
+  store-release checklist.
+- **`cloud-and-privacy`**: least-privilege cloud access, private buckets, containers and the OWASP
+  Kubernetes Top 10 (2025), tested backups, monitoring, an incident plan, SPF/DKIM/DMARC, privacy
+  laws (GDPR, Singapore PDPA, Philippines Data Privacy Act) and card payments under PCI DSS 4.0.1
+  (hosted checkout, the January 2025 SAQ A script rule).
+
+### Changed
+- Custodio runs the skills that apply on every full review, and his Quick security check grows to
+  8 checks (baseline items, plus checks by kind of change). Gab builds pipelines and deploys to
+  them, Android builds mobile apps to them, Omhar and Jazelei build to the baseline.
+- Bryl's plan names the ASVS level, the threat check and the security skills that apply; the grill
+  asks where users live and whether the app takes card payments.
+
+## [1.27.0] - 2026-10-23
+
+### Added
+- **`final-security-scan` skill: every build ends with Claude Security.** Anthropic's Claude
+  Security plugin (`claude-security@claude-plugins-official`) runs a verified "Scan codebase"
+  at the end of `/noxa-build` (whole repository), `/noxa-extend` (the directories the run
+  changed) and `/noxa-verify` (the directories it fixed), at an effort set by the tier (T0 and
+  T1 `low`, T2 `medium`, T3 `high`). CRITICAL and HIGH findings are fixed the safe way without
+  asking, re-gated and confirmed by Custodio; the rest are listed with his recommendation.
+- Built around the plugin's own rules, read from its recipes (0.12.0): it runs only in the main
+  session (never inside Custodio's subagent), it asks one fixed time-and-token question before
+  each scan unless the user's own request already accepted that cost, and "Scan changes" sees
+  committed code only, so the pipelines use a scoped "Scan codebase". Because of the question,
+  it runs after the final report; a build whose request accepts the cost runs it inside the
+  build, before the Completion Mandate. Missing plugin or Workflow tool: skipped with the
+  setup line.
+- `/custodio` can run it on request for a full security check.
+
 ## [1.26.0] - 2026-10-19
 
 ### Added

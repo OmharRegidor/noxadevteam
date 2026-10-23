@@ -142,6 +142,16 @@ Read `.noxa/<slug>/verify-report.md` and display:
 - BLOCKED:  see gate-report.md / verify-report.md — a gate failed or the app couldn't be built/run
 ~~~
 
+### STEP 3.1 — Final security scan (Claude Security)
+
+Invoke `Skill("final-security-scan")` and follow it, on every verdict except `BLOCKED` and
+`KILLED`: Anthropic's Claude Security plugin runs a scoped "Scan codebase" over the directories
+this run fixed, at `medium` effort. It asks the user one fixed question about time and tokens
+first, unless the user's request already accepted that cost. CRITICAL and HIGH findings are fixed
+the safe way without asking, re-gated and confirmed by Custodio, and added to the report under
+"Final security scan". Plugin or Workflow tool missing: say `claude-security: not run (<why>)`
+with the setup line.
+
 **On GREEN + COMPLETE, persist the run** (optional for verify): append an ADR-formatted entry via
 `Skill("noxa-memory")` `mode=refresh` and write `.noxa/<slug>/session.md`. Diwa logged the key
 learning in the mandate. Skip on any non-GREEN verdict.

@@ -228,6 +228,7 @@ For each route/handler/migration:
 - AI training bots: allow | block (from brief.md)
 
 ## Risks & scope-creep watch
+- Security level: ASVS L1 | L2 (L2 with logins, payments or personal data) · Threat check (`appsec-baseline` section 1): <5 one-line answers, each naming its control> · Security skills that apply: <appsec-baseline + any of supply-chain-security, ai-app-security, mobile-security, cloud-and-privacy>
 - <Risk>: <mitigation>
 - <Scope creep candidate>: <how to recognize, when to reject>
 

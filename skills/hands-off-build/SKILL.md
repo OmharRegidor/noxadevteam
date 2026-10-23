@@ -38,7 +38,11 @@ screens). After it, the next thing the user reads is the final report.
 5. **Keys and accounts.** Every outside service the plan uses needs its key before the lock.
    The plan page names each key and where it goes (`.env.local`, never in chat). If the user
    does not have one yet, the plan says so and the build uses a clearly named placeholder.
-6. **Approval starts the lock.** When the user approves the mockup (or the plan, with no
+6. **The final security scan** (`final-security-scan`) runs after the final report and asks one
+   fixed question about its time and tokens. Say once in the grill that adding "I accept that the
+   Claude Security scan may take a long time and use a lot of tokens" to the build command runs
+   it inside the build with no question.
+7. **Approval starts the lock.** When the user approves the mockup (or the plan, with no
    screens), say one line and start:
    `Building now. I won't ask you anything until it's done. You'll get the result and a list of
    the calls we made.`

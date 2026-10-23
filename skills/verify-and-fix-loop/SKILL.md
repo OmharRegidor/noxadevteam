@@ -169,7 +169,7 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
     severity P1 (P0 for G1, the main journey). He returns the goal table with his findings.
 
 **Security lane — Custodio (model: opus):** runs on **every** loop. On T0 and T1 he runs his
-**Quick security check**; on T2 and above, his full review, which goes deep on auth, data,
+**Quick security check**; on T2 and above, his full review against the security skills that apply (`appsec-baseline` always; `supply-chain-security`, `ai-app-security`, `mobile-security`, `cloud-and-privacy` by the kind of change), which goes deep on auth, data,
 payments and server input. Read `commands/agents/custodio.md`. On T2 and above he also runs
 **Strix** (`strix-pentest`) against the source and the running dev server, in the background,
 in round 1 (and again in the last round if round 1 found anything); each proven vulnerability
