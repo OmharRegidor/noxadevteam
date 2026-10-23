@@ -221,6 +221,7 @@ For each route/handler/migration:
 - Auth/permission cases: <list, or "N/A">
 - Risk-ranked test plan (`test-strategy` section 1): | feature | risk H/M/L | test types | QA skills |
 - Supported browsers and devices (`cross-platform-testing` section 1): <default list, or what brief.md says>
+- Rendering per route (`rendering-strategy` section 1): <route>: static | cached (<cacheLife>) | shell + streamed | per request
 - Performance targets (`performance-testing`): Core Web Vitals good, API p95 <ms>, load test: <expected users, or "not needed">
 - AI features (`ai-feature-evals`): <golden set size and pass mark, or "N/A">
 - Unit: <the logic Franco unit-tests, or "N/A">. If the project has no test runner, write "adds Vitest (new dependency)" so the user approves it at the checkpoint

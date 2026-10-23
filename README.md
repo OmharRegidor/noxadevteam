@@ -258,6 +258,10 @@ skills/
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames
   codebase-graph/        # Graphify: a local knowledge graph of the code for mapping, impact, root cause and security tracing
+  frontend-data-safety/  # Latest response wins, no double submits, one data cache, safe retries, no effect loops
+  main-thread-performance/ # INP 200 ms: short tasks, workers, virtualization, smooth animations, no leaks
+  rendering-strategy/    # Static, cached or streamed per route; Next.js 16 Cache Components; no hydration errors
+  react-native-performance/ # New Architecture, FlashList v2, Reanimated, fast startup
   test-strategy/         # Risk-ranked test plan, test data, exploratory sessions, bug reports, mutation tests
   accessibility-testing/ # WCAG 2.2 AA: axe scan in Playwright + keyboard, screen reader, zoom checks
   performance-testing/   # Core Web Vitals budgets, Lighthouse, API p95, k6 load tests

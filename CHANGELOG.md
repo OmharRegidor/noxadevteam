@@ -3,6 +3,38 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.30.0] - 2026-10-24
+
+### Added
+Frontend skills so sites stay fast and never repeat, duplicate or show the wrong data (checked
+against react.dev, nextjs.org, TanStack and MDN on 24 October 2026):
+- **`frontend-data-safety`**: one server-data cache with keys per input, latest response wins
+  (AbortController; TanStack Query cancels only when the query uses its signal), no double
+  submits (pending state, React 19 Actions, idempotency keys), debounced search, bounded retries
+  with backoff and jitter, safe polling and reconnects, optimistic updates that roll back, no
+  effect loops, an offline queue, and Franco's tests for all of it.
+- **`main-thread-performance`**: INP 200 ms, long tasks broken up with `scheduler.yield` (with a
+  fallback, since it is not in every major browser), Web Workers, transitions, virtualization,
+  `content-visibility`, transform/opacity animations, no layout thrashing or leaks, deferred
+  third-party scripts, and real-user measurement with `web-vitals`.
+- **`rendering-strategy`**: a rendering choice per route, Next.js 16 Cache Components (`use cache`
+  with `cacheLife` and `cacheTag`, Suspense around request-time data, Partial Prerendering),
+  server components first, no hydration mismatches or waterfalls, and image, font, bundle and
+  prefetch rules.
+- **`react-native-performance`**: New Architecture (default since 0.76), Hermes, FlashList v2,
+  Reanimated on the UI thread, a free JavaScript thread, fast startup, memory checks, profiled on a
+  real mid-range Android phone.
+
+### Changed
+- **`react-performance`**: a new Step 0 for React Compiler 1.0 (on for new projects; for existing
+  ones, adopt incrementally and keep existing manual memoization, as react.dev advises), plus
+  `<Activity>`.
+- **`react-best-practices`**: rewritten for React 19: Actions, `useActionState`, `useFormStatus`,
+  `useOptimistic`, `use`, `useEffectEvent`, `ref` as a prop, effects that survive Strict Mode,
+  URL state, and loops and double-submit anti-patterns.
+- Jazelei builds to the new skills; Android to `react-native-performance`; Bryl's plan names the
+  rendering per route; Franco's QA lanes include the data-safety tests.
+
 ## [1.29.0] - 2026-10-24
 
 ### Added

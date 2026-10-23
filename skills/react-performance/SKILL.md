@@ -1,9 +1,32 @@
 ---
 name: react-performance
-description: React render-performance decision framework. Use BEFORE writing, reviewing, or modifying any React component. Covers re-render causes, useMemo/useCallback/React.memo decision rules, cheaper alternatives, and measurement tools.
+description: React render-performance decision framework for React 19 and the React Compiler. Use BEFORE writing, reviewing, or modifying any React component. Covers whether the React Compiler is on and how to adopt it safely, re-render causes, useMemo/useCallback/React.memo decision rules (for code the compiler does not cover), cheaper alternatives, and measurement tools.
 ---
 
 # React Performance
+
+## Step 0: is the React Compiler on?
+
+React Compiler 1.0 (stable since 7 October 2025) memoizes components and hooks at build time,
+including cases manual memoization cannot reach. It supports React 17, 18 and 19 and works with
+Babel, Vite, Metro (React Native), Rsbuild, and Next.js 15.3.1 and later.
+
+- **New projects:** turn it on (the framework's flag, or `babel-plugin-react-compiler`) together
+  with its ESLint rules (`eslint-plugin-react-hooks` recommended config), and write plain
+  components with no `useMemo`/`useCallback`/`React.memo` by default.
+- **Existing projects:** adopting it is a plan decision (new build dependency). Turn it on
+  incrementally (one directory first, or opt-in with the `"use memo"` directive; the
+  incremental-adoption guide on react.dev has the options), run the full test suite and the
+  goal checks, and keep existing manual memoization: React's guidance is to leave it in place,
+  because removing it can change compilation output and effect timing, or to remove it only with
+  careful testing.
+- **Escape hatches stay valid:** keep `useMemo`/`useCallback` where a value must stay stable as an
+  effect dependency, so the effect does not fire again and again.
+- A component the compiler skips (it breaks the Rules of React) is a finding: fix the rule break,
+  do not add `"use no memo"` to hide it without a written reason.
+- **With the compiler on, the rest of this file applies only to code it does not compile, and to
+  the cheaper alternatives below, which still matter** (state placement, context splitting,
+  transitions, virtualization).
 
 ## When to invoke
 
@@ -110,7 +133,8 @@ Memoization is the LAST tool to reach for. Try these first:
 3. **The `key` reset pattern.** Instead of syncing state via `useEffect`, change the `key` of a component to force a fresh instance with fresh state. Cleaner than effect-based resets.
 4. **`useTransition`** (React 18). Mark non-urgent updates (filtering a list, switching tabs) so they don't block urgent ones (typing, clicks). The slow render is still slow, but the input stays responsive.
 5. **`useDeferredValue`** (React 18). Defer an expensive derived value (a filtered list driven by a search input) so the input updates immediately and the list catches up.
-6. **Split contexts.** A single Context with `{ user, theme, settings, cart }` causes every consumer to re-render when any field changes. Split into 4 Contexts so consumers only re-render on changes they care about.
+6. **`<Activity mode="hidden">`** (React 19.2). Keep a hidden tab, panel or screen's state without unmounting and remounting it, instead of rendering it hidden with CSS or rebuilding it each time.
+7. **Split contexts.** A single Context with `{ user, theme, settings, cart }` causes every consumer to re-render when any field changes. Split into 4 Contexts so consumers only re-render on changes they care about.
 
 ## Measurement (the appendix)
 
