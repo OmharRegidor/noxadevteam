@@ -228,7 +228,7 @@ Backend standard skills that apply: `backend-structure`, `api-design-standard`, 
 - Error state: <expected UI>
 - Auth/permission cases: <list, or "N/A">
 - Risk-ranked test plan (`test-strategy` section 1): | feature | risk H/M/L | test types | QA skills |
-- Supported browsers and devices (`cross-platform-testing` section 1): <default list, or what brief.md says>
+- Supported browsers and devices (`cross-platform-testing` section 1): <default list, or what brief.md says>; foldables (`foldable-and-dual-screen`): iPhone Duo, Android Fold, Flip cover screen, or "N/A: no phone screens"
 - Rendering per route (`rendering-strategy` section 1): <route>: static | cached (<cacheLife>) | shell + streamed | per request
 - Performance targets (`performance-testing`): Core Web Vitals good, API p95 <ms>, load test: <expected users, or "not needed">
 - AI features (`ai-feature-evals`): <golden set size and pass mark, or "N/A">

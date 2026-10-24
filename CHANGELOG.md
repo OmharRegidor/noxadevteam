@@ -3,6 +3,26 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.34.0] - 2026-10-24
+
+### Added
+- **`foldable-and-dual-screen` skill.** The seven lessons from Apple's iPhone Duo workshop
+  (shared by a Filipino dev team), applied to every foldable: iPhone Duo, book-style Android
+  foldables (Galaxy Z Fold, Pixel Fold), flip phones with a cover screen (Galaxy Z Flip, Motorola
+  Razr) and the web on folding screens. Built from Apple's HIG page "Designing for iPhone Duo"
+  (9 September 2026), Apple's developer docs (`ArrangementView`, `ReservedRegion`, side toolbars),
+  and Android's foldable and window size class docs (checked 24 October 2026):
+  - One adaptive layout sized by the window, never by device name; nothing in the fold; small
+    changes when folding; the same functions in every pose; state kept on fold and unfold.
+  - Native system components first; iPhone Duo side-toolbar order (Back or Close, then Done).
+  - A pose matrix Franco tests on emulators and on a real foldable before release.
+
+### Changed
+- Gemini draws the outer, inner and part-way poses for every main screen; Android builds to the
+  skill (mandatory); Jazelei uses it for web layouts; Franco runs the pose matrix; Bryl's plan
+  lists foldables under supported devices.
+- `responsive-layout-and-sizing` and `cross-platform-testing` point to the new skill.
+
 ## [1.33.0] - 2026-10-24
 
 ### Added

@@ -96,6 +96,8 @@ await expect(page).toHaveScreenshot('booking-pick-time.png', { fullPage: true, m
   flows on at least one real mid-range Android phone and one real iPhone (own devices or a device
   cloud). Test: install fresh, upgrade from the last version, background and resume, rotation,
   permission denied, push notification tapped, deep link opened.
+- **Foldables:** apps that run on phones also pass the pose matrix in `foldable-and-dual-screen`
+  section 7 (closed, open, book, tabletop, fold mid-task), on emulators and one real foldable.
 
 ## 6. Report
 

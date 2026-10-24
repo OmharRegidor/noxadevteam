@@ -77,6 +77,8 @@ The visible button can be smaller than the target (an icon inside a 44 px hit ar
 - **Thumb reach:** on phones, frequent actions in the lower half; destructive actions away from
   the most-tapped spots.
 - Gestures always have a visible alternative (`accessibility-testing`).
+- Foldables (iPhone Duo, Galaxy Z Fold and Flip, Pixel Fold): outer, inner and part-way poses per
+  `foldable-and-dual-screen`.
 - Android window size classes are a useful second reference: compact under 600 dp, medium 600 to
   839, expanded 840 and up (check Material's current page for the larger classes).
 
