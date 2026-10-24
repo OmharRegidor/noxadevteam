@@ -3,6 +3,41 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.31.0] - 2026-10-24
+
+### Added
+Seven backend skills that turn Omhar's checklist into concrete build rules (checked against the
+RFCs, Supabase, PostgreSQL, OpenTelemetry and Standard Webhooks docs on 24 October 2026):
+- **`backend-structure`**: folders by feature, thin routes, services and repositories, an
+  import-direction lint rule, typed boundaries from schemas, one error hierarchy, validated config
+  (Twelve-Factor), size limits, README, decision records and a runbook.
+- **`api-design-standard`**: names, methods and status codes; RFC 9457 problem details for every
+  error; one schema for validation, types and OpenAPI 3.1; cursor pagination with a maximum;
+  caching headers, ETags and `If-Match`; versioning; Deprecation (RFC 9745) and Sunset (RFC 8594).
+- **`database-and-migrations`**: constraints, indexes proven with EXPLAIN ANALYZE, no N+1,
+  transactions and atomic money/stock checks, Supavisor transaction mode (port 6543) with prepared
+  statements off for serverless, and a safe migration playbook (lock_timeout, CONCURRENTLY,
+  NOT VALID then VALIDATE, expand and contract, batched backfills).
+- **`backend-latency`**: p95 budgets, function and database in one region, parallel calls,
+  background jobs, layered caching with correct keys, invalidation and stampede protection, small
+  responses, cold starts.
+- **`backend-reliability`**: timeouts, safe retries with jitter, circuit breakers, the transactional
+  outbox with idempotent consumers and a dead-letter queue, jobs and graceful shutdown, liveness
+  and readiness checks, JSON logs with a request ID, OpenTelemetry traces and RED metrics (JS logs
+  signal still in development), SLOs and alerts.
+- **`integrations-and-webhooks`**: one client module per provider with test modes; inbound
+  webhooks verified on the raw body, deduped and processed in a job; outbound webhooks to the
+  Standard Webhooks spec; payments confirmed by webhook with idempotency keys, subscription
+  lifecycle and reconciliation; email/SMS from jobs; signed upload URLs; outage plans.
+- **`data-modeling-and-lifecycle`**: roles and permissions checked on the server, multi-tenant
+  isolation in code and RLS, an append-only audit log, delete/soft-delete/archive and retention,
+  scripted backfills, Postgres-first search, and permission-checked realtime and notifications.
+
+### Changed
+- Omhar builds and reviews to all seven; Bryl's Backend breakdown adds error codes, list limits,
+  latency budget, outside calls and migration steps per endpoint; the grill asks about multiple
+  businesses or teams and change history.
+
 ## [1.30.0] - 2026-10-24
 
 ### Added

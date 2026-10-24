@@ -206,6 +206,10 @@ For each route/handler/migration:
 - **Request shape:** `{ ... }`
 - **Response shape:** `{ ... }`
 - **Data model touch points:** <tables / columns affected>
+- **Errors:** <problem-details codes it can return> · **List limits:** <default/max page size, or n/a>
+- **Latency budget:** <p95 ms, or "job" for slow work> · **Outside calls:** <provider, timeout, retry, fallback, or none>
+- **Migration:** <playbook steps used: CONCURRENTLY / NOT VALID / expand-contract, or none>
+Backend standard skills that apply: `backend-structure`, `api-design-standard`, `database-and-migrations`, `backend-latency`, `backend-reliability`, plus `integrations-and-webhooks` and `data-modeling-and-lifecycle` when the plan has providers, roles, tenants, history, search or realtime.
 
 ## File-by-file task list (ordered)
 1. <path> — <one-line description>

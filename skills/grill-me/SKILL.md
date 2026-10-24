@@ -57,7 +57,7 @@ then "One-off or subscription?", then "What happens when a payment fails?".
 | The main path | What does the user do, step by step, from start to finish? |
 | Not now | What should the first version leave out? |
 | Data | What gets saved? Who can see it or change it? How long is it kept? |
-| Accounts | Who needs to sign in? Are there roles, such as admin, staff and customer? |
+| Accounts | Who needs to sign in? Are there roles, such as admin, staff and customer? Will several businesses or teams use the app, each seeing only their own data? Do you need a history of who changed what? |
 | When things go wrong | What should happen when it fails, is empty, or is slow? |
 | Outside services | Does it need payments, email, SMS or WhatsApp, maps, or calendars? Which provider? |
 | Look and feel | Is there a site or app it should feel like? An existing brand: which fonts and colours are fixed? Any colour to avoid? (Gemini then researches and ranks at least 3 fonts and 3 palettes for you to pick.) |

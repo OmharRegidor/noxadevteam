@@ -258,6 +258,13 @@ skills/
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames
   codebase-graph/        # Graphify: a local knowledge graph of the code for mapping, impact, root cause and security tracing
+  backend-structure/     # Folders by feature, thin routes, services, repositories, enforced imports, config
+  api-design-standard/   # RFC 9457 errors, one schema -> validation + types + OpenAPI, pagination, versioning
+  database-and-migrations/ # Constraints, indexes via EXPLAIN, transactions, serverless pooling, safe migrations
+  backend-latency/       # p95 budgets, same region, parallel calls, jobs, layered caching
+  backend-reliability/   # Timeouts, safe retries, circuit breakers, outbox, DLQ, health checks, OTel, SLOs
+  integrations-and-webhooks/ # Provider clients, verified webhooks, Standard Webhooks out, payments, email, files
+  data-modeling-and-lifecycle/ # Roles, tenants + RLS, audit log, soft delete, retention, search, realtime
   frontend-data-safety/  # Latest response wins, no double submits, one data cache, safe retries, no effect loops
   main-thread-performance/ # INP 200 ms: short tasks, workers, virtualization, smooth animations, no leaks
   rendering-strategy/    # Static, cached or streamed per route; Next.js 16 Cache Components; no hydration errors
