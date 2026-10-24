@@ -1,6 +1,6 @@
 ---
 description: Plan -> Execute -> Verify & Fix a feature end-to-end with Noxa's Dev Team (auto-fixes bugs before handing to you)
-allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch, Bash(strix:*), Bash(docker:*), Bash(graphify:*), mcp__graphify__*
+allowed-tools: Agent, Read, Edit, Write, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(npx:*), Bash(npm:*), Bash(tsc:*), Bash(python3:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch, Bash(strix:*), Bash(docker:*), Bash(graphify:*), mcp__graphify__*, mcp__context7__*
 argument-hint: <feature description in quotes>
 ---
 

@@ -1,6 +1,6 @@
 ---
 description: Android - Senior Mobile Engineer review (React Native, PWA, mobile UX, performance)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP, mcp__context7__*
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---

@@ -1,6 +1,6 @@
 ---
 description: Record a website's motion (hover, scroll, transitions, effects) on video and turn it into frames + exact timings the team can build from. Use when you can't describe an animation in words.
-allowed-tools: Read, Glob, AskUserQuestion, Skill, Bash(python3:*), Bash(ls:*)
+allowed-tools: Read, Glob, AskUserQuestion, Skill, Bash(python3:*), Bash(ls:*), mcp__context7__*
 model: opus
 argument-hint: <url or video file> [what to watch, e.g. "the hover on the project cards"]
 ---

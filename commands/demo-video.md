@@ -1,6 +1,6 @@
 ---
 description: Make a narrated demo video of a website. The team writes a short script, an AI voice explains each step while the browser shows it, and you get one MP4 with captions.
-allowed-tools: Read, Write, Glob, Grep, AskUserQuestion, Skill, Bash(python3:*), Bash(ls:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*
+allowed-tools: Read, Write, Glob, Grep, AskUserQuestion, Skill, Bash(python3:*), Bash(ls:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, mcp__context7__*
 argument-hint: <website url> [what to show]
 ---
 

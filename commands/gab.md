@@ -1,6 +1,6 @@
 ---
 description: Gab - Senior DevOps Engineer review (CI/CD, deployment, monitoring, infra)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP, mcp__context7__*
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---

@@ -1,6 +1,6 @@
 ---
 description: Diwa - Knowledge Keeper. Log a learning to your Obsidian vault, or recall what you already know about a topic
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(ls:*), Bash(cat:*), Bash(mkdir:*), Bash(date:*), AskUserQuestion
+allowed-tools: Read, Write, Edit, Grep, Glob, Bash(ls:*), Bash(cat:*), Bash(mkdir:*), Bash(date:*), AskUserQuestion, mcp__context7__*
 model: opus
 argument-hint: "<a learning to remember, or a question to recall>"
 ---

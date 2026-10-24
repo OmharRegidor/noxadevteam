@@ -86,7 +86,7 @@ Score every finalist on one rubric, 0 to 10 per line, then weight to 100:
 |---|---|---|---|
 | Fit | 35 | matches the audience, feeling and Design Read | same |
 | Readability | 25 | small sizes on a phone, numbers, long text | contrast margin above the minimum, both modes |
-| Stands out | 20 | not what most competitors in the scan use | same |
+| Stands out | 20 | not what most competitors in the scan use; a font on the `avoid-ai-tells` list (Inter, Roboto, Geist, Space Grotesk, Instrument Serif, Fraunces) scores at most 3 and ranks #1 only with a written reason | same; an AI-default palette (purple/indigo gradient, cream and terracotta, black and acid green) scores at most 3 |
 | Technical | 20 | licence, languages, weights, file size (all weights used under 150 KB) | dark mode ready, colour-blind safe, works with the brand |
 
 Rank by total. On a tie, the better **Fit** wins. Show the top 3 (up to 5) of each. For each:

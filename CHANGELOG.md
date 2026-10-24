@@ -3,6 +3,71 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.33.0] - 2026-10-24
+
+### Added
+- **`avoid-ai-tells` skill, a hard rule for every agent.** Built from practitioner catalogs and
+  Wikipedia's "Signs of AI writing" (checked 24 October 2026). Bans as defaults the patterns that
+  make work look AI-made:
+  - **Design:** purple/indigo gradients, gradient headline text, untouched shadcn/Tailwind
+    defaults, the "tasteful" fallbacks (cream and terracotta, black and acid green), Inter and the
+    second-wave AI fonts (Geist, Space Grotesk, Instrument Serif, Fraunces), the centered
+    pill-badge hero, three icon cards, the stock section order, rounded-2xl + shadow + blur on
+    everything, stock effects, the same fade-up everywhere, sparkle icons, placeholder avatars.
+  - **Writing:** the AI word list (delve, seamless, elevate, unlock...), "it's not X, it's Y",
+    reflexive threes, empty openers and closers, em dashes, bold-label bullets, emoji bullets.
+  - **Code:** comments that restate code, swallowed errors, defensive checks the types already
+    guarantee, single-use abstractions, `any`, placeholder data and TODOs.
+  An item ships only when the brief or the user asks for it, with the reason in the report.
+- **`skills/avoid-ai-tells/scripts/scan.py`**: finds 20 of these patterns in changed files
+  (design, copy and code), with `ai-tell-ok: <rule> <reason>` to accept one on purpose. Tested:
+  19 hits on a typical AI-style page, 0 on a clean component.
+
+### Changed
+- Every agent persona carries the hard rule; Franco runs the scan in the verify loop's QA lanes.
+- `ui-craft`: `avoid-ai-tells` now ranks above everything except accessibility and the Truth Gate,
+  and decides the clash with taste-skill's suggested fonts (Geist, Satoshi...).
+- `font-and-palette`: AI-default fonts and palettes score at most 3 on "Stands out" and rank #1
+  only with a written reason; the template's example no longer uses Satoshi + Inter.
+- Fixed a missing comma in the verify loop's QA lanes text.
+
+## [1.32.0] - 2026-10-24
+
+### Added
+Nine skills so Gemini designs like a senior UI/UX designer and works in step with Jazelei and
+Android, plus a rule that keeps every agent on current technology (checked 24 October 2026):
+- **`audience-design`**: settings per audience (kids 3 to 5, 6 to 8, 9 to 12; teens; adults;
+  professionals; older adults; low reading levels; other cultures) for text, target size, density,
+  words, icons, navigation, motion and errors, with safety rules for kids.
+- **`color-system`**: a visual-weight budget (60-30-10 for marketing, mostly neutral for product
+  UI), OKLCH scales, three token layers named by job, states, dark mode as its own palette, WCAG
+  2.2 contrast with APCA as a second check in dark mode, colour meaning per culture.
+- **`responsive-layout-and-sizing`**: target sizes (WCAG 24 px and 44 px, Apple 44 pt, Android
+  48 dp), a button scale, 4/8 px spacing, fluid type with clamp(), mobile-first breakpoints set by
+  content, container queries, thumb reach, safe areas, and layout patterns per screen size.
+- **`design-system-and-handoff`**: W3C Design Tokens (2025.10) shared by mockup and code, every
+  component state, a handoff spec Jazelei and Android build from, minimalism as a method, a trend
+  check, Liquid Glass and Material 3 Expressive used correctly, motion rules, a heuristic review
+  and a quick usability test.
+- **`information-architecture`**: inventory and site map in the user's words, card sorting and
+  tree tests, main tasks within 3 taps, navigation patterns per product, back behaviour, search,
+  URLs, onboarding and empty states.
+- **`ux-writing`**: verb-first buttons, errors that say how to fix, confirmations that name the
+  action, one name per thing, numbers and dates, inclusive and translatable words.
+- **`dashboards-and-data-display`**: decisions first, KPIs with context, the chart for each
+  question, accessible chart colours, tables that work on phones, states, dates and filters.
+- **`ai-interface-design`**: starting points, streaming and stop, honest progress, sources,
+  edit and retry per part, confirmed AI actions with undo, limits and cost, feedback and privacy.
+- **`tech-trial`**: every agent looks up the exact version in Context7 or the official docs before
+  using a library; anything new or a major upgrade is tested outside the project, recorded, and
+  added only with plan approval; skill files are refreshed through a reviewed monthly check.
+
+### Changed
+- Every agent persona carries the "current docs and new tech" rule; Context7 is pre-approved
+  (`mcp__context7__*`) in every command.
+- Gemini designs to the nine UI/UX skills; Jazelei builds from Gemini's handoff spec and returns
+  missing states instead of inventing them; Android follows the platform design rules and sizes.
+
 ## [1.31.0] - 2026-10-24
 
 ### Added

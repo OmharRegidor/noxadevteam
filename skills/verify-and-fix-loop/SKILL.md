@@ -163,7 +163,7 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
     → finding with `category: clarity`, `source: franco-qa`, severity by how badly it blocks
     the goal (blocking = P0/P1; non-blocking friction = P2/P3).
 
-  - **Group E — QA lanes** (by what the build has): accessibility (`accessibility-testing`), performance (`performance-testing`), browsers and devices (`cross-platform-testing`), API cases (`api-and-release-testing`) AI evals (`ai-feature-evals`), and data safety (`frontend-data-safety` section 9: out-of-order responses, double submits, request counts, offline, failures) on every screen that loads or sends data. Round 1 runs every lane that applies; later rounds re-run the lanes with open findings and the lanes whose files the last fix touched.
+  - **Group E — QA lanes** (by what the build has): accessibility (`accessibility-testing`), performance (`performance-testing`), browsers and devices (`cross-platform-testing`), API cases (`api-and-release-testing`), AI evals (`ai-feature-evals`), AI tells (`avoid-ai-tells` `scripts/scan.py` on the changed files; each unexplained hit is a P2, P1 on the main page or journey), and data safety (`frontend-data-safety` section 9: out-of-order responses, double submits, request counts, offline, failures) on every screen that loads or sends data. Round 1 runs every lane that applies; later rounds re-run the lanes with open findings and the lanes whose files the last fix touched.
   - **Group D — Goal lane** (only when `goals` is provided): Franco runs `Skill("goal-check")`
     section 2: acts out each goal in the browser on video, watches the frames, and judges it
     `done`, `not done` or `waiting on you`. Each `not done` → finding with `category: goal`,

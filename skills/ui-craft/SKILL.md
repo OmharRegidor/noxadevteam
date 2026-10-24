@@ -45,10 +45,13 @@ The sources disagree in places. Top of this list wins:
    reference anchors and "modern aesthetics" lists. Where taste-skill gives a specific,
    checkable rule, it beats a general preference.
 
+**Over everything except item 1: `avoid-ai-tells`.** Its bans beat the project's defaults, Vercel, a named brand's habits, taste-skill and general guidance. An item on its list ships only when the brief or the user asks for it, with the reason in the report.
+
 **Clashes already decided.** Apply these without re-arguing them:
 
 | Clash | Winner | What to do |
 |---|---|---|
+| taste 4.1 suggests Geist, Outfit, Cabinet Grotesk or Satoshi instead of Inter; `avoid-ai-tells` lists Geist, Space Grotesk, Instrument Serif and Fraunces as the second wave of AI-default fonts | `avoid-ai-tells` | Fonts come from `font-and-palette` research for this product; a font from either list is used only when it wins that ranking for a stated reason |
 | taste 9.D says invent realistic names, brand names and "organic, messy data (47.2%)"; taste 4.8 says give a made-up brand a made-up logo. `ui-ux-psychology` requires a field, query, config value or timestamp behind "every psychological claim rendered on screen" (Truth Gate), and numbers rendered from data, never typed (its section 6). The team extends this to people, quotes and logos | `ui-ux-psychology` | Shipped UI never shows invented people, quotes, testimonials, customer logos, brand names or numbers. Real content comes from the brief or from data. Invented content is allowed only as sample content in a prototype or empty template, visibly labeled as sample, and is replaced before ship. taste 9.D's realism advice applies to that sample content only |
 | taste 7 (MOTION 4 to 7) writes `transition: all 0.3s ...`; Vercel bans `transition: all` | Vercel | List the properties: `transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1)` |
 | taste 4.5 caps primary CTA labels at 3 words; `ui-ux-psychology` CTAs state what the user gets and the live count ("Search 12 Available Tables"), and `zeta-web-standards` CTAs answer "what happens next" | `ui-ux-psychology` (zeta agrees) | On conversion surfaces the label may run longer to say the outcome or the count. It still must not wrap at desktop (taste 4.5) |

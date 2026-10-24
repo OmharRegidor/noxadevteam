@@ -258,6 +258,16 @@ skills/
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames
   codebase-graph/        # Graphify: a local knowledge graph of the code for mapping, impact, root cause and security tracing
+  avoid-ai-tells/        # HARD RULE: no AI-default fonts, gradients, layouts, words or code habits (scan.py)
+  audience-design/       # Design settings per audience: kids by age, teens, adults, professionals, older adults
+  color-system/          # Visual-weight budget, OKLCH scales, semantic tokens, dark mode, contrast, colour meaning
+  responsive-layout-and-sizing/ # Target sizes per platform, button/spacing/type scales, mobile-first, patterns
+  design-system-and-handoff/ # W3C tokens, every state, handoff spec, minimalism, trends, Liquid Glass, Material 3
+  information-architecture/ # Site/app map, navigation, 3-tap rule, search, URLs, onboarding
+  ux-writing/            # Buttons, errors, empty states, confirmations, one name per thing
+  dashboards-and-data-display/ # KPIs with context, the right chart, tables on phones, states
+  ai-interface-design/   # Streaming, sources, edit/retry, confirmed AI actions, limits, feedback
+  tech-trial/            # Check current docs (Context7) every time; trial anything new outside the project
   backend-structure/     # Folders by feature, thin routes, services, repositories, enforced imports, config
   api-design-standard/   # RFC 9457 errors, one schema -> validation + types + OpenAPI, pagination, versioning
   database-and-migrations/ # Constraints, indexes via EXPLAIN, transactions, serverless pooling, safe migrations

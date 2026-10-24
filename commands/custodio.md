@@ -1,6 +1,6 @@
 ---
 description: Custodio - Senior Security Engineer review (OWASP Top 10, auth, data protection)
-allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP, Bash(graphify:*), mcp__graphify__*, Bash(strix:*), Bash(docker:*), Skill
+allowed-tools: Agent, Read, Grep, Glob, Bash(git:*), Bash(npm:*), Bash(ls:*), LSP, Bash(graphify:*), mcp__graphify__*, Bash(strix:*), Bash(docker:*), Skill, mcp__context7__*
 model: opus
 argument-hint: [file-or-feature-to-review]
 ---

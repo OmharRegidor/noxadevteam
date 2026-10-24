@@ -1,6 +1,6 @@
 ---
 description: Diwa — log a piece of knowledge to your Obsidian vault (auto-classified Dev/Life, lightly polished, filed in Learnings/)
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(ls:*), Bash(cat:*), Bash(mkdir:*), Bash(date:*), AskUserQuestion
+allowed-tools: Read, Write, Edit, Grep, Glob, Bash(ls:*), Bash(cat:*), Bash(mkdir:*), Bash(date:*), AskUserQuestion, mcp__context7__*
 model: opus
 argument-hint: "<the knowledge to remember, in quotes>"
 ---

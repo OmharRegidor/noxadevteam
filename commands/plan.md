@@ -1,6 +1,6 @@
 ---
 description: Plan a new feature or system without building it. Bryl asks you questions until the team understands, writes the plan and shows it as a web page with diagrams, then Gemini mocks up the screens for you to approve. Stops before any code is written.
-allowed-tools: Agent, Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), Bash(npx:*), Bash(npm:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch, Bash(graphify:*), mcp__graphify__*
+allowed-tools: Agent, Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(open:*), Bash(xdg-open:*), Bash(start:*), Bash(npx:*), Bash(npm:*), Bash(python3:*), mcp__playwright__*, mcp__plugin_playwright_playwright__*, WebFetch, mcp__21st__*, mcp__plugin_21st_21st__*, WebSearch, Bash(graphify:*), mcp__graphify__*, mcp__context7__*
 argument-hint: <feature or system, in quotes>
 ---
 

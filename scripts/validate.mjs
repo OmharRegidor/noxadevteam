@@ -61,6 +61,7 @@ const EXTERNAL_SKILLS = new Set([
   "loop",            // built into Claude Code (/loop)
   "simplify",        // built into Claude Code (/simplify)
   "claude-security:claude-security", // claude-security plugin (claude-plugins-official)
+  "dataviz",         // Claude Code built-in chart skill, used when present
 ]);
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
