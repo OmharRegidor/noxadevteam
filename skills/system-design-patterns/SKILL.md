@@ -6,6 +6,11 @@ description: Pick a web/backend/data architecture for a project. Returns selecte
 # System Design Patterns
 
 ## When to invoke
+
+First read the project's growth stage (`growth-plan`). Starter and Growing projects (up to
+10,000 users) use a single app and one managed database; use this catalog for Busy and Large
+stages, or when the brief has a real reason for something bigger.
+
 - Solo /bryl for architecture Q&A (e.g. "/bryl clone Twitter for 100k users")
 - /noxa-build Phase 1 when the feature requires architectural decisions (not every feature needs this — only architecturally novel work)
 - Anywhere Bryl is asked "what's the right architecture for X?"

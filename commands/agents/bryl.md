@@ -245,6 +245,12 @@ Backend standard skills that apply: `backend-structure`, `api-design-standard`, 
 - <Risk>: <mitigation>
 - <Scope creep candidate>: <how to recognize, when to reject>
 
+## Growth stage (growth-plan)
+Invoke `Skill("growth-plan")` for any project with a server or saved data, else write "N/A: no server or saved data".
+- Stage: 1 Starter | 2 Growing | 3 Busy | 4 Large, because <users now / in 12 months / busiest moment>
+- Uses: <each piece of infra, one line, with its job> · Not yet: <tempting items left out> · Open doors: <section 3 items>
+- Move up when: <2 or 3 signs> · Monthly cost: <range now and at the top of the stage, checked on <date>>
+
 ## Keys and accounts
 - <KEY_NAME>: <service> · goes in `.env.local` · user has it: yes | no (placeholder until added)   (or "none")
 

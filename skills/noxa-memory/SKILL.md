@@ -46,6 +46,7 @@ Scan the repo and write `.noxa/memory/codebase-map.md` with **real, cited conten
 | **Critical flows** | Existing user journeys that must keep working. Each as `name: entry-route` (e.g. `login: /auth/sign-in`). Feeds `regression_flows`. |
 | **Conventions** | Naming, file organization, state patterns, error handling, test layout. |
 | **Env & config** | Required env vars (names only — never values), config files, feature flags. |
+| **Growth stage** | Stage (`growth-plan`), the date it was set, and the reason (users, busiest moment). Later runs build to it; a change is logged in `decisions.md`. |
 | **Protected files** | Files/areas that must not be touched without explicit approval. |
 
 Start the file with a header line: `<!-- noxa-memory: generated <git-rev> -->` using the

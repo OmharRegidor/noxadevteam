@@ -278,6 +278,7 @@ skills/
   frontend-data-safety/  # Latest response wins, no double submits, one data cache, safe retries, no effect loops
   main-thread-performance/ # INP 200 ms: short tasks, workers, virtualization, smooth animations, no leaks
   rendering-strategy/    # Static, cached or streamed per route; Next.js 16 Cache Components; no hydration errors
+  growth-plan/           # Build for the real size (1k / 10k / 100k users), no over-engineering, signs to grow, plain words
   foldable-and-dual-screen/ # iPhone Duo, Galaxy Z Fold/Flip, Pixel Fold, folding web: poses, fold-safe layout, real-device tests
   react-native-performance/ # New Architecture, FlashList v2, Reanimated, fast startup
   test-strategy/         # Risk-ranked test plan, test data, exploratory sessions, bug reports, mutation tests

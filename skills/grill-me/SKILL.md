@@ -63,7 +63,7 @@ then "One-off or subscription?", then "What happens when a payment fails?".
 | Look and feel | Is there a site or app it should feel like? An existing brand: which fonts and colours are fixed? Any colour to avoid? (Gemini then researches and ranks at least 3 fonts and 3 palettes for you to pick.) |
 | New look (`/noxa-extend`) | Keep the app's current fonts and colours, or see 3 ranked new options? |
 | Devices | Phone, computer, or both? Which matters most? |
-| Size | About how many users or records in the first year? |
+| Size | About how many users at launch, and in 12 months? When is the busiest moment (for example "all staff at 8 am")? Any big files, video, or an uptime promise to a client? (This sets the growth stage, so we build only what that size needs: `growth-plan`.) |
 | Data and payments | Does it store personal data, and where do the users live (EU, Singapore, Philippines, elsewhere)? Does it take card payments? (This decides which privacy and payment rules apply.) |
 | Being found (public sites) | Which searches or questions should bring people here? Which city or area? May AI companies use the site to train their models? |
 | Done means (always ask) | When you try it, what must you see to say "that's what I wanted"? |

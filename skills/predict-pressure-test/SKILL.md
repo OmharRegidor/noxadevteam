@@ -33,7 +33,8 @@ read, not a deep design. Each reads its persona file and votes from ONE lens, â‰
 ~~~
 Agent({ description: "Omhar feasibility vote", model: "opus",
   prompt: "<read commands/agents/omhar.md and follow it> Pressure-test ONLY the technical/
-           architecture feasibility of this APPROACH (not the whole feature). Approach: <approach>.
+           architecture feasibility of this APPROACH (not the whole feature), including whether
+           it is over-built or under-built for the growth stage in brief.md (growth-plan skill). Approach: <approach>.
            Context: <context paths>. Return: VOTE (GO|CAUTION|STOP) + the single biggest
            backend/architecture risk + one must-address constraint. â‰¤150 words." })
 

@@ -3,6 +3,29 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.35.0] - 2026-10-26
+
+### Added
+- **`growth-plan` skill.** Every project with a server or saved data gets one growth stage from
+  the users expected in 12 months and the busiest moment: 1 Starter (up to 1,000 users),
+  2 Growing (up to 10,000), 3 Busy (up to 100,000), 4 Large (above, its own plan).
+  - Each stage lists what it uses and what it must not use yet (no cache server, queue,
+    microservices or Kubernetes for a small app). Something above the stage without a written
+    reason is a P2 "over-built for the stage".
+  - A maintainability floor at every stage (README, migrations, CI, tested backups, error alerts)
+    and cheap "open doors" so growing later is a settings change, not a rewrite.
+  - Measured signs to move up (users above 70% of the stage, database busy above 70%, p95 over
+    target), and the cheapest fix first.
+  - Monthly cost ranges checked on live pricing pages, never from memory.
+
+### Changed
+- The grill's Size question asks users at launch and in 12 months, and the busiest moment.
+- Bryl's plan has a "Growth stage" section; the plan page has a "How it grows" box in plain
+  words (page limit 520 words).
+- Omhar builds and reviews to the stage; Gab picks hosting and monitoring for it and alerts on
+  the signs to move up; the pressure test checks over- and under-building.
+- `system-design-patterns` reads the stage first; `noxa-memory` records it.
+
 ## [1.34.0] - 2026-10-24
 
 ### Added
