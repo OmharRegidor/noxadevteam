@@ -118,7 +118,15 @@ Subagents cannot ask the user, so YOU run this step as Bryl: read the "Grill Mod
 
 - Give it `$ARGUMENTS`, `.noxa/<slug>/inputs/feature.md` and `.noxa/memory/codebase-map.md`.
   Facts come from the code and the map, never from the user.
-- It writes `.noxa/<slug>/inputs/brief.md`. Every later step reads it.
+- It writes `.noxa/<slug>/inputs/brief.md`. Every later step reads it. For anything with
+  screens it also runs the design interview and writes `.noxa/<slug>/inputs/design-brief.md`. Only when the user chose a new look; otherwise the app's current look is the reference.
+- **Design directions.** When the design interview ends with "show me 3 directions", dispatch
+  Gemini: "<read commands/agents/gemini.md and follow it> Invoke Skill('design-directions') and
+  build .noxa/<slug>/directions.html from inputs/brief.md and inputs/design-brief.md. Do not
+  ask the user anything. Return the page path, the 3 directions in one line each, and your
+  recommendation." Then show the page and ask as that skill's section 3 says, and write the pick
+  under `## Direction` in `design-brief.md`. This is still the grill: the "Here's what I
+  understood" check comes after the pick.
 - A small, clear request skips the rounds and goes straight to the "Here's what I understood" check.
 - If the user picks **Stop here**, halt: "Stopped after the questions. Your answers are saved in
   .noxa/<slug>/inputs/brief.md."

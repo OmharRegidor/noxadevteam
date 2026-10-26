@@ -278,6 +278,12 @@ skills/
   frontend-data-safety/  # Latest response wins, no double submits, one data cache, safe retries, no effect loops
   main-thread-performance/ # INP 200 ms: short tasks, workers, virtualization, smooth animations, no leaks
   rendering-strategy/    # Static, cached or streamed per route; Next.js 16 Cache Components; no hydration errors
+  design-directions/     # 3 directions from 3 design schools on one page; you pick; 25 style recipes (ConardLi, MIT)
+  emil-design-eng/ animate/ review-animations/ improve-animations/ find-animation-opportunities/
+  animation-vocabulary/ animation-performance/ apple-design/ prototype/ pick-ui-library/
+  break-ui/ mobile-native/ animate-expo/ write-swift/   # Emil Kowalski's skills (MIT, see each NOTICE.md)
+  cinematic-scroll-storytelling/ scroll-world-storytelling/ gsap-scrolltrigger-storytelling/
+  video-to-superprompt/  # Meng To's scroll storytelling (MIT, see each NOTICE.md)
   growth-plan/           # Build for the real size (1k / 10k / 100k users), no over-engineering, signs to grow, plain words
   foldable-and-dual-screen/ # iPhone Duo, Galaxy Z Fold/Flip, Pixel Fold, folding web: poses, fold-safe layout, real-device tests
   react-native-performance/ # New Architecture, FlashList v2, Reanimated, fast startup

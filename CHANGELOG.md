@@ -3,6 +3,40 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.36.0] - 2026-10-27
+
+### Added
+- **Design interview in the grill.** For anything with screens, Bryl asks for 1 to 3 sites the
+  user likes (and what exactly they like), one they dislike, 3 feeling words, three plain dials
+  (boldness, motion, density), the scroll story section by section, motion effects by name,
+  Must have and Never. Saved as `.noxa/<slug>/inputs/design-brief.md`, which binds the fonts and
+  colours research, the mockup and the build.
+- **`design-directions` skill.** When the user has no reference, Gemini builds one page with 3
+  directions from 3 different design schools, using the user's real headline, fonts, colours
+  and a motion sample; the user picks one or mixes two. 25 style recipes (Linear, Aesop, MUJI,
+  Stripe Press, Pentagram...). Recipes and the school guide vendored from
+  [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills) (MIT).
+- **Emil Kowalski's 14 skills** from [emilkowalski/skills](https://github.com/emilkowalski/skills)
+  (MIT): `emil-design-eng`, `animate`, `review-animations`, `improve-animations`,
+  `find-animation-opportunities`, `animation-vocabulary`, `animation-performance`,
+  `apple-design`, `prototype`, `pick-ui-library`, `break-ui`, `mobile-native`, `animate-expo`,
+  `write-swift`. `ask-sonner` left out. `disable-model-invocation` removed from three of them so
+  agents can call them (noted in each NOTICE.md).
+- **Meng To's 4 skills** from [MengTo/Skills](https://github.com/MengTo/Skills) (MIT):
+  `cinematic-scroll-storytelling`, `scroll-world-storytelling`,
+  `gsap-scrolltrigger-storytelling`, `video-to-superprompt`. Demo media (about 15 MB) left
+  out; links point to the pinned upstream commit.
+
+### Changed
+- `/noxa-build` and `/noxa-extend` STEP 0.1 run the design interview and, when needed, the
+  directions page before the "Here's what I understood" check.
+- Gemini designs to `design-brief.md` (Mode D, F and E); the mockup shows every Must have and
+  named motion effect. Jazelei builds motion with `animate` and checks it with
+  `review-animations`; `mobile-native`, `pick-ui-library` and `break-ui` added to her build.
+  Android uses `animate-expo` and `write-swift`. Franco runs `break-ui` and `review-animations`.
+- `goal-check`: a design-match goal `D1 Looks and moves as agreed`; a miss is P1.
+- `ui-craft`: three new "which rule wins" rows for the new skills against `avoid-ai-tells`.
+
 ## [1.35.0] - 2026-10-26
 
 ### Added

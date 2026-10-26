@@ -60,7 +60,7 @@ then "One-off or subscription?", then "What happens when a payment fails?".
 | Accounts | Who needs to sign in? Are there roles, such as admin, staff and customer? Will several businesses or teams use the app, each seeing only their own data? Do you need a history of who changed what? |
 | When things go wrong | What should happen when it fails, is empty, or is slow? |
 | Outside services | Does it need payments, email, SMS or WhatsApp, maps, or calendars? Which provider? |
-| Look and feel | Is there a site or app it should feel like? An existing brand: which fonts and colours are fixed? Any colour to avoid? (Gemini then researches and ranks at least 3 fonts and 3 palettes for you to pick.) |
+| Look and feel | Run the **design interview** below for anything with screens. An existing brand: which fonts and colours are fixed? (Gemini then researches and ranks at least 3 fonts and 3 palettes for you to pick.) |
 | New look (`/noxa-extend`) | Keep the app's current fonts and colours, or see 3 ranked new options? |
 | Devices | Phone, computer, or both? Which matters most? |
 | Size | About how many users at launch, and in 12 months? When is the busiest moment (for example "all staff at 8 am")? Any big files, video, or an uptime promise to a client? (This sets the growth stage, so we build only what that size needs: `growth-plan`.) |
@@ -69,6 +69,71 @@ then "One-off or subscription?", then "What happens when a payment fails?".
 | Done means (always ask) | When you try it, what must you see to say "that's what I wanted"? |
 | Timing | When is it needed? What could wait for a later version? |
 | Existing app (`/noxa-extend`) | What must not change? Which existing screens or parts should it reuse? |
+
+## The design interview (anything with screens)
+
+The goal: the mockup and the build look and move the way the user pictures them, the first
+time. People describe design badly in words and well by pointing, so ask for examples first
+and give named choices, never open taste questions ("what style do you like?"). Use the same
+rounds and recommendations as above; recommend from the target user (`audience-design`).
+Skip a question the request or an existing brand already settles. `/noxa-extend` asks only
+when the user chose a new look; otherwise the current look is the reference.
+
+| Topic | Question | Options (recommended first) |
+|---|---|---|
+| References | Name 1 to 3 sites or apps it should feel like, and what you like in each: the layout, the motion, the colours, the words, the photos. One you do not like, and why? | "I'll paste links in the chat" · "I have none: show me 3 directions" (then `design-directions` runs) |
+| Feeling | Which 3 words should people feel? (multi-select) | calm, premium, warm, friendly, playful, bold, serious, technical, editorial, energetic |
+| Boldness | How loud should it look? | Quiet (lots of space, few colours) · Balanced · Loud (big type, strong colour) |
+| Motion | How much should it move? | Small feedback only (buttons, menus) · Smooth (gentle reveals as you scroll) · Cinematic (the page tells a story as you scroll) |
+| Density | How much on each screen? | Airy · Balanced · Packed (dashboards, tools) |
+| Story (public pages) | As people scroll, what should they feel or learn at each step? | Recommended order: hook, problem, how it works, proof, offer, action; the user may reorder or rename |
+| Motion by name (Smooth or Cinematic) | Which of these effects do you want? (multi-select, each with a 5-word plain explanation from `animation-vocabulary`) | pop in, fade and rise, word-by-word reveal, sticky card stack, parallax layers, pinned section, scroll-scrubbed sequence, marquee, other (describe or link) |
+| Must have | Anything it must have? (your logo large, real team photos, a price on the first screen...) | free text, or "nothing special" |
+| Never | Anything it must never do or look like? | free text, or "nothing special" |
+| Motion reference | Is there a site whose motion we should record and study? | "No" · "Yes, this link" (Gemini records it with `video-capture`) |
+
+Then write `.noxa/<slug>/inputs/design-brief.md` (headings read by agents, keep them exactly):
+
+```markdown
+# Design brief: <feature>
+
+## References
+| Site | What the user likes | Source |
+| <url> | <layout / motion / colours / words / photos> | user |
+- Not like: <url>: <why>, or "none given"
+
+## Feeling
+<3 words>
+
+## Dials
+- Boldness: quiet | balanced | loud (visual-variance <1-10>)
+- Motion: feedback | smooth | cinematic (motion-intensity <1-10>)
+- Density: airy | balanced | packed (information-density <1-10>)
+
+## Story
+1. <section>: <what the visitor should feel or learn>
+
+## Motion by name
+- <effect>: <where>
+
+## Must have
+- <item>
+
+## Never
+- <item>
+
+## Direction
+<filled by design-directions after the pick, or the named anchor, or "from references">
+
+## Motion reference
+<url, or "none">
+```
+
+The dial numbers feed `ui-craft`'s dials: quiet 3, balanced 5, loud 8; feedback 2, smooth 5,
+cinematic 8; airy 3, balanced 5, packed 8. Cinematic motion means the build uses the scroll
+storytelling skills (`cinematic-scroll-storytelling`, `scroll-world-storytelling`,
+`gsap-scrolltrigger-storytelling`); every effect named here must appear in the mockup and the
+build, and nothing on the Never list may.
 
 ## Before the ending: the readiness sweep
 
@@ -92,7 +157,7 @@ settles; use the same rounds and recommendations.
 
 ## The ending: "Here's what I understood"
 
-When no question is left open, show this, in plain words, at most 150 words:
+When no question is left open, show this, in plain words, at most 170 words:
 
 ```
 Here's what I understood
@@ -100,6 +165,7 @@ Here's what I understood
 - For: <who>, so they can <goal>
 - Main steps: <3 to 6 short steps>
 - Done means: <what you must see, 1 line per main step>
+- Design: <feeling words> · <boldness / motion / density> · like <references or direction> · never <top item>   (screens only)
 - Not in this version: <list>
 - Decided: <each key decision, 1 line>
 - Assumed: <answers you filled in with your recommendation, or "none">

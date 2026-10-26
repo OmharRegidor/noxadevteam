@@ -36,6 +36,11 @@ Rules:
 - **Width:** the device the brief says matters most; both 390 and 1440 when it says both.
 - A goal that needs a key or account the user does not have yet gets `needs: <key>` in
   **From**.
+- **Design match (screens with a `design-brief.md`):** add one goal, `D1 Looks and moves as
+  agreed`. Steps: open each main screen at the brief's widths and scroll it top to bottom.
+  Pass when: every Must have is on screen; the story sections appear in the agreed order; each
+  named motion effect is seen in the frames where it was agreed (and is still with reduced
+  motion); fonts and colours match `look.md`; nothing on the Never list appears. A miss is P1.
 - Backend-only work with no screen: the goal acts through the API instead (Steps are requests,
   Pass when is the response), and the check uses no video.
 

@@ -65,6 +65,9 @@ The sources disagree in places. Top of this list wins:
 | taste 3.C and the Pre-Flight list allowed icon libraries and discourage `lucide-react` | The project | If the project already uses an icon family, keep it (taste allows this) |
 | taste 0.C and 11.A say ask the user one question when the brief is unclear; `/noxa-build` Phase 0 tells Gemini not to ask | The pipeline | Inside a pipeline that forbids questions, write the assumption into the Design Read ("assumed: ...") and continue. It stays visible in the UX Directive and in the builder's UI Craft block |
 | Persona files praise glassmorphism and gradients as "modern" | taste | Use them only when the Design Read calls for them, never as a default (taste 0.D) |
+| MengTo's scroll storytelling skills use blur-in and fade-up reveals on many blocks; `avoid-ai-tells` bans the same fade-up everywhere | `avoid-ai-tells`, with Emil's `animate` deciding | Reveal only what the story in `design-brief.md` needs; vary the effect by role (`animation-vocabulary`); never on every block |
+| A style recipe from `design-directions` uses a font or colour on the `avoid-ai-tells` list (Linear: Inter Tight, purple accent) | The user's chosen direction | It ships because the user chose that direction; report `AI-tell kept: <item>, because the user chose the <anchor> direction`. Contrast still must pass |
+| Emil's motion rules (`emil-design-eng`, `animate`, `review-animations`) and taste's MOTION dial disagree on a value | Emil's skills for interaction motion; the brief's Motion dial for how much moves | Easing, duration and properties follow Emil; the amount of motion follows `design-brief.md` |
 
 Agreements worth knowing: no em-dash or en-dash in shipped copy (taste 9.G, `zeta-web-standards`,
 `ui-ux-psychology`); honor `prefers-reduced-motion`; animate only compositor-friendly

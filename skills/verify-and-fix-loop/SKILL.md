@@ -213,6 +213,7 @@ transition measured across two separate browser tool calls has read as frozen at
 For any flow with a hover, scroll reveal, transition, preloader, menu or carousel, Franco invokes
 `Skill("video-capture")` against the already-running URL, with `--out .noxa/<slug>/artifacts/video`:
    - at 1440 and one phone preset, and again with `--reduced-motion`
+   - every effect named in `.noxa/<slug>/inputs/design-brief.md` (Motion by name) present where it was agreed; the motion code checked with `Skill("review-animations")`
    - timings checked against the plan from `declared` in `animations.json`, or from frames (about 40 ms)
    - against `.noxa/<slug>/artifacts/reference` with `compare`, when that folder holds a run
    - findings use `source: runtime`, `category: ui-interaction` for timing and behaviour, or
