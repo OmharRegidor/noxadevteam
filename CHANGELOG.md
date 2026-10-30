@@ -3,6 +3,29 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.37.0] - 2026-10-30
+
+### Added
+- **`impeccable` skill** from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) by
+  Paul Bakaus (Apache 2.0, skill 4.8.0, engine 0.1.18), vendored byte-identical with
+  `LICENSE.txt` and `NOTICE.md`. It gives the team a craft floor (contrast, depth, spacing, type,
+  one authored motion moment, every state, themed browser surfaces), a Refuse list of AI-default
+  patterns (icon-card grids, hero metrics, eyebrow labels, gradient text, decorative glass), a
+  mode per surface, 24 playbooks (critique, audit, polish, bolder, quieter, typeset...) and
+  `scripts/impeccable detect`, which finds AI tells in files or a live page. The launcher
+  downloads the engine once from the upstream GitHub release and checks it against the pinned
+  SHA-256 digests.
+
+### Changed
+- Gemini designs and reviews every surface to `impeccable` (mode, craft floor, `critique`,
+  `audit` and `detect` in Mode A). Jazelei reads the craft floor before every UI edit and fixes
+  every `detect` hit before claiming a screen done.
+- `ui-craft`: impeccable added as a fifth source and as item 7 in "Which rule wins" (its ban
+  lines rank with `avoid-ai-tells`), plus six clash rows: no `init` interview, PRODUCT.md or
+  DESIGN.md writes, or hooks inside a pipeline; no eyebrow labels; extra motion properties only
+  when measured smooth; `huashu-design` keeps the mockup; `font-and-palette` keeps the fonts.
+- `avoid-ai-tells`: the scan step also runs the impeccable detector on UI files.
+
 ## [1.36.0] - 2026-10-27
 
 ### Added

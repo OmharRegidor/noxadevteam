@@ -140,6 +140,7 @@ any edit would still ask the user. `/noxadevteam` may save its review under `.no
 | `final-security-scan` | Every build ends with Anthropic's Claude Security plugin (`/claude-security`): a verified, scoped "Scan codebase" in the main session after the final report (or inside the build when the user's request accepted its time and token cost). CRITICAL and HIGH findings are fixed and confirmed by Custodio |
 | `strix-pentest` | Custodio runs Strix, an AI pentester that proves vulnerabilities with working exploits in a Docker sandbox: quick scan in the verify loop (T2+), standard before launch. Only the user's own app or an approved address; optional |
 | `ui-craft` | The UI craft standard from four sources: taste-skill (anti-slop rules for marketing pages), Vercel's Web Interface Guidelines (every screen), awesome-design-md (74 brand DESIGN.md files), and the 21st MCP (component catalog, optional). Sets which rule wins on a clash. Jazelei and Gemini |
+| `impeccable` | Paul Bakaus's design skill (Apache 2.0, vendored with NOTICE.md): the craft floor (checks and a Refuse list of AI-default patterns), a mode per surface (Persuade, Operate, Read, Experience), critique and audit playbooks, and `scripts/impeccable detect`, a scanner for AI tells in CSS and rendered pages. Gemini designs and reviews to it; Jazelei builds to it and fixes every detector hit. Never runs its interview or hooks inside a pipeline |
 
 ## Memory & privacy (cross-run conventions)
 

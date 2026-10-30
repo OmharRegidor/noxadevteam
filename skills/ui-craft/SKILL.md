@@ -1,11 +1,11 @@
 ---
 name: ui-craft
-description: This skill should be used before building, redesigning or reviewing any UI (landing page, marketing site, portfolio, hero, pricing section, navbar, dashboard, form) and before naming a reference brand. It combines taste-skill's anti-slop rules, Vercel's Web Interface Guidelines, 74 brand DESIGN.md files from awesome-design-md, and the optional 21st MCP component catalog, and decides which rule wins when they clash. Triggers on 'make it look like Linear / Stripe / Vercel', 'DESIGN.md', 'looks generic', 'looks templated', 'AI slop', 'anti-slop', 'web interface guidelines', 'review my UI', 'audit design', 'check accessibility', '21st.dev', 'magic mcp', 'find a component'.
+description: This skill should be used before building, redesigning or reviewing any UI (landing page, marketing site, portfolio, hero, pricing section, navbar, dashboard, form) and before naming a reference brand. It combines taste-skill's anti-slop rules, Vercel's Web Interface Guidelines, 74 brand DESIGN.md files from awesome-design-md, the optional 21st MCP component catalog, and impeccable's craft floor and AI-tell detector, and decides which rule wins when they clash. Triggers on 'make it look like Linear / Stripe / Vercel', 'DESIGN.md', 'looks generic', 'looks templated', 'AI slop', 'anti-slop', 'web interface guidelines', 'review my UI', 'audit design', 'check accessibility', '21st.dev', 'magic mcp', 'find a component'.
 ---
 
 # UI Craft
 
-Four outside sources, each answering one question. This file is the router: read it whole,
+Five outside sources, each answering one question. This file is the router: read it whole,
 then open only the reference files the task needs.
 
 | Source | The question it answers | Applies to | Where |
@@ -14,6 +14,7 @@ then open only the reference files the task needs.
 | **Web Interface Guidelines** (Vercel) | Is it built right? | **Every screen,** apps and dashboards included | `references/web-interface-guidelines.md` |
 | **awesome-design-md** (VoltAgent) | What does the named brand really use? | When a brand is named as a reference | `references/design-md.md` |
 | **21st MCP** (21st.dev) | Does a good version of this component already exist? | Standard components, when the MCP is available | Section 4 below |
+| **impeccable** (Paul Bakaus) | Does it clear the craft floor, and does its detector find AI tells? | **Every screen**, with boldness set by its mode | The `impeccable` skill |
 
 taste-skill says itself that it is not for dashboards, data tables, multi-step forms, admin
 panels or native mobile (its section 13). On those screens use the Vercel rules, the project's
@@ -40,8 +41,11 @@ The sources disagree in places. Top of this list wins:
 4. **Vercel's engineering rules**: every section of the guidelines except "Content & Copy".
 5. **A brand the user named.** Its DESIGN.md is part of the brief (see `references/design-md.md`).
 6. **Vercel's "Content & Copy" rules.**
-7. **taste-skill.**
-8. **General aesthetic guidance**: the `frontend-design` skill's direction, the persona files'
+7. **impeccable** (Paul Bakaus, the `impeccable` skill): its craft floor's Verify checks and
+   Refuse list on every surface, and its mode (Persuade, Operate, Read, Experience) for how bold
+   the surface should be. Lines its craft floor marks as a ban rank with `avoid-ai-tells`.
+8. **taste-skill.**
+9. **General aesthetic guidance**: the `frontend-design` skill's direction, the persona files'
    reference anchors and "modern aesthetics" lists. Where taste-skill gives a specific,
    checkable rule, it beats a general preference.
 
@@ -68,6 +72,12 @@ The sources disagree in places. Top of this list wins:
 | MengTo's scroll storytelling skills use blur-in and fade-up reveals on many blocks; `avoid-ai-tells` bans the same fade-up everywhere | `avoid-ai-tells`, with Emil's `animate` deciding | Reveal only what the story in `design-brief.md` needs; vary the effect by role (`animation-vocabulary`); never on every block |
 | A style recipe from `design-directions` uses a font or colour on the `avoid-ai-tells` list (Linear: Inter Tight, purple accent) | The user's chosen direction | It ships because the user chose that direction; report `AI-tell kept: <item>, because the user chose the <anchor> direction`. Contrast still must pass |
 | Emil's motion rules (`emil-design-eng`, `animate`, `review-animations`) and taste's MOTION dial disagree on a value | Emil's skills for interaction motion; the brief's Motion dial for how much moves | Easing, duration and properties follow Emil; the amount of motion follows `design-brief.md` |
+| `impeccable` says run its `init` interview and write PRODUCT.md before new work; `hands-off-build` and the grill say only the main session asks, and only before the build | The pipeline | Inside a pipeline, `brief.md` and `design-brief.md` are impeccable's "explicit brief": pass them in, label assumptions, never ask. PRODUCT.md and DESIGN.md are read when they exist and written only when the user asked. Its `init` interview runs only when the user calls `/impeccable` directly |
+| `impeccable` hooks auto-run its detector after every UI edit by changing the project's settings | The user | Never turn hooks on unless the user asks. Run `scripts/impeccable detect <files>` by hand instead |
+| `impeccable` bans the kicker or eyebrow label above a heading outright; taste allows 1 eyebrow per 3 sections | `impeccable` | No eyebrow labels unless the brief asks for one by name |
+| `impeccable` says reach past `transform` and `opacity` (blur, backdrop-filter, clip-path, mask) when they stay smooth; `main-thread-performance` and the agreement below say compositor-friendly properties | `main-thread-performance` | Use the extra properties only for the one authored moment, measured smooth on a mid-range phone, and never on scroll-linked or repeated elements |
+| `impeccable`'s `live` and `generate` variant modes and `huashu-design` both make options to choose between | `huashu-design` for the mockup step | Use impeccable's `live` only when the user asks for it in a solo run |
+| `impeccable`'s `typeset` or new-work picks a font; `font-and-palette` ranks fonts for the product | `font-and-palette` | Fonts come from the ranked pick in `look.md`; impeccable's type checks (measure, scale, tracking) still apply |
 
 Agreements worth knowing: no em-dash or en-dash in shipped copy (taste 9.G, `zeta-web-standards`,
 `ui-ux-psychology`); honor `prefers-reduced-motion`; animate only compositor-friendly

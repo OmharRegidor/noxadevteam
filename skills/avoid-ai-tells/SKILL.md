@@ -140,6 +140,15 @@ It reports each hit with file, line and rule ID. It finds patterns, not taste: a
 not mean the design is good, and a hit with a written reason in the report is allowed. Add
 `ai-tell-ok: <rule-id> <reason>` on the line to accept one on purpose.
 
+On UI files, also run the `impeccable` skill's detector, which reads the CSS and the rendered page
+(gradient text, AI palettes, contrast and more):
+
+```
+<plugin>/skills/impeccable/scripts/impeccable detect <paths or URL>
+```
+
+Each hit is a finding at the same severity as a `scan.py` hit.
+
 ## 5. Before shipping (every agent)
 
 - [ ] Design: no colour, type, layout, component, motion or icon default from section 1 without a

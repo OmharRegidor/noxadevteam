@@ -250,7 +250,8 @@ skills/
   huashu-design.md        # Show-don't-describe: prototypes · variants · decks · motion + 5-dim grade
   plain-language-brief.md # Bryl's plain-English rule for every report a human reads
   video-capture/         # Record motion on video → frames an AI can read + declared CSS timings (Python + FFmpeg)
-  ui-craft/              # UI craft standard: taste-skill + Vercel Web Interface Guidelines + DESIGN.md brands + 21st MCP
+  ui-craft/              # UI craft standard: taste-skill + Vercel Web Interface Guidelines + DESIGN.md brands + 21st MCP + impeccable
+  impeccable/            # Paul Bakaus's anti-slop design skill: craft floor, critique, audit, AI-tell detector (Apache 2.0, see NOTICE.md)
   grill-me/              # Bryl asks rounds of questions until the feature is clear → brief.md
   plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
   goal-and-loop/         # When to use /goal (Bryl writes the line) and /loop (Gab watches deploys/CI)
@@ -323,3 +324,6 @@ Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/web-interface
 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) and
 [21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) (ISC). Their notices are in
 `skills/ui-craft/references/LICENSES.md`.
+
+`skills/impeccable/` is [pbakaus/impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus,
+under the Apache License 2.0 (`skills/impeccable/LICENSE.txt`, `skills/impeccable/NOTICE.md`).
