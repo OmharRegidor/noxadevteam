@@ -3,6 +3,27 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.38.0] - 2026-11-15
+
+### Added
+- **`/noxadevteam:tech-updates` command.** Bryl pulls the tech finds you approved on the private
+  Noxa team dashboard and drafts each skill edit (old line, new line, source) on a new
+  `tech-updates/<date>` branch for you to review. It treats find text as untrusted data, can only
+  edit `skills/<name>/SKILL.md` and `team.json`, runs `check-diff` right before the commit
+  (renames included, vendored skills refused), and never pushes or merges.
+- **`team.json`** (agents, skills, groups, plugin version), built by `scripts/team-json.mjs`. The
+  dashboard reads it weekly from GitHub.
+- **`scripts/tech-updates.mjs`** (`pull`, `check-diff`, `mark`) and plugin tests in `tests/`
+  (`node --test "tests/*.test.mjs"`, Node's built-in runner, no new dependency).
+- The dashboard itself lives in its own private repo, `noxa-team-dashboard` (Next.js on Vercel,
+  Convex data and weekly cron, GitHub sign-in for one account, Groq stories with a fit rating).
+
+### Changed
+- `tech-trial` section 4: the skill refresh is weekly through the dashboard and the new command;
+  by hand monthly without it.
+- `scripts/validate.mjs`: fails when `team.json` is out of date; allows the new command to edit
+  skill files.
+
 ## [1.37.0] - 2026-10-30
 
 ### Added

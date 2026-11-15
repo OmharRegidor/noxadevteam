@@ -55,6 +55,7 @@ is found automatically (Obsidian's own config) or via `NOXA_OBSIDIAN_VAULT`.
 | `/log` | Diwa logs a piece of knowledge to your Obsidian vault (auto-classified Dev/Life) | Writes to the vault, not the repo |
 | `/record` | Franco records a website's motion on video and describes it back in words + numbers, so an effect you can't describe can be rebuilt | Writes only its own recordings (scratchpad or `.noxa/<slug>/artifacts/`) |
 | `/demo-video` | Franco makes a narrated demo video of a website: a short script you approve, an AI voice explaining each step while the browser shows it, one MP4 with captions | Writes only its run folder (scratchpad or `.noxa/<slug>/artifacts/demo`) |
+| `/tech-updates` | Bryl pulls the tech finds you approved on the Noxa team dashboard and drafts the skill edits (old line, new line, source) on a new `tech-updates/<date>` branch for you to review; never pushes or merges | Yes (`skills/**/SKILL.md` and `team.json`, on a new branch only) |
 | `/recall` | Diwa recalls what you've logged about a topic | No (read-only) |
 
 The read-only review commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `/gab`,

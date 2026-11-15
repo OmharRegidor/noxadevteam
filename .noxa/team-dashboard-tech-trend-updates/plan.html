@@ -1,0 +1,373 @@
+<!doctype html>
+<!--
+  plan-page template (skills/plan-page/SKILL.md). Copy this file to .noxa/<slug>/plan.html and
+  fill it. Replace every double-curly placeholder and both example diagrams. Delete a whole section
+  when it does not apply (never leave an empty heading). Keep the CSS and the script as they are.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team dashboard plan</title>
+<meta name="description" content="A private dashboard that shows your team and brings you new tech each week, plus a command that drafts the skill updates you approve.">
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1d1d1b;
+    --muted: #5f5f5a;
+    --line: #e2e2dc;
+    --accent: #2f5bd3;
+    --accent-soft: #e8eefc;
+    --ok: #1f7a4d;
+    --warn: #a15c07;
+    --warn-soft: #fdf3e3;
+    --radius: 12px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413;
+      --surface: #1d1d1b;
+      --text: #ededea;
+      --muted: #a5a59e;
+      --line: #33332f;
+      --accent: #8aa8ff;
+      --accent-soft: #1f2a44;
+      --ok: #5cc493;
+      --warn: #f0b45a;
+      --warn-soft: #3a2d17;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141413;
+    --surface: #1d1d1b;
+    --text: #ededea;
+    --muted: #a5a59e;
+    --line: #33332f;
+    --accent: #8aa8ff;
+    --accent-soft: #1f2a44;
+    --ok: #5cc493;
+    --warn: #f0b45a;
+    --warn-soft: #3a2d17;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { margin-bottom: 28px; }
+  .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+  h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; text-wrap: balance; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .meta li {
+    padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--muted); font-size: 14px;
+  }
+  .meta li.status { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  section {
+    margin: 0 0 16px; padding: 22px 22px 18px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    break-inside: avoid;
+  }
+  h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.3; }
+  p { margin: 0 0 10px; }
+  .answer { background: var(--accent-soft); border-color: var(--accent); }
+  .answer dl { margin: 0; display: grid; gap: 10px; }
+  .answer dt { font-weight: 600; }
+  .answer dd { margin: 0; }
+  .diagram { overflow-x: auto; padding: 8px 0; }
+  .diagram pre.mermaid { margin: 0; background: none; text-align: center; font: inherit; }
+  .caption { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .risk { color: var(--warn); font-weight: 600; }
+  .costs { background: var(--warn-soft); }
+  .next { text-align: center; background: none; border-style: dashed; }
+  .next p { margin: 0; }
+  .next .path { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+  .render-error { color: var(--warn); font-size: 14px; }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    h1 { font-size: 26px; }
+    section { padding: 18px 16px 14px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; }
+    section { border-color: #ccc; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Plan from Noxa's Dev Team</p>
+    <h1>Team dashboard with weekly tech updates</h1>
+    <ul class="meta">
+      <li>15 November 2026</li>
+      <li>The whole team, big job (T3)</li>
+      <li class="status">Waiting for your approval</li>
+    </ul>
+  </header>
+
+  <section class="answer" id="short-answer">
+    <h2>The short answer</h2>
+    <dl>
+      <dt>We will build</dt>
+      <dd>A private dashboard of your team that brings you new tech weekly, plus a command that drafts the skill edits you approve.</dd>
+      <dt>We will not build</dt>
+      <dd>Automatic team changes, other users, email alerts, or undo for approve.</dd>
+    </dl>
+  </section>
+
+  <section id="who">
+    <h2>Who it's for</h2>
+    <p>You, the only person who can sign in. Once a week you decide what new tech your agents adopt.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  A(["Every Monday, or you press Run now"]) --> B[Read release notes, GitHub, npm and Hacker News]
+  B --> C{New, and changes a skill?}
+  C -->|No| D[Dropped]
+  C -->|Yes| E[Groq writes a short story and a fit rating]
+  E --> F{10 or more waiting?}
+  F -->|Yes| G[Pop-up: review one by one]
+  F -->|No| H[Feed shows the count]
+  G --> I[Approve]
+  G --> J[Skip]
+  H --> I
+  H --> J
+  J -->|Undo skip| H
+  I --> K[You run the update command in Claude Code]
+  K --> L([A branch with drafted skill edits for you to review])
+</pre>
+    </div>
+    <p class="caption">Nothing changes until you merge the branch.</p>
+  </section>
+
+  <section id="behind">
+    <h2>Behind the scenes</h2>
+    <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  U[Dashboard on Vercel] --> C[Convex server]
+  T[Weekly timer] --> C
+  C --> DB[(Saved finds, runs and team list)]
+  C --> F[Free news feeds]
+  C --> G[Groq writes stories]
+  C --> GH[Your plugin on GitHub, read only]
+  M[Update command in Claude Code] -->|secret token| C
+  M --> B[New branch in your plugin]
+</pre>
+    </div>
+    <p class="caption">Keys stay on the server.</p>
+  </section>
+
+  <section id="areas">
+    <h2>The 20 tech areas we watch</h2>
+    <p>Approve this list or tell us what to change.</p>
+    <div class="diagram">
+    <table style="min-width:640px">
+      <thead><tr><th>#</th><th>Area</th><th>Where we look</th><th>Skills it can update</th><th>Agents</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>React</td><td>React releases on GitHub and npm</td><td>react-best-practices, react-performance, frontend-data-safety</td><td>Jazelei, Android, Bryl</td></tr>
+        <tr><td class="num">2</td><td>Next.js</td><td>Next.js releases and blog</td><td>rendering-strategy, react-best-practices, search-visibility</td><td>Jazelei, Bryl</td></tr>
+        <tr><td class="num">3</td><td>TypeScript</td><td>TypeScript releases</td><td>typescript-best-practices</td><td>Jazelei, Omhar, Bryl</td></tr>
+        <tr><td class="num">4</td><td>Tailwind CSS and UI kits</td><td>Tailwind and shadcn releases</td><td>ui-craft, color-system, responsive-layout-and-sizing, design-system-and-handoff</td><td>Jazelei, Gemini</td></tr>
+        <tr><td class="num">5</td><td>React Native and Expo</td><td>React Native and Expo releases</td><td>react-native-performance, mobile-security</td><td>Android</td></tr>
+        <tr><td class="num">6</td><td>Postgres and Supabase</td><td>Supabase releases, Postgres news</td><td>database-and-migrations, data-modeling-and-lifecycle</td><td>Omhar</td></tr>
+        <tr><td class="num">7</td><td>Server data in the browser</td><td>TanStack Query releases</td><td>frontend-data-safety</td><td>Jazelei, Android, Franco</td></tr>
+        <tr><td class="num">8</td><td>Testing tools</td><td>Playwright and Vitest releases</td><td>playwright-e2e, unit-tests, test-strategy, cross-platform-testing</td><td>Franco</td></tr>
+        <tr><td class="num">9</td><td>Web speed</td><td>web-vitals and Lighthouse releases</td><td>performance-testing, main-thread-performance</td><td>Jazelei, Franco</td></tr>
+        <tr><td class="num">10</td><td>Accessibility</td><td>axe releases, W3C news on WCAG</td><td>accessibility-testing, color-system, audience-design</td><td>Gemini, Jazelei, Franco</td></tr>
+        <tr><td class="num">11</td><td>Web app security and logins</td><td>OWASP ASVS releases, Hacker News on OWASP and passkeys</td><td>appsec-baseline, secret-safety</td><td>Custodio, Omhar, Jazelei</td></tr>
+        <tr><td class="num">12</td><td>AI features</td><td>AI SDK and OpenAI SDK releases, Hacker News on prompt injection</td><td>ai-app-security, ai-interface-design, ai-feature-evals</td><td>Custodio, Omhar, Gemini, Franco</td></tr>
+        <tr><td class="num">13</td><td>Packages and CI safety</td><td>GitHub changelog, Hacker News on npm attacks</td><td>supply-chain-security</td><td>Gab, Custodio</td></tr>
+        <tr><td class="num">14</td><td>Hosting and cloud</td><td>Vercel changelog, Docker Compose releases</td><td>cloud-and-privacy, growth-plan, backend-latency</td><td>Gab, Omhar, Bryl</td></tr>
+        <tr><td class="num">15</td><td>Monitoring</td><td>OpenTelemetry and Sentry releases</td><td>backend-reliability</td><td>Omhar, Gab</td></tr>
+        <tr><td class="num">16</td><td>APIs, webhooks and payments</td><td>OpenAPI, Standard Webhooks and Stripe releases</td><td>api-design-standard, integrations-and-webhooks, api-and-release-testing</td><td>Omhar, Franco</td></tr>
+        <tr><td class="num">17</td><td>Apple platforms</td><td>Apple developer news</td><td>foldable-and-dual-screen, mobile-security</td><td>Android, Gemini</td></tr>
+        <tr><td class="num">18</td><td>Android and Material</td><td>Android developers blog</td><td>foldable-and-dual-screen, mobile-security, design-system-and-handoff</td><td>Android, Gemini</td></tr>
+        <tr><td class="num">19</td><td>Search and AI search</td><td>Google Search Central blog</td><td>search-visibility</td><td>Bryl, Jazelei, Franco</td></tr>
+        <tr><td class="num">20</td><td>Claude Code and Context7</td><td>Claude Code and Context7 releases</td><td>tech-trial, goal-and-loop, hands-off-build, codebase-graph</td><td>Bryl and everyone</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="caption">Test versions and small fixes are dropped unless they fix a security problem.</p>
+  </section>
+
+  <section id="make">
+    <h2>What we'll make</h2>
+    <table>
+      <thead><tr><th>Part</th><th>How many</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Screens</td><td class="num">4</td><td>Sign in, "This dashboard is private", the dashboard, the review pop-up</td></tr>
+        <tr><td>Server tasks</td><td class="num">9</td><td>Weekly run, area reader, story writer, team list reader, approve and skip, run now, 2 links for the command, health check</td></tr>
+        <tr><td>Saved data</td><td class="num">5</td><td>Finds, runs, source results, team list copies, draft history</td></tr>
+        <tr><td>Files changed</td><td class="num">60</td><td>About 50 new in the new dashboard project; in your plugin 4 new (the command, 2 scripts, the team list) and 6 changed (checker, tech-trial, 2 docs, version, changelog)</td></tr>
+        <tr><td>Reused from your plugin</td><td class="num">12</td><td>The refresh steps in tech-trial, the checker's parsing and rules, the command pattern, your picked colours and font, this plan page</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="who-does">
+    <h2>Who does what</h2>
+    <table>
+      <thead><tr><th>Who</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini</td><td>Designs the mockup you approve next, in the Braun look you picked</td></tr>
+        <tr><td>Gab</td><td>Creates the private repo, connects Convex and Vercel, sets up checks and the live site</td></tr>
+        <tr><td>Omhar</td><td>Builds the server, weekly run, sign-in lock, the command and the team list script</td></tr>
+        <tr><td>Jazelei</td><td>Builds the 4 screens in light and dark mode</td></tr>
+        <tr><td>Franco</td><td>Acts out every goal on video and writes the tests</td></tr>
+        <tr><td>Custodio</td><td>Checks the sign-in lock, the keys and the command's limits, and runs the attack test on your computer only</td></tr>
+        <tr><td>Manny</td><td>Checks every screen state is finished</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="risks">
+    <h2>Risks</h2>
+    <ul>
+      <li><span class="risk">A find tries to trick Claude Code</span>: its text is marked untrusted, and the command can only edit skill files.</li>
+      <li><span class="risk">Groq free limits</span>: calls are spaced, and missed stories retry next week.</li>
+      <li><span class="risk">Sign-in may not fit the newest Next.js</span>: Omhar checks first, with a tested backup way.</li>
+    </ul>
+  </section>
+
+  <section class="costs" id="costs">
+    <h2>What saying yes costs</h2>
+    <p><strong>Time:</strong> 6 to 10 hours of agent work, depending on fixes.</p>
+    <p><strong>Hard to undo:</strong> a new private repo, a live site and a Convex project. No paid services.</p>
+  </section>
+
+  <section id="grows">
+    <h2>How it grows</h2>
+    <p><strong>Size now:</strong> Small, 1 user.</p>
+    <p><strong>Not building yet:</strong> paid monitoring, a cache or a job queue, because 1 user does not need them.</p>
+    <p><strong>When to grow:</strong> a second user, or runs often hit the 40-story limit.</p>
+    <p><strong>Cost:</strong> USD 0 a month on free plans (checked on the build day). <strong>You do:</strong> nothing.</p>
+  </section>
+
+  <section id="checks">
+    <h2>How we'll know it's done</h2>
+    <ul>
+      <li>You see 9 agents, their skills and the version.</li>
+      <li>Others see "This dashboard is private."</li>
+      <li>A run adds finds with story, source link and fit.</li>
+      <li>The pop-up opens at 10 waiting finds.</li>
+      <li>Approve and skip lower the count; "Approved, waiting to draft" shows the command.</li>
+      <li>Undo skip works.</li>
+      <li>The command makes a skills-only branch; the find shows as drafted.</li>
+      <li>Your plugin still passes its checker.</li>
+      <li>It looks like the Braun panel, light and dark.</li>
+    </ul>
+    <p class="caption">We act out each goal in the browser and check it on video before we show you anything. Plus about 40 other tests.</p>
+  </section>
+
+  <section id="setup" style="overflow-wrap:anywhere">
+    <h2>Setup you do before the build</h2>
+    <p>Put each key straight into the service, never in the chat. Exact steps: plan file, "Setup before the build".</p>
+    <table>
+      <thead><tr><th>#</th><th>Do this</th><th>Result goes in</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Switch GitHub CLI to OmharRegidor: <code>gh auth login</code></td><td>Your terminal</td></tr>
+        <tr><td class="num">2</td><td><code>npx convex login</code>, then create the Convex project "noxa-team-dashboard"; tell us the team name and the 2 deployment names</td><td>Convex</td></tr>
+        <tr><td class="num">3</td><td>Make 2 GitHub OAuth apps (dev and live) with the callback addresses in the plan</td><td>Convex: AUTH_GITHUB_ID, AUTH_GITHUB_SECRET</td></tr>
+        <tr><td class="num">4</td><td>Make a fine-grained GitHub token: only the noxadevteam repo, Contents read-only</td><td>Convex dev and live: GITHUB_TEAM_TOKEN</td></tr>
+        <tr><td class="num">5</td><td>Make a dashboard token with <code>openssl rand -hex 32</code>; add 2 lines to <code>~/.zshrc</code>; put its fingerprint in Convex</td><td>NOXA_DASHBOARD_URL, NOXA_DASHBOARD_TOKEN; Convex live: DASHBOARD_TOKEN_SHA256</td></tr>
+        <tr><td class="num">6</td><td>Add your Groq key</td><td>Convex dev and live: GROQ_API_KEY</td></tr>
+        <tr><td class="num">7</td><td><code>npx vercel login</code></td><td>Your terminal</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="before-build">
+    <h2>Before we start</h2>
+    <p><strong>Keys you add:</strong> the 7 steps above, not in .env.local.</p>
+    <p><strong>Please answer these 3 with your approval:</strong></p>
+    <ul>
+      <li>A test-only sign-in on the dev copy, never live? We recommend yes.</li>
+      <li>Push version 1.38.0 to main at the end, so the live site reads your team? We recommend yes.</li>
+      <li>The 20 areas above? We recommend yes.</li>
+    </ul>
+    <p><strong>Small calls we'll make without asking:</strong></p>
+    <ul>
+      <li>The weekly run is Monday 9:00 Manila time. The first run looks back 30 days.</li>
+      <li>A "Run now" button starts a run by hand.</li>
+      <li>The command runs only on a clean main branch and never pushes.</li>
+      <li>Errors say what to do next.</li>
+    </ul>
+    <p class="caption">After you approve, we build without asking you anything and show you the result.</p>
+  </section>
+
+  <section class="next" id="next">
+    <p><strong>Answer in the chat: Approve, Revise or Cancel.</strong></p>
+    <p class="path">Full technical plan: .noxa/team-dashboard-tech-trend-updates/plan.md</p>
+  </section>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const root = document.documentElement;
+  const dark = root.dataset.theme === "dark" ||
+    (root.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  // useMaxWidth false: a wide diagram keeps readable text and scrolls inside its box instead of shrinking.
+  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "neutral", flowchart: { useMaxWidth: false } });
+  try {
+    await mermaid.run({ querySelector: "pre.mermaid" });
+  } catch (err) {
+    document.querySelectorAll("pre.mermaid:not([data-processed])").forEach((el) => {
+      const note = document.createElement("p");
+      note.className = "render-error";
+      note.textContent = "This diagram could not be drawn.";
+      el.after(note);
+    });
+    console.error(err);
+  }
+  // Fit each diagram: shrink it to the box only down to 75% (text stays readable);
+  // past that, keep full size, open it at its center, and say it scrolls.
+  const fit = () => {
+    document.querySelectorAll(".diagram").forEach((box) => {
+      const svg = box.querySelector("svg");
+      if (!svg) return;
+      const natural = svg.viewBox.baseVal.width || svg.getBoundingClientRect().width;
+      const room = box.clientWidth;
+      const next = box.nextElementSibling;
+      const hint = next && next.classList.contains("swipe") ? next : null;
+      svg.style.height = "auto";
+      if (natural <= room || room / natural >= 0.75) {
+        svg.style.width = Math.min(natural, room) + "px";
+        if (hint) hint.remove();
+        return;
+      }
+      svg.style.width = natural + "px";
+      box.scrollLeft = (box.scrollWidth - room) / 2;
+      if (!hint) {
+        const note = document.createElement("p");
+        note.className = "caption swipe";
+        note.textContent = "Scroll sideways to see the whole diagram.";
+        box.after(note);
+      }
+    });
+  };
+  fit();
+  addEventListener("resize", fit);
+</script>
+</body>
+</html>

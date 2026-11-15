@@ -1,0 +1,881 @@
+{
+  "schemaVersion": 1,
+  "pluginVersion": "1.38.0",
+  "agents": [
+    {
+      "id": "android",
+      "name": "Android",
+      "role": "Senior Full-Stack Mobile Engineer",
+      "core": true,
+      "skills": [
+        "accessibility-testing",
+        "animate-expo",
+        "apple-design",
+        "audience-design",
+        "cross-platform-testing",
+        "design-system-and-handoff",
+        "foldable-and-dual-screen",
+        "frontend-data-safety",
+        "mobile-security",
+        "react-native-performance",
+        "responsive-layout-and-sizing",
+        "write-swift"
+      ]
+    },
+    {
+      "id": "bryl",
+      "name": "Bryl",
+      "role": "Senior Project Manager / Team Lead",
+      "core": true,
+      "skills": [
+        "codebase-graph",
+        "completion-mandate",
+        "contract-authoring",
+        "diagram",
+        "goal-and-loop",
+        "goal-check",
+        "grill-me",
+        "growth-plan",
+        "nine-gate-quality",
+        "noxa-memory",
+        "plan-page",
+        "react-best-practices",
+        "react-performance",
+        "search-visibility",
+        "system-design-patterns",
+        "triage-tiers",
+        "typescript-best-practices"
+      ]
+    },
+    {
+      "id": "custodio",
+      "name": "Custodio",
+      "role": "Senior Security Engineer",
+      "core": true,
+      "skills": [
+        "ai-app-security",
+        "appsec-baseline",
+        "cloud-and-privacy",
+        "codebase-graph",
+        "final-security-scan",
+        "mobile-security",
+        "secret-safety",
+        "strix-pentest",
+        "supply-chain-security"
+      ]
+    },
+    {
+      "id": "diwa",
+      "name": "Diwa",
+      "role": "Knowledge Keeper",
+      "core": false,
+      "skills": [
+        "completion-mandate",
+        "knowledge-vault"
+      ]
+    },
+    {
+      "id": "franco",
+      "name": "Franco",
+      "role": "Senior QA Engineer",
+      "core": true,
+      "skills": [
+        "accessibility-testing",
+        "ai-feature-evals",
+        "api-and-release-testing",
+        "break-ui",
+        "code-reuse-auditor",
+        "codebase-graph",
+        "completion-mandate",
+        "cross-platform-testing",
+        "dead-code-detector",
+        "demo-video",
+        "file-size-guard",
+        "foldable-and-dual-screen",
+        "frontend-data-safety",
+        "goal-check",
+        "performance-testing",
+        "playwright-e2e",
+        "review-animations",
+        "search-visibility",
+        "test-strategy",
+        "unit-tests",
+        "verify-and-fix-loop",
+        "video-capture"
+      ]
+    },
+    {
+      "id": "gab",
+      "name": "Gab",
+      "role": "Senior DevOps / Infrastructure Engineer",
+      "core": true,
+      "skills": [
+        "api-and-release-testing",
+        "cloud-and-privacy",
+        "goal-and-loop",
+        "growth-plan",
+        "performance-testing",
+        "supply-chain-security"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "role": "Senior UI/UX Designer",
+      "core": true,
+      "skills": [
+        "ai-interface-design",
+        "animation-vocabulary",
+        "apple-design",
+        "audience-design",
+        "cinematic-scroll-storytelling",
+        "color-system",
+        "dashboards-and-data-display",
+        "design-directions",
+        "design-system-and-handoff",
+        "emil-design-eng",
+        "find-animation-opportunities",
+        "foldable-and-dual-screen",
+        "font-and-palette",
+        "huashu-design",
+        "impeccable",
+        "information-architecture",
+        "plan-page",
+        "prototype",
+        "responsive-layout-and-sizing",
+        "scroll-world-storytelling",
+        "ui-craft",
+        "ui-ux-psychology",
+        "ux-writing",
+        "verify-and-fix-loop",
+        "video-capture",
+        "video-to-superprompt"
+      ]
+    },
+    {
+      "id": "jazelei",
+      "name": "Jazelei",
+      "role": "Senior Frontend Engineer",
+      "core": true,
+      "skills": [
+        "animate",
+        "animation-performance",
+        "break-ui",
+        "cinematic-scroll-storytelling",
+        "codebase-graph",
+        "dead-code-detector",
+        "file-size-guard",
+        "frontend-data-safety",
+        "gsap-scrolltrigger-storytelling",
+        "impeccable",
+        "main-thread-performance",
+        "mobile-native",
+        "pick-ui-library",
+        "react-best-practices",
+        "react-performance",
+        "rendering-strategy",
+        "review-animations",
+        "scroll-world-storytelling",
+        "search-visibility",
+        "secret-safety",
+        "ui-craft",
+        "ui-ux-psychology",
+        "verify-and-fix-loop",
+        "video-capture"
+      ]
+    },
+    {
+      "id": "manny",
+      "name": "Manny",
+      "role": "Senior Product Manager",
+      "core": true,
+      "skills": [
+        "diagram",
+        "ui-ux-psychology",
+        "write-prd"
+      ]
+    },
+    {
+      "id": "omhar",
+      "name": "Omhar",
+      "role": "Senior Backend Engineer",
+      "core": true,
+      "skills": [
+        "ai-app-security",
+        "api-design-standard",
+        "appsec-baseline",
+        "backend-latency",
+        "backend-reliability",
+        "backend-structure",
+        "cloud-and-privacy",
+        "code-reuse-auditor",
+        "codebase-graph",
+        "data-modeling-and-lifecycle",
+        "database-and-migrations",
+        "dead-code-detector",
+        "file-size-guard",
+        "growth-plan",
+        "integrations-and-webhooks",
+        "search-visibility",
+        "secret-safety",
+        "supply-chain-security",
+        "verify-and-fix-loop"
+      ]
+    },
+    {
+      "id": "zelix",
+      "name": "Zelix",
+      "role": "Design Lead",
+      "core": false,
+      "skills": [
+        "ad-proposal-builder",
+        "analytics-tracking",
+        "animated-components",
+        "dark-light-toggle",
+        "design-system-selector",
+        "geo",
+        "multi-language",
+        "preloader",
+        "respondio-agent-builder",
+        "seo-aeo",
+        "sticky-footer-bar",
+        "ui-ux-psychology",
+        "web-performance",
+        "whatsapp-playbook-generator",
+        "zeta-web-standards"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "accessibility-testing",
+      "description": "This skill should be used by Franco on every build with screens, and whenever the user asks for an accessibility check, so every web app, site and PWA meets WCAG 2.2 Level AA - an automated axe scan in Playwright on every page and state, plus the manual checks automation cannot do (keyboard only, screen reader with VoiceOver or NVDA, zoom and reflow, focus, target size, motion, forms and errors). Covers the EU Accessibility Act (in force from 28 June 2025) and the WCAG 2.2 criteria. Gemini and Jazelei build to it; Franco tests it. Triggers on 'accessibility', 'a11y', 'WCAG', 'screen reader', 'keyboard navigation', 'axe', 'contrast', 'European Accessibility Act', 'EAA', 'ADA', 'EN 301 549', 'focus order', 'alt text'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "ad-proposal-builder",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Generates complete, branded HTML advertising proposals for pitching Google Ads and Meta (Facebook/Instagram) ad management to prospective clients, ready to share via URL. Use for ad proposals, marketing proposals, Google Ads pitch decks, Meta advertising plans, patient or lead acquisition plans, or any client-facing paid advertising strategy (Google, Facebook, Instagram, TikTok). Triggers on 'ad proposal', 'advertising proposal', 'Google Ads proposal', 'Meta ads proposal', 'marketing proposal', 'pitch deck for ads', 'lead acquisition plan', 'patient acquisition plan', 'ad plan HTML', or 'build a proposal for [client name]' in an advertising context.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "ai-app-security",
+      "description": "This skill should be used whenever the team builds or reviews a feature that calls an AI model - a chatbot, an AI agent with tools, content or image generation, summarizing user files, RAG over documents, or an AI pipeline like script-to-storyboard - so it is safe against the OWASP Top 10 for LLM Applications (2025) and the OWASP Top 10 for Agentic Applications (December 2025). Covers prompt injection from users and from documents, limiting what tools an agent may do, keeping keys and system prompts private, treating model output as untrusted, data and privacy rules for what is sent to a provider, and cost and abuse limits. Omhar builds it; Custodio checks it. Triggers on 'LLM', 'AI feature', 'chatbot', 'AI agent', 'tool calling', 'function calling', 'RAG', 'embeddings', 'prompt injection', 'OpenAI', 'Anthropic API', 'Gemini API', 'image generation', 'AI pipeline'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "ai-feature-evals",
+      "description": "This skill should be used by Franco whenever a build adds or changes a feature that uses an AI model (a chatbot, an agent with tools, summaries, extraction, classification, generated images or text, RAG, a pipeline like script-to-storyboard), so its quality is tested like any other code - a golden set of 20 to 50 real examples with clear pass/fail rules, deterministic checks (schema, format, tool calls) before judgment-based ones, an AI judge only with a written rubric and spot checks by a person, scores tracked with cost and speed, a gate in CI on every prompt, model or tool change, and checks after launch for drift, using promptfoo or DeepEval, or a plain test file. Omhar builds the feature; Franco owns the evals. Triggers on 'evals', 'test the AI', 'LLM testing', 'prompt testing', 'golden set', 'AI quality', 'promptfoo', 'DeepEval', 'LLM as a judge', 'hallucination', 'the AI got worse', 'model upgrade'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "ai-interface-design",
+      "description": "This skill should be used by Gemini and Jazelei whenever a screen lets users work with an AI feature - a chat or assistant, AI-generated text, images or storyboards, AI search with answers, agents that take actions, or AI suggestions inside a form - so people understand what the AI is doing, trust it the right amount and stay in control - clear entry points and examples, streaming output, honest progress for slow work, showing sources and confidence, editing, retrying and comparing outputs, confirming actions before they happen, undo, feedback buttons, errors and limits explained, and privacy made visible. Works with ai-app-security (safety) and ai-feature-evals (quality). Triggers on 'AI chat', 'chatbot UI', 'assistant UI', 'AI feature design', 'AI generation screen', 'prompt box', 'streaming response', 'AI loading state', 'show sources', 'AI agent UI', 'human in the loop', 'regenerate', 'AI feedback', 'AI onboarding'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "analytics-tracking",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Implements Google Tag Manager, GA4, Meta Pixel, and conversion tracking setup for all website and landing page builds. Use this skill when building any client website or landing page. Covers GTM container installation, GA4 base config, Meta Pixel, event tracking (form submissions, CTA clicks, WhatsApp clicks, scroll depth, phone calls), and conversion goals. Use with zeta-web-standards, seo-aeo, web-performance, and all other landing page skills. Triggers on 'analytics', 'tracking', 'GTM', 'Google Tag Manager', 'GA4', 'Google Analytics', 'Meta Pixel', 'Facebook Pixel', 'conversion tracking', 'event tracking', 'pixel', or when building any client website or landing page even if tracking is not explicitly mentioned.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "animate",
+      "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "animate-expo",
+      "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "animated-components",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Adds premium animated components (inspired by 21st.dev) to HTML landing page builds. Pure CSS/JS animations including hero reveals, scroll-triggered entrances, number counters, testimonial carousels, text animations, and hover micro-interactions. Use this skill when building any client landing page or website to check whether animated components would enhance the page. This skill auto-recommends which animations suit the selected design pattern (A-E) and the client's vertical. Use this skill in combination with design-system-selector, zeta-web-standards, frontend-design, preloader, and sticky-footer-bar skills. Triggers on any mention of 'animations', 'animated components', '21st.dev', 'make it pop', 'add motion', 'interactive elements', or when the builder wants to elevate a landing page with premium motion design.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "animation-performance",
+      "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Covers the layout/paint/composite pipeline, cheaper property swaps, CSS vs WAAPI vs requestAnimationFrame, Framer Motion's hardware-accelerated path, React re-rendering per frame, inherited CSS variable recalculation, blur cost, and when `will-change` actually helps. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "animation-vocabulary",
+      "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "api-and-release-testing",
+      "description": "This skill should be used by Franco whenever a build adds or changes an API, and by Franco and Gab around every deploy - API tests generated from the OpenAPI schema with Schemathesis, hand-written API tests for each endpoint's success, validation, auth and permission cases, contract tests between front end and back end (shared schemas, or Pact when teams are separate), webhook tests, a smoke test right after every deploy, scheduled checks on the live site, and a rollback check. Triggers on 'API testing', 'endpoint tests', 'OpenAPI', 'Swagger', 'Schemathesis', 'contract testing', 'Pact', 'webhook test', 'smoke test', 'post-deploy check', 'synthetic monitoring', 'uptime check', 'release checklist', 'rollback'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "api-design-standard",
+      "description": "This skill should be used by Omhar whenever he designs, builds or reviews an HTTP API (REST or JSON endpoints, route handlers, server actions that act as an API, mobile backends), so every endpoint behaves the same way - resource naming and methods, one error format (RFC 9457 problem details, application/problem+json), one schema as the source of the validation, the types and the OpenAPI document, cursor pagination with a maximum page size, filtering and sorting rules, caching headers and ETags, versioning, and retiring endpoints with the Deprecation (RFC 9745) and Sunset (RFC 8594) headers. Jazelei and Android consume it; Franco tests it. Triggers on 'API design', 'REST API', 'endpoint design', 'error format', 'error response', 'problem details', 'RFC 9457', 'OpenAPI', 'Swagger', 'API docs', 'pagination', 'cursor', 'API versioning', 'breaking change', 'deprecate endpoint', 'ETag'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "apple-design",
+      "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "appsec-baseline",
+      "description": "This skill should be used whenever the team builds, changes or reviews any web app, API or backend, so every project meets one current security baseline - OWASP Top 10:2025, OWASP ASVS 5.0 (Level 1 for every app, Level 2 for logins, payments or personal data), browser protection (security headers, CSP, cookies, CSRF), logins to NIST SP 800-63B rev 4 (passkeys, 15-character passwords, breached-password check), safe file uploads and SSRF, failing safely on errors, security logging and alerting, and a threat check at plan time. Omhar and Jazelei build to it; Custodio checks it in every review and in his Quick security check. Triggers on 'security baseline', 'OWASP', 'ASVS', 'security headers', 'CSP', 'CSRF', 'XSS', 'SSRF', 'file upload security', 'login security', 'password rules', 'passkeys', 'MFA', 'session security', 'threat model', 'security logging'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "audience-design",
+      "description": "This skill should be used by Gemini (and Jazelei when building) on every product with screens, right after the target user is known, so the design fits who will actually use it - young children by age group (3 to 5, 6 to 8, 9 to 12), teens, general adults, busy professionals and power users, older adults, people with low reading levels or on low-end phones, and other cultures and languages - with concrete settings per audience for text size, touch target size, density, words, icons, colour, motion, steps, feedback and safety (no ads, tricks or data collection aimed at kids). Triggers on 'for kids', 'children app', 'education app', 'for seniors', 'older adults', 'elderly', 'teenagers', 'for professionals', 'B2B dashboard', 'power users', 'low literacy', 'target audience', 'who is this for', 'age group', 'design for my users'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "avoid-ai-tells",
+      "description": "HARD RULE for every agent before anything ships - UI, words or code. Bans as defaults the patterns that make work look AI-generated - in design (purple or indigo gradients, gradient headline text, Inter and the second-wave AI fonts, untouched shadcn and Tailwind defaults, the centered pill-badge hero, three icon cards, rounded-2xl shadow blur everywhere, sparkle icons, cream and terracotta or black and acid-green fallbacks), in writing (delve, seamless, elevate, unlock, it is not X it is Y, em dashes, bold-label and emoji bullets) and in code (comments that restate code, try/catch around code that cannot fail, single-use abstractions, any casts, placeholder data). scripts/scan.py finds them in files. An item ships only when the brief asks for it, with the reason written down. Triggers on 'looks AI generated', 'AI slop', 'generic', 'looks like every other site', 'sounds like ChatGPT', 'AI tells', 'de-slop', 'anti-slop'.",
+      "vendored": false,
+      "group": "everyone"
+    },
+    {
+      "name": "backend-latency",
+      "description": "This skill should be used by Omhar whenever an endpoint, page or job feels slow, and when planning any backend that real users will wait on, so responses are fast and stay fast - a latency budget per endpoint (p95), compute in the same region as the database, caching in layers (browser and CDN headers with stale-while-revalidate, the framework cache, an application cache such as Redis) with correct invalidation and stampede protection, independent calls in parallel, slow work moved to background jobs, small and compressed responses, connection reuse, and serverless cold-start care. Measured with performance-testing and traces from backend-reliability. Triggers on 'latency', 'slow API', 'slow endpoint', 'response time', 'p95', 'TTFB', 'caching', 'Redis', 'CDN', 'cache invalidation', 'cache stampede', 'cold start', 'region', 'background job', 'speed up the backend'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "backend-reliability",
+      "description": "This skill should be used by Omhar whenever a backend calls another service, runs background jobs, sends or receives events, or goes to production, so it keeps working when something around it fails and the team can see why - a timeout on every outside call, retries with backoff and jitter only for safe requests, circuit breakers, the transactional outbox with idempotent consumers and a dead-letter queue, job queue rules, graceful shutdown, liveness and readiness health checks, structured JSON logs with a request ID, OpenTelemetry traces and metrics (RED per endpoint), and SLOs with alerts. Gab wires the alerts. Triggers on 'reliability', 'timeout', 'retry', 'backoff', 'circuit breaker', 'outbox', 'event', 'message queue', 'background jobs', 'dead letter queue', 'DLQ', 'duplicate events', 'graceful shutdown', 'health check', 'logging', 'structured logs', 'request id', 'tracing', 'OpenTelemetry', 'metrics', 'monitoring', 'SLO', 'observability'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "backend-structure",
+      "description": "This skill should be used by Omhar whenever he starts, extends or reviews a backend (Node/TypeScript route handlers, Next.js server code, Express, Hono, Fastify, NestJS, or the same ideas in Python or Go), so the code is organized, easy to change and easy to hand over - folders by feature, thin routes, validation at the edge, business logic in services, data access in repositories, imports that only point inward (enforced by a lint rule), one typed error hierarchy, configuration from validated environment variables (Twelve-Factor), small functions and files, and written decision records and a runbook. Triggers on 'backend structure', 'folder structure', 'project structure', 'clean architecture', 'layered architecture', 'hexagonal', 'service layer', 'repository pattern', 'maintainable backend', 'refactor the API', 'spaghetti code', 'config', 'environment variables', 'ADR', 'architecture decision record'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "break-ui",
+      "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "cinematic-scroll-storytelling",
+      "description": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card stacks, parallax backgrounds, scroll-scrubbed transitions, footer reveals, and immersive preloaders. Use when analyzing or building premium editorial scroll experiences, sticky project stacks, kinetic typography, or section-by-section storytelling.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "cloud-and-privacy",
+      "description": "This skill should be used whenever the team deploys, hosts or reviews where an app runs and what data it keeps - cloud accounts and access (Vercel, Supabase, AWS, GCP, Azure), infrastructure as code, containers and Kubernetes (OWASP Kubernetes Top 10, 2025), storage buckets, backups and recovery, monitoring, email domain records (SPF, DKIM, DMARC), and privacy and payment rules (GDPR, Singapore PDPA, Philippines Data Privacy Act, PCI DSS 4.0.1 for card payments). Gab builds and runs it; Custodio checks it; Omhar follows the data rules. Triggers on 'deploy', 'hosting', 'cloud security', 'IAM', 'Terraform', 'Docker', 'container security', 'Kubernetes', 'S3 bucket', 'backups', 'disaster recovery', 'SPF', 'DKIM', 'DMARC', 'email deliverability', 'GDPR', 'PDPA', 'Data Privacy Act', 'privacy policy', 'personal data', 'PCI', 'card payments', 'Stripe checkout'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "code-reuse-auditor",
+      "description": "Scan the codebase for existing reusable code before writing new code. Use BEFORE creating any new component, util, hook, or style. Returns REUSE / EXTEND / BUILD NEW verdict.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "codebase-graph",
+      "description": "This skill should be used whenever an agent needs to understand how an existing codebase fits together before planning, building, fixing or reviewing it, when Graphify is installed. Builds or refreshes a local knowledge graph of the code with Graphify (code-only, on the machine, no API key) and queries it for structure, call paths, what a change reaches, and the tests linked to a symbol, instead of grepping file by file. Used by Bryl (codebase map, plan), Omhar (design, impact), Franco (root cause, regression reach, tests), Custodio (tracing input to storage, finding unguarded routes) and the code-reuse-auditor. Falls back to normal search when Graphify is missing. Triggers on 'graphify', 'knowledge graph', 'code graph', 'how does X connect to Y', 'what calls this', 'what breaks if I change', 'impact of a change', 'map the codebase'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "color-system",
+      "description": "This skill should be used by Gemini when turning a chosen palette into a working colour system, and by Jazelei when building it, so colour is used on purpose across every screen and mode - a visual-weight budget (neutrals most, brand second, accent rare; the 60-30-10 rule for marketing pages), OKLCH colour scales with even steps, three token layers (palette, meaning, component) named by job not by shade, state colours, dark mode designed as its own palette, contrast checked (WCAG 2.2, with APCA as a second check for dark mode), colour never the only signal, and colour meaning checked per culture and audience. Works with font-and-palette, which picks the palette. Triggers on 'colour system', 'color system', 'colour palette', 'colours look off', 'too many colours', 'brand colours', 'OKLCH', 'colour scale', 'colour tokens', 'semantic colours', 'dark mode colours', '60-30-10', 'contrast', 'accent colour', 'button colour'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "completion-mandate",
+      "description": "The blocking finish for Noxa's Dev Team. After Wave 2 returns GREEN, runs five steps — /simplify, /code-review, code-reuse-auditor, dead-code-detector, then re-runs the 9-Gate to prove nothing broke, and finally Diwa logs the run's key learning. Auto-applies mechanical cleanups; surfaces ambiguous review items. The team is not done until this completes. Invoked by /noxa-build, /noxa-extend, /noxa-verify after a GREEN Wave 2.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "contract-authoring",
+      "description": "Turn Bryl's plan into one contract per builder with EXCLUSIVE file ownership — owned-file globs that must be disjoint across agents — plus types/signatures, a verifiable DONE-WHEN checklist, DO-NOT guardrails, and a REPORT format. Writes a \"## Per-agent contracts\" section into .noxa/<slug>/plan.md so parallel builders never collide. Used by Bryl in the Plan step for tiers >= T1.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "cross-platform-testing",
+      "description": "This skill should be used by Franco (and Android for mobile apps) whenever a build has screens, so it works for real users on their own browsers, devices and settings - end-to-end tests on Chromium, Firefox and WebKit (Safari's engine) plus phone sizes, screenshot comparisons that catch unwanted visual changes, real-device checks, slow and offline network, languages, long text, right-to-left scripts and time zones, and mobile app end-to-end tests with Maestro (default) or Detox (pure React Native). Triggers on 'cross-browser', 'Safari', 'Firefox', 'works on my machine', 'device testing', 'responsive testing', 'visual regression', 'screenshot test', 'mobile testing', 'Maestro', 'Detox', 'Appium', 'BrowserStack', 'offline', 'i18n testing', 'localization testing', 'time zone bug'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "dark-light-toggle",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. \"Implements a dark/light mode toggle system for single-file HTML websites and landing pages. Covers the complete system including flash-prevention script, toggle button UI, CSS architecture using class-based selectors, 3-tier surface depth system, designed dark palette, and theme persistence. Use this skill when building any client website or landing page that needs dark mode support, or when adding a dark/light toggle to an existing page. Also use when converting an existing prefers-color-scheme dark implementation to a toggleable system. Triggers on dark mode, light mode, theme toggle, dark/light switch, night mode, colour scheme toggle, add dark mode, or when building any client website where dark mode would enhance the experience. This skill works alongside zeta-web-standards, frontend-design, and design-system-selector.\"",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "dashboards-and-data-display",
+      "description": "This skill should be used by Gemini and Jazelei whenever a screen shows data - admin panels, dashboards, reports, analytics, tables, lists, KPIs and charts - so people can read it at a glance and act on it - start from the decisions the screen supports, key numbers with context (change, target, period), the right chart for the question, accessible colours and labels, tables with sorting, filtering, pagination and good mobile behaviour, number formatting, loading, empty, partial and error states, and density that suits the user. Triggers on 'dashboard', 'admin panel', 'analytics page', 'report', 'KPI', 'stats', 'chart', 'graph', 'data table', 'table design', 'data grid', 'filters', 'export', 'metrics page'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "data-modeling-and-lifecycle",
+      "description": "This skill should be used by Omhar (with Bryl at plan time) whenever a project has accounts, roles, teams or clients' separate data, keeps history, deletes or archives records, needs search, or shows live updates - roles and permissions modeled in the data and checked on the server (RBAC, with ownership and attribute rules where needed), multi-tenant isolation (a tenant ID on every row plus Supabase RLS), audit history of who changed what, soft delete and retention, safe data backfills, search (Postgres full-text search first, a search service when needed), and realtime updates (Supabase Realtime, server-sent events or WebSockets) that respect permissions. Triggers on 'roles', 'permissions', 'RBAC', 'admin vs user', 'multi-tenant', 'tenant', 'organization', 'workspace', 'teams', 'audit log', 'activity history', 'soft delete', 'archive', 'data retention', 'backfill', 'data migration', 'search', 'full-text search', 'realtime', 'live updates', 'websocket', 'notifications'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "database-and-migrations",
+      "description": "This skill should be used by Omhar whenever he designs tables, writes queries, changes a schema or connects a serverless app to Postgres (Supabase, Neon, RDS, or self-hosted), so the data is correct, fast and changed without downtime - table and constraint design, indexes proven with EXPLAIN ANALYZE, no N+1 queries, transactions and isolation for money and stock, connection pooling for serverless (Supabase Supavisor transaction mode on port 6543 with prepared statements off), and a safe migration playbook (lock_timeout, CREATE INDEX CONCURRENTLY, NOT VALID then VALIDATE, expand and contract, batched backfills, a rollback plan). Triggers on 'database design', 'schema', 'table design', 'index', 'slow query', 'EXPLAIN', 'N+1', 'transaction', 'deadlock', 'race condition in database', 'connection pool', 'too many connections', 'Supavisor', 'pgbouncer', 'prepared statement', 'migration', 'zero-downtime migration', 'alter table', 'backfill', 'Prisma', 'Drizzle'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "dead-code-detector",
+      "description": "Find unused exports, unused params, unused imports, dead branches, orphan TODOs. Use AFTER writing or modifying code, before commit.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "demo-video",
+      "description": "This skill should be used to make a narrated demo video of a website, where an AI voice explains each step while the browser shows it, delivered as one MP4 with captions. Used by /noxadevteam:demo-video, after a build to show the client what was made, and whenever the user asks for 'a demo video', 'a walkthrough video', 'a video where AI explains the site', 'a narrated demo', 'a product demo video' or 'record a demo'. Franco owns it. The tool writes the voice first, then records the browser doing each step while that step's voice plays, then joins voice, video and captions.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "design-directions",
+      "description": "This skill should be used by Gemini when the user cannot name a site or style they want, asks to see options, or names a style anchor (Linear, Aesop, MUJI, Stripe Press, Pentagram, Apple...). Instead of asking 10 taste questions, Gemini builds one page with 3 genuinely different design directions, each from a different school of design (information architecture, editorial minimal, modern tool, motion-led, brutalist, warm humanist), anchored on a named studio or brand, shown with the user's real headline, type, colours and motion. The user picks one (or mixes two) and the pick is written into design-brief.md, which binds fonts, colours, mockup and build. Includes 25 style recipes with real palettes, type, spacing, motion and signature moves. From ConardLi's web-design-engineer (MIT). Triggers on 'show me directions', 'I don't know what style', 'make something nice', 'give me options', 'which style', 'make it like Linear', 'Aesop feel', 'MUJI', 'style recipe'.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "design-system-and-handoff",
+      "description": "This skill should be used by Gemini whenever he designs screens that Jazelei or Android will build, so design and code stay one system - design tokens in the W3C Design Tokens format (stable 2025.10) shared by the mockup and the code, every component state designed (default, hover, focus, pressed, disabled, loading, error, empty, success), a handoff spec Jazelei builds from without guessing, the current platform design languages (Apple Liquid Glass from iOS 26, Google Material 3 Expressive) used correctly, minimalism as a method, a check of each trend for whether it will last, motion rules, and a heuristic review plus a quick usability test. Triggers on 'design system', 'design tokens', 'component states', 'handoff', 'design spec', 'Figma to code', 'Liquid Glass', 'iOS 26 design', 'Material 3', 'Material You', 'Material Expressive', 'minimalism', 'minimal design', 'design trends', 'microinteractions', 'animation guidelines', 'usability review', 'heuristic evaluation', 'usability test'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "design-system-selector",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Selects and applies a design pattern before every website or landing page build. Use this skill BEFORE starting any client website, landing page, or HTML page build. It auto-recommends a design pattern based on the client's vertical and vibe, outputs the CSS/animation specs, and generates a starter HTML scaffold for that pattern. Triggers on any mention of 'design system', 'design pattern', 'site style', 'website build', 'landing page build', 'new client site', or when the builder is about to start a new page. Use this skill in combination with zeta-web-standards, frontend-design, preloader, and sticky-footer-bar skills. This skill must be read and a pattern selected BEFORE any HTML is written.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "diagram",
+      "description": "Author focused Mermaid diagrams for a feature — a Flow (flowchart) for the user/decision path, a Sequence diagram when two or more components interact, and an ERD when persisted data is added or changed. Uses real entity and field names, labels edges, and stays scoped to the feature (not the whole system). Returns raw mermaid fenced blocks the caller embeds. Used inside a PRD (Manny) and for inline plan diagrams (Bryl).",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "emil-design-eng",
+      "description": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "enforce-ownership",
+      "description": "After Wave 1 (Execute), enforce the per-agent contracts' exclusive file ownership. Diff the working tree, and for each changed file revert (git checkout HEAD -- <file>) anything a builder changed outside its Owns globs — a boundary violation (owned by another contract) or a stray (owned by none). Files inside the writer's own lane are kept; a file matched by two contracts (overlapping ownership) is kept but flagged P1. Records every revert/flag in the execution report, then continues to Verify & Fix (not a halt). Used by /noxa-build and /noxa-extend.",
+      "vendored": false,
+      "group": "pipeline"
+    },
+    {
+      "name": "file-size-guard",
+      "description": "Enforce file size limits — 500 lines warn, 1000 lines block. Use AFTER any file write to suggest splits before files become unmaintainable.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "final-security-scan",
+      "description": "This skill should be used by the orchestrator of /noxa-build, /noxa-extend and /noxa-verify, and by /custodio, to run Anthropic's Claude Security plugin (/claude-security) on every project the team builds - a scoped \"Scan codebase\" over the files the run changed, at an effort set by the tier - and to turn its verified findings into fixes. It runs in the main session after the final report (the plugin cannot scan from a subagent and asks one fixed cost question before each scan), or inside the build when the user's own request already accepted the scan's time and token cost. Skips cleanly when the plugin or the Workflow tool is missing. Triggers on 'claude security', '/claude-security', 'security scan', 'scan for vulnerabilities', 'final security check', 'is it secure'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "find-animation-opportunities",
+      "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "foldable-and-dual-screen",
+      "description": "This skill should be used by Gemini when designing, by Android and Jazelei when building, and by Franco when testing any app or site that runs on phones, so it works on foldables as well as other phones - Apple's iPhone Duo (outer and inner display, poses, reserved regions, side toolbars, ArrangementView), book-style Android foldables (Galaxy Z Fold, Pixel Fold) and flip phones with a cover screen (Galaxy Z Flip, Motorola Razr), and the web on folding screens (viewport segments). One adaptive layout sized by the window, never by device name; nothing important in the fold; the same functions in every pose; state kept when the phone folds or unfolds; native system components first; tested on a real foldable before release. Triggers on 'iPhone Duo', 'foldable', 'fold', 'flip phone', 'Galaxy Z Flip', 'Galaxy Z Fold', 'Pixel Fold', 'Razr', 'cover screen', 'Flex Window', 'outer display', 'inner display', 'hinge', 'tabletop mode', 'book mode', 'dual screen', 'reserved region', 'ArrangementView', 'viewport segments'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "font-and-palette",
+      "description": "This skill should be used by Gemini in every project with screens, before the mockup, to research and rank at least 3 font pairs and at least 3 colour palettes for the user to choose from. Research is evidence-based - the real fonts and colours of leading sites in the same category, the full Google Fonts and Fontshare catalogs, contrast and colour-blindness checks run by script - and each option is scored on one rubric. Shows a page with the real fonts and colours, records the user's choice in .noxa/<slug>/look.md, which the mockup and the build then use exactly. Triggers on 'font', 'typeface', 'typography', 'colour palette', 'color palette', 'brand colours', 'pick a font', 'which colours', 'look and feel options', 'give me options for the design'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "frontend-data-safety",
+      "description": "This skill should be used by Jazelei (and Android for React Native) whenever a screen fetches, sends, polls or streams data, so the UI never shows stale data, never sends a request twice by accident, and never loops - one server-data cache (TanStack Query, SWR or the framework's) instead of fetch-in-effect, cancelling or ignoring out-of-date responses (AbortController, latest-wins), no double submits (pending state, React 19 Actions, idempotency keys), debounced search, bounded retries with backoff, safe polling and realtime reconnects, optimistic updates that roll back, no effect loops, and an offline-safe queue. Franco tests it. Triggers on 'race condition', 'stale data', 'wrong results flash', 'double submit', 'duplicate request', 'request sent twice', 'infinite loop', 'useEffect loop', 'too many requests', 'debounce', 'throttle', 'retry', 'polling', 'websocket reconnect', 'optimistic update', 'TanStack Query', 'React Query', 'SWR', 'AbortController', 'useActionState', 'useOptimistic'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "geo",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Implements Generative Engine Optimization (GEO) so pages get cited by AI search (Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini). Applies quick answer blocks, answer-ready paragraphs, question headings, definition blocks, entity stacking, freshness signals, AI crawler access, passage-level optimization and citation blocks. Works alongside seo-aeo (traditional SEO, schema, social meta) and adds the AI-specific layer. Triggers on 'GEO', 'generative engine optimization', 'AI search', 'AI visibility', 'AI citations', 'ChatGPT search', 'Perplexity', 'AI Overviews', 'answer engine', 'AEO', 'LLM optimization', 'citation optimization', or when building any client website or landing page, even if GEO is not mentioned.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "goal-and-loop",
+      "description": "This skill should be used when work needs to keep going without the user prompting each step, or needs something slow watched over time. It covers Claude Code's two built-in commands. /goal keeps Claude working until a checkable finish line is true; only the user can start it, so Bryl writes the exact line to paste. /loop repeats a check on a timer or at a self-chosen pace; Gab proposes it for deploys, CI runs, migrations and DNS, and the main session starts it after the user agrees. Triggers on a verify loop that ends ESCALATE, 'keep going until', 'until all tests pass', 'don't stop until', 'watch the deploy', 'check the CI', 'poll', 'wait for the migration', 'tell me when it's live'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "goal-check",
+      "description": "This skill should be used to turn what the user said \"done\" means into numbered, checkable goals (Bryl, in Planning Mode, writes .noxa/<slug>/goals.md), and then to prove each goal on video against the running app (Franco, in the verify-and-fix loop's goal lane). A goal that the video does not show is a P1 finding the loop fixes. GREEN requires every goal done. Triggers on 'goals', 'is it aligned with what I asked', 'check it matches the goal', 'acceptance check', 'done means', 'prove it works on video', 'goal check'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "grill-me",
+      "description": "This skill should be used by the main session only, never inside a subagent, as the first step of /noxa-build, /noxa-extend and /noxadevteam:plan, and when the user says 'grill me', 'interview me', 'ask me questions first' or 'make sure you understand what I want'. Bryl asks the user rounds of plain-language questions, each with a recommended answer, until nothing about what to build is left unclear. Bryl looks facts up in the code instead of asking, never decides for the user, and ends with a \"Here's what I understood\" the user must confirm. Writes the agreed brief to .noxa/<slug>/inputs/brief.md.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "growth-plan",
+      "description": "This skill should be used by Bryl when planning any project or feature with a server or saved data, by Omhar and Gab when choosing hosting, database, caching, queues and monitoring, and by any agent reviewing an existing project, so every project is built for the size it really is and has a written path for when it grows. Sets one growth stage from the expected users and busiest moment (Starter up to 1,000 users, Growing up to 10,000, Busy up to 100,000, Large above that), lists what that stage uses and what it must not use yet, keeps a few cheap open doors so growing later is a settings change and not a rewrite, names the measured signs that it is time to move up, and explains every choice in plain words with a monthly cost range. Stops over-engineering: anything above the stage is a finding. Triggers on 'scale', 'scalability', 'how many users', '10k users', 'over-engineering', 'over-engineered', 'what infra', 'will it handle', 'future-proof', 'maintainability', 'growth plan', 'traffic spike'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "gsap-scrolltrigger-storytelling",
+      "description": "Build cinematic sticky product storytelling with GSAP ScrollTrigger, progressive UI reveals, scroll-synced animation, smooth interpolation, and immersive section transitions.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "hands-off-build",
+      "description": "This skill should be used by the orchestrator of /noxa-build and /noxa-extend, and by every agent they dispatch, so the user answers every question before the build starts and is never interrupted after it. Splits a run into the ask window (grill, readiness sweep, plan page, mockup) and the build lock (build, tests, gates, verify loop, finish), where nobody asks the user anything. After the lock, an open question becomes a call the team makes and logs in calls-made.md, shown in the final report. Triggers on 'don't ask me while building', 'work on your own', 'work independently', 'hands-off', 'just show me the result', 'stop interrupting', 'ask everything first'.",
+      "vendored": false,
+      "group": "pipeline"
+    },
+    {
+      "name": "huashu-design",
+      "description": "The show-don't-describe design skill. Produces hi-fi HTML prototypes, interactive demos, app/iOS mockups, side-by-side design variants, slide decks, and motion demos, and grades any interface on the 5-dimension design rubric (Hierarchy, Rhythm, Restraint, Motion, Finish) against world-class criteria. Use BEFORE producing any artifact whose purpose is to be looked at and chosen between, rather than shipped as production code. Triggers on 'prototype', 'hi-fi', 'high fidelity', 'mockup', 'iOS mockup', 'app mockup', 'interactive demo', 'clickable', 'design variants', 'show me options', 'a few directions', 'which direction', 'design direction', 'slide deck', 'presentation', 'animation demo', 'motion demo', 'grade this design', 'design review', 'score this UI', 'is this world class', 'make it look premium', or any request to SEE a design rather than read about one.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "impeccable",
+      "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "improve-animations",
+      "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+      "vendored": true,
+      "group": "unplaced"
+    },
+    {
+      "name": "information-architecture",
+      "description": "This skill should be used by Gemini (with Bryl and Manny at plan time) whenever a product has more than a couple of screens or pages, so users always know where they are, what is here and where to go next - the content inventory and site or app map, grouping and naming by the user's words (card sorting when unsure), navigation depth and patterns for web and mobile, page and screen hierarchy, search and filtering placement, breadcrumbs and back behaviour, URL structure, and onboarding and empty states that point to the next step. Triggers on 'information architecture', 'IA', 'sitemap', 'site structure', 'app structure', 'navigation', 'menu', 'nav bar', 'too many menu items', 'users get lost', 'where should this go', 'card sorting', 'user flow', 'breadcrumbs', 'URL structure', 'onboarding flow'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "integrations-and-webhooks",
+      "description": "This skill should be used by Omhar whenever a backend connects to an outside service - payments and subscriptions (Stripe, PayMongo, Xendit, PayPal), email and SMS or WhatsApp, file storage, calendars, CRMs, AI APIs - or receives or sends webhooks, so each integration is isolated, safe, retried correctly and kept in sync - one client module per provider with timeouts, retries and typed responses, test modes in development, inbound webhooks verified by signature and processed once, outbound webhooks signed to the Standard Webhooks spec with retries over days, payment flows driven by webhooks not redirects, reconciliation jobs, and a plan for provider outages. Triggers on 'integration', 'third-party API', 'Stripe', 'PayMongo', 'Xendit', 'subscriptions', 'billing', 'refund', 'payment webhook', 'webhook', 'send webhooks', 'email sending', 'Resend', 'SendGrid', 'Postmark', 'SMS', 'Twilio', 'WhatsApp API', 'S3', 'file storage', 'signed URL', 'calendar integration', 'CRM integration'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "knowledge-vault",
+      "description": "Diwa's Obsidian second-brain. Two modes — `log` classifies a piece of knowledge as Dev or Life, lightly polishes it, and writes it as a note in the vault's Learnings/ folder (a new note, or appended to the existing related note); `recall` searches the vault and answers \"what do I already know about X?\" with links. Resolves the vault path from NOXA_OBSIDIAN_VAULT or Obsidian's own config. Used by /log, /recall, and (later) the team pipeline's Wave 0 recall + Completion Mandate log.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "main-thread-performance",
+      "description": "This skill should be used by Jazelei whenever a screen feels slow to respond, scrolls with jank, animates, renders long lists or heavy content, or loads third-party scripts, so taps and typing always respond fast (INP 200 ms or less) - breaking long tasks with scheduler.yield and a fallback, moving heavy work to Web Workers, transitions for non-urgent updates, list virtualization and content-visibility, animations on transform and opacity only, no layout thrashing, cleaning up memory leaks, delaying and isolating third-party scripts, and measuring real users with the web-vitals library. Franco measures it with performance-testing. Triggers on 'laggy', 'janky', 'slow to respond', 'freezes', 'INP', 'long task', 'main thread', 'web worker', 'scheduler.yield', 'virtualize', 'long list', 'animation jank', 'layout thrashing', 'memory leak', 'third-party scripts', 'Google Tag Manager slow', 'real user monitoring'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "mobile-native",
+      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "mobile-security",
+      "description": "This skill should be used whenever the team builds or reviews a mobile app (React Native, Expo, Flutter, native iOS or Android) or a PWA, so it meets the OWASP Mobile Top 10 (2024) and the OWASP MASVS control groups (storage, crypto, auth, network, platform, code, resilience, privacy). Covers secrets that must never ship in the app, secure on-device storage (Keychain, Keystore, SecureStore), transport and certificate pinning decisions, deep links and WebViews, biometric login done on the server's terms, release builds, app-store privacy labels, and PWA service-worker and storage rules. Android builds and reviews to it; Custodio checks the server side and the shared rules. Triggers on 'mobile security', 'React Native security', 'Expo security', 'iOS security', 'Android security', 'MASVS', 'OWASP Mobile', 'certificate pinning', 'Keychain', 'Keystore', 'SecureStore', 'deep link', 'WebView', 'jailbreak', 'root detection', 'PWA security'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "multi-language",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Implements multi-language support for website and landing page builds. Use this skill when building any bilingual or multilingual client website, or when the client serves audiences in multiple languages. Covers language switcher UI, hreflang SEO tags, content structure (single-page toggle vs multi-page), RTL support, translation-ready HTML patterns, CJK typography, and multilingual schema. Common for Singapore builds (English + Chinese/Malay/Tamil). Triggers on 'multi-language', 'bilingual', 'multilingual', 'language switcher', 'Chinese version', 'Malay version', 'translate', 'hreflang', 'i18n', 'localization', '中文', 'bahasa', or when the client brief mentions serving audiences in more than one language.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "nine-gate-quality",
+      "description": "Wave 1 quality gate for Noxa's Dev Team. After Build, runs the deterministic gates — fmt · lint · tsc · unit · intg · build · e2e — in order; each present gate is hard-blocking, absent tooling degrades gracefully to n/a. On FAIL, dispatches the owning specialist to fix and re-runs, up to 3 rounds. Gates 8 (security) and 9 (review) are delegated to Wave 2. Returns PASS or BLOCKED. Invoked by /noxa-build, /noxa-extend, /noxa-verify before the Wave 2 verify-and-fix loop.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "noxa-memory",
+      "description": "Durable, cross-run project memory for Noxa's Dev Team. Maintains .noxa/memory/codebase-map.md (stack, structure, reusable artifacts, design tokens, critical flows, conventions) and an append-only .noxa/memory/decisions.md log, so the team stops re-learning the repo from scratch every run. Invoke at the START of any pipeline (read), and at the END (refresh). Standalone: Skill(\\\"noxa-memory\\\") with mode=init to bootstrap.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "performance-testing",
+      "description": "This skill should be used by Franco on every build with screens or a public API, and whenever the user asks whether the app is fast enough or will hold up under traffic - Core Web Vitals budgets (LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile), Lighthouse checks in CI, bundle and image size, slow-network and low-end-phone runs, backend response times and slow database queries, and load tests with k6 (smoke, average, stress, spike, soak, breakpoint) with pass/fail thresholds. Omhar and Jazelei fix what it finds; Gab runs load tests against staging. Triggers on 'performance', 'speed', 'slow', 'Core Web Vitals', 'LCP', 'INP', 'CLS', 'Lighthouse', 'page speed', 'bundle size', 'load test', 'stress test', 'k6', 'how many users can it handle', 'response time'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "pick-ui-library",
+      "description": "Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, toasts, state, styling, and more. Only runs when explicitly invoked; it does not trigger on its own.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "plain-language-brief",
+      "description": "The plain-language standard for every word a human reads from Noxa's Dev Team. MANDATORY for Bryl in all 6 modes and for every other persona on any message the user reads. Prose for the human becomes short common words with the answer first; text another agent reads (plan.md and codebase-map.md headings, paths, type and table names, contract keys, gate names, status words, commands, errors, versions) is never simplified. Bans idioms, metaphors, phrasal verbs, hedging and em-dashes, since English may not be the reader's first language. Fixes the wording for confidence, numbers, dates, money and icons, and caps each message with a word count. Triggers on 'unified review', 'executive summary', 'ship or no-ship', 'SLC verdict', 'triage', 'checkpoint', 'plan summary', 'gate result', 'final report', 'status update', 'explain it simply', 'plain English', 'layman terms', 'too technical', 'no jargon', 'straight to the point', and any prose a person will read.",
+      "vendored": false,
+      "group": "everyone"
+    },
+    {
+      "name": "plan-page",
+      "description": "This skill should be used right after Bryl writes plan.md in /noxa-build, /noxa-extend or /noxadevteam:plan, and whenever the user asks to 'show me the plan', 'make the plan visual', 'plan page' or 'plan with diagrams'. Turns the agent-facing plan.md, together with brief.md, ux-directive.md, prd.md and pressure-test.md, into one web page for the user, in plain words, with flow diagrams and short sections and nothing extra. Fills the fixed template.html and writes .noxa/<slug>/plan.html.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "playwright-e2e",
+      "description": "Generate and run Playwright E2E tests from a plan. Use during /noxa-build Phase 4 to author tests/e2e specs covering golden path, validation errors, loading/empty/error states, and auth/permission cases.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "predict-pressure-test",
+      "description": "A fast, cheap pre-plan gate. Before Bryl writes a full plan, a multi-persona panel (Omhar, Custodio, Manny, Gemini) pressure-tests the PROPOSED APPROACH from four lenses and votes GO / CAUTION / STOP. Catches doomed or risky approaches before the team invests in a detailed plan + build. Invoked by /noxa-build and /noxa-extend just before the Plan step. Intentionally lightweight — each panelist returns ≤150 words.",
+      "vendored": false,
+      "group": "pipeline"
+    },
+    {
+      "name": "preloader",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Adds a branded preloader intro screen to HTML website builds. Use this skill when building any client website, landing page, or HTML page that would benefit from a loading intro screen. The preloader displays the company logo, a short emotive headline, and a slim progress bar animation before revealing the main site. Includes a 'Tap anywhere to skip' dismissal feature. Triggers on any mention of 'preloader', 'loading screen', 'intro screen', 'splash screen', 'page loader', or when building a new client website where a preloader would add polish. Use this skill in combination with the zeta-web-standards and frontend-design skills. This skill defines the mandatory structure, timing, copy rules, animation standards, and dismissal behaviour for all preloader screens.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "prototype",
+      "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Only runs when explicitly invoked; it does not trigger on its own.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "react-best-practices",
+      "description": "React 19 patterns and anti-patterns to enforce, including Actions, useActionState, useOptimistic, use, useEffectEvent and Activity, and the React Compiler. Use when planning a React feature or before writing/modifying any JSX/TSX component.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "react-native-performance",
+      "description": "This skill should be used by Android whenever the team builds or reviews a React Native or Expo app, so it starts fast, scrolls at 60 fps, animates smoothly and does not leak memory - the New Architecture (the default since React Native 0.76), Hermes, FlashList v2 for long lists, Reanimated for animations on the UI thread, keeping the JavaScript thread free, image caching, fast startup, memoization through the React Compiler, and profiling on a real mid-range Android phone. The data rules of frontend-data-safety apply too. Triggers on 'React Native performance', 'Expo performance', 'slow app', 'janky scroll', 'FlatList slow', 'FlashList', 'Reanimated', 'Hermes', 'New Architecture', 'app startup time', 'TTI mobile', 'memory leak mobile'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "react-performance",
+      "description": "React render-performance decision framework for React 19 and the React Compiler. Use BEFORE writing, reviewing, or modifying any React component. Covers whether the React Compiler is on and how to adopt it safely, re-render causes, useMemo/useCallback/React.memo decision rules (for code the compiler does not cover), cheaper alternatives, and measurement tools.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "rendering-strategy",
+      "description": "This skill should be used by Bryl when planning and by Jazelei when building any page or route in Next.js or another server-rendering framework, so each page is rendered the cheapest way that keeps its data correct - static, cached, or streamed at request time - with Next.js 16 Cache Components ('use cache', cacheLife, cacheTag, Partial Prerendering, Suspense around request-time data), server components by default and small client islands, no hydration mismatches, data fetched on the server without waterfalls, prefetching, and image, font and bundle loading done right. Triggers on 'SSR', 'SSG', 'ISR', 'static vs dynamic', 'server components', 'use client', 'use cache', 'Cache Components', 'Partial Prerendering', 'PPR', 'streaming', 'Suspense', 'hydration error', 'hydration mismatch', 'waterfall', 'prefetch', 'page loads slow', 'bundle too big'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "respondio-agent-builder",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Generates complete respond.io AI agent configurations for client deployments. Use this skill when building respond.io agents, writing agent personas/instructions, creating agent routing rules, configuring agent actions (tags, fields, lifecycle transitions), or planning multi-agent architectures. Triggers on any mention of respond.io agents, AI agent instructions, agent persona, WhatsApp agent build, agent routing, agent handoff, or client onboarding agent setup. Also use when the user asks to build, plan, or configure chatbot agents for any vertical (dental, automotive, beauty, home services, e-commerce, medical, F&B, education, real estate, fitness, pet care). This skill produces copy-ready agent configurations that can be pasted directly into respond.io.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "responsive-layout-and-sizing",
+      "description": "This skill should be used by Gemini when designing and by Jazelei when building any screen that runs on phones and computers, so it is well organized on mobile and polished on the web - touch and click target sizes per platform and audience (WCAG 24 px and 44 px, Apple 44 pt, Android 48 dp), a button size scale, 4 and 8 px spacing, a fluid type scale with clamp(), mobile-first layouts with breakpoints set by content, container queries for components, thumb-reach and bottom navigation on phones, safe areas, and the layout patterns that work on each size (single column, sidebar, grid, bento, tables). Triggers on 'responsive', 'mobile view', 'desktop view', 'looks bad on mobile', 'button size', 'touch target', 'tap target', 'spacing', 'type scale', 'font size', 'breakpoints', 'container queries', 'mobile-first', 'bottom navigation', 'thumb zone', 'safe area', 'layout grid', 'bento grid'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "review-animations",
+      "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "scroll-world-storytelling",
+      "description": "Turn an article, case study, brand narrative, product journey, or long-form story into a cinematic scroll-driven landing page using one of three renderers: scrubbed video, a real-time Three.js world, or semantic HTML/SVG data and typography. Use when the user asks for a scroll world, fly-through landing page, article-to-website transformation, animated planet, data scrollytelling, video-scrubbed page, connected visual journey, or story-led alternative to ordinary stacked sections.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "search-visibility",
+      "description": "This skill should be used whenever the team builds or changes a public website or public page (landing page, marketing site, blog, shop, service pages), so it can be found on Google and Bing (SEO), chosen as the direct answer (AEO), and cited by AI assistants such as ChatGPT, Perplexity, Claude, Gemini and Copilot (GEO). Bryl plans it, Jazelei and Omhar build it, Franco checks it before launch. Not for pages behind a login. Triggers on 'SEO', 'AEO', 'GEO', 'rank on Google', 'show up in ChatGPT', 'AI search', 'AI Overviews', 'sitemap', 'robots.txt', 'meta tags', 'structured data', 'schema markup', 'canonical', 'indexing', 'get cited by AI'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "secret-safety",
+      "description": "This skill should be used whenever the team builds, reviews or verifies code that uses API keys, tokens or other secrets, and before every launch, so no secret reaches the browser or git. Custodio checks it, Omhar builds the server side (backend proxy, server-only env vars), Jazelei keeps secrets out of frontend code. Triggers on 'API key', 'secret', 'token', 'env var', '.env', 'NEXT_PUBLIC', 'VITE_', 'leaked key', 'expose', 'third-party API', 'OpenAI from the browser', 'localStorage token'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "seo-aeo",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Implements advanced SEO and Answer Engine Optimization (AEO) for website and landing page builds: JSON-LD structured data beyond basic LocalBusiness, AEO content patterns for AI search (Google AI Overviews, Perplexity, ChatGPT search), local SEO, OG/social meta tags, and FAQ/HowTo/Service schema. Use with zeta-web-standards, frontend-design and design-system-selector; overrides and extends the basic SEO section in zeta-web-standards. Triggers on 'SEO', 'AEO', 'schema', 'structured data', 'rich snippets', 'Google ranking', 'search optimization', 'answer engine', 'AI search', 'local SEO', 'OG tags', 'social sharing', 'meta tags', or when building any client website or landing page, even if SEO is not mentioned.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "sticky-footer-bar",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Implements a fixed bottom CTA bar (WhatsApp, call-to-action, booking, etc.) that works correctly on iOS Safari, Chrome Android, and all mobile browsers. Use this skill when building any fixed/sticky bottom bar, floating footer CTA, WhatsApp chat button bar, or bottom navigation bar. This skill solves the iOS safe area / home indicator gap problem and Android gesture navigation bar issues that cause visual bugs on mobile. Use this whenever the user asks for a \"sticky bar\", \"fixed footer\", \"bottom CTA\", \"WhatsApp bar\", \"floating action bar\", or any element pinned to the bottom of the viewport. This skill prevents the common env(safe-area-inset-bottom) bugs that cause bars to appear too tall or float above the bottom edge on iPhones.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "strix-pentest",
+      "description": "This skill should be used by Custodio to attack-test the team's own app with Strix, an open-source AI pentesting tool that runs the app in a Docker sandbox and proves each vulnerability with a working exploit instead of guessing from the code. Quick scan in the verify loop on T2 and above, a standard scan before launch, a deep scan on request. Only against the user's own code and their local dev server, or a deployed URL the user approved. Turns Strix's findings into verify-loop findings and deletes its run folders. Skips cleanly when Strix, Docker or an LLM key is missing. Triggers on 'strix', 'pentest', 'penetration test', 'attack test', 'hack my app', 'prove the vulnerability', 'security scan before launch', 'DAST'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "supply-chain-security",
+      "description": "This skill should be used whenever the team adds or updates a package, sets up or changes a build pipeline (GitHub Actions or another CI), or prepares a release, so what goes into the app and how it is built cannot be poisoned - OWASP Top 10:2025 A03 Software Supply Chain Failures and the OWASP Top 10 CI/CD Security Risks. Covers choosing packages safely (including names an AI suggested that may not exist), lockfiles and pinned versions, install scripts, dependency scanning, an SBOM, update bots, protected branches, least-privilege pipeline tokens, pinned actions, keyless deploys with OIDC, secret scanning, and checked build outputs. Custodio checks it; Gab builds the pipeline side; Omhar and Jazelei follow it when adding packages. Triggers on 'dependency', 'npm install', 'add a package', 'supply chain', 'SBOM', 'lockfile', 'dependabot', 'renovate', 'GitHub Actions', 'CI/CD security', 'pipeline security', 'secret scanning', 'typosquatting'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "system-design-patterns",
+      "description": "Pick a web/backend/data architecture for a project. Returns selected pattern + reference projects + diagram + why it matters + scaling roadmap + maintenance playbook + anti-patterns + cost shape. Use when designing a new system, cloning a known product, modeling after an existing site (URL or screenshot), or making architectural decisions during /noxa-build Phase 1.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "tech-trial",
+      "description": "This skill should be used by every agent before using a library, framework, API, SDK, design system or tool version that is new to the project or new since the agent's training - so the team always works from current documentation and never experiments inside a client project. Look up the exact version with Context7 (and the web for release notes), check it is maintained and fits the stack, build a small test outside the project, record what was learned, and add it to the project only with plan approval. Also covers keeping skill files current through a reviewed monthly refresh. Triggers on 'new library', 'new framework', 'new version', 'upgrade to', 'latest version', 'is this still current', 'try this tool', 'should we use', 'migrate to', 'breaking changes', 'release notes', 'Context7', 'up to date docs', 'outdated'.",
+      "vendored": false,
+      "group": "everyone"
+    },
+    {
+      "name": "test-strategy",
+      "description": "This skill should be used by Franco on every build with a plan (T1 and above), and whenever the user asks for a test plan, so testing is aimed where failure costs most - a risk-ranked test plan with entry and exit criteria, the right mix of test types for the kind of app, test data and environments, integration tests with fake APIs (MSW) or real databases in containers, timed exploratory sessions, a standard bug report, and proof the tests are good (mutation testing with Stryker, property-based tests with fast-check, a flaky-test rule). Triggers on 'test plan', 'test strategy', 'what should we test', 'risk-based testing', 'exploratory testing', 'test data', 'seed data', 'integration tests', 'MSW', 'testcontainers', 'mutation testing', 'Stryker', 'property-based testing', 'fast-check', 'flaky test', 'bug report'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "triage-tiers",
+      "description": "Score a build request into a tier (T0 solo, T1 pair, T2 squad, T3 full) that right-sizes the pipeline. Adds points for files touched, domains, and complexity keywords; a risk flag (auth, payments, PII, infra, migration, data-delete) forces a minimum of T2. Writes .noxa/<slug>/inputs/triage.md with the tier plus which steps and agents run. Auto-picked, shown with a one-line rationale, user-overridable. Used by /noxa-build and /noxa-extend at the start of a run.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "typescript-best-practices",
+      "description": "TypeScript strictness rules to enforce. Use when planning a TypeScript feature or before writing/modifying any .ts/.tsx file.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "ui-craft",
+      "description": "This skill should be used before building, redesigning or reviewing any UI (landing page, marketing site, portfolio, hero, pricing section, navbar, dashboard, form) and before naming a reference brand. It combines taste-skill's anti-slop rules, Vercel's Web Interface Guidelines, 74 brand DESIGN.md files from awesome-design-md, the optional 21st MCP component catalog, and impeccable's craft floor and AI-tell detector, and decides which rule wins when they clash. Triggers on 'make it look like Linear / Stripe / Vercel', 'DESIGN.md', 'looks generic', 'looks templated', 'AI slop', 'anti-slop', 'web interface guidelines', 'review my UI', 'audit design', 'check accessibility', '21st.dev', 'magic mcp', 'find a component'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "ui-ux-psychology",
+      "description": "Conversion psychology standard for every user-facing surface. Enforces four mechanics - smart defaults, the goal gradient effect, endowment/loss aversion, and contrast/anchoring - plus the honesty gate that separates them from dark patterns. Use BEFORE designing, proposing, or building any form, booking form, quote or enquiry form, onboarding or signup flow, progress indicator, multi-step wizard, paywall, upgrade or retention prompt, pricing table, add-on or upsell, cart, checkout, or WhatsApp/call CTA. Triggers on 'form', 'booking form', 'enquiry form', 'onboarding', 'signup flow', 'progress bar', 'multi-step', 'wizard', 'default value', 'too many options', 'drop-off', 'abandoned cart', 'paywall', 'upgrade prompt', 'free trial', 'churn', 'retention', 'cancellation flow', 'pricing table', 'add-on', 'upsell', 'price anchor', 'discount', 'urgency', 'countdown', 'CTA copy', 'conversion rate', 'why are users not completing this', or any request to make a screen convert better.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "unit-tests",
+      "description": "This skill should be used by Franco to write unit tests. After the build in /noxa-build and /noxa-extend (before the quality gate), after /franco fixes a bug (a test that would have caught it), and whenever the user asks for unit tests. Tests the logic (calculations, validation, data handling, hooks, API handlers) with the project's own runner (Vitest or Jest), fast and isolated, including edge cases. Triggers on 'unit test', 'write tests', 'add tests', 'test coverage', 'regression test', 'vitest', 'jest'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "ux-writing",
+      "description": "This skill should be used by Gemini and Jazelei whenever a screen has words on it - buttons, labels, headings, form hints, error and success messages, empty states, confirmations, notifications, onboarding and tooltips - so the words are clear, short, consistent and kind, in the client's voice and the audience's reading level. Covers verbs on buttons, errors that say what happened and how to fix it, confirmations that name the action and the thing, a word list so the same thing has one name, sentence case, numbers and dates, inclusive language, and writing for translation. Triggers on 'UX writing', 'microcopy', 'copy', 'button text', 'button label', 'error message', 'empty state text', 'confirmation message', 'tooltip', 'onboarding text', 'tone of voice', 'wording', 'labels', 'what should this say'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "verify-and-fix-loop",
+      "description": "Closed-loop QA gate for Noxa's Dev Team (Wave 2 — judgment review). Detects bugs (runtime + visual + functional + security), triages them into a shared findings.json, dispatches the owning specialist to FIX them, then re-verifies — looping up to 3 rounds until the feature is GREEN or escalating with a precise report. Runs after the 9-Gate (nine-gate-quality) has passed the deterministic gates. Invoked by /noxa-build, /noxa-extend, /noxa-verify. This is the engine that makes the team \"filter out bugs before the user sees them.\"",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "video-capture",
+      "description": "Records a website or web app on video in real time, then uses FFmpeg to cut it into contact sheets, key frames and frame-by-frame strips an AI can read, plus the timing the page's CSS declares for every animation and transition (duration, delay, timing function, keyframes). Also turns any video the user made (phone, QuickTime) into frames. Use it when QA needs to SEE motion: the verify-and-fix loop's motion lane, Franco reproducing a motion bug, comparing a build against a reference, or a user saying 'make it move like this'. Triggers on 'record this site', 'look at the animation on', 'this effect', 'like this site', 'reference site', 'screen recording', 'video of the flow', 'watch how it moves', 'hover effect', 'scroll animation', 'page transition', 'motion QA', 'compare with the reference', 'I recorded a video', '.mov', '.mp4', 'ffmpeg', or any request to capture how an interface moves.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "video-to-superprompt",
+      "description": "Turn a reference video into a super detailed recreation or inspiration prompt. Use when the user provides, mentions, uploads, links, or points to a video and asks to analyze the design, UI, animations, transitions, scroll interactions, typography, colors, assets, WebGL/Three.js, storytelling, section-by-section behavior, or to create a prompt/article that recreates the page, app, interaction, or motion system.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "web-performance",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Implements Core Web Vitals and performance best practices for all website and landing page builds. Use this skill when building any client website, landing page, or HTML page. Covers image optimization (lazy loading, responsive images, explicit dimensions), font loading (font-display swap, preload, fallback stacks), CSS/JS optimization (defer/async, no render-blocking), and resource hints (preconnect, preload, dns-prefetch). Use with zeta-web-standards, seo-aeo, frontend-design, and all other landing page skills. Triggers on 'performance', 'page speed', 'Core Web Vitals', 'LCP', 'CLS', 'INP', 'lazy loading', 'image optimization', 'font loading', 'render blocking', 'Lighthouse', 'PageSpeed Insights', or when building any client website or landing page even if performance is not explicitly mentioned.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "whatsapp-playbook-generator",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Generates complete bilingual WhatsApp broadcast campaign playbooks for any business vertical (wellness, dental, F&B, beauty, automotive, fitness, real estate, education, medical, e-commerce, home services, legal, pet care, co-working): a password-gated HTML playbook with bilingual messages, broadcast calendar, ROI calculator, creative briefs and management insights. Triggers on 'WhatsApp broadcast', 'WhatsApp marketing', 'WhatsApp campaign', 'broadcast calendar', 'messaging playbook', 'WhatsApp plan', 'broadcast strategy', 'respond.io broadcast plan', 'WhatsApp ROI calculator', or any request for a client WhatsApp marketing plan.",
+      "vendored": false,
+      "group": "zelix"
+    },
+    {
+      "name": "write-prd",
+      "description": "Manny's spec-driven PRD authoring. Writes .noxa/<slug>/inputs/prd.md for T3 features — problem, target users, user stories each with acceptance criteria (incl. an empty/error/edge state), scope & non-goals, Mermaid diagrams (via the diagram skill), prior art (from noxa-memory + Diwa recall), and success metrics. The PRD is the WHAT/WHY; it never prescribes file paths (that is Bryl's plan). Used by /noxa-build and /noxa-extend Wave 0 (T3 only).",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "write-swift",
+      "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
+      "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "zeta-web-standards",
+      "description": "Zelix-only skill used by the /noxadevteam:zelix workflow for Zelix client builds; do not auto-apply to general noxadevteam /noxa-build or non-Zelix projects. Enforces Zeta/Zelix web build standards for all website, landing page, and frontend projects. Use this skill whenever building HTML pages, React components, landing pages, client websites, or any frontend output. Applies mandatory typography sizing, spacing, mobile text-wrapping rules, and fixed bottom bar (sticky CTA) standards. Use this skill in combination with the frontend-design skill. When implementing any fixed bottom bar, also read the sticky-footer-bar skill. This skill overrides default font sizing and spacing behaviour.",
+      "vendored": false,
+      "group": "zelix"
+    }
+  ]
+}

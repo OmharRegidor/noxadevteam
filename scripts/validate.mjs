@@ -14,6 +14,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { buildTeam, serializeTeam, parseFrontmatter, CORE_AGENTS } from "./team-json.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -45,6 +46,7 @@ const WRITE_ALLOWED = new Set([
   "noxa-verify",
   "demo-video",   // writes the demo script and the video run folder (never source code)
   "plan",         // writes brief, plan, plan page and mockup under .noxa/<slug>/ and .gitignore lines (never source code)
+  "tech-updates", // drafts skill edits on a new branch from approved dashboard finds (skills/** only)
 ]);
 
 // Stale strings that should never survive a model bump. The whole team now runs on
@@ -69,21 +71,6 @@ const lsMd = (dir) =>
   existsSync(join(ROOT, dir))
     ? readdirSync(join(ROOT, dir)).filter((f) => f.endsWith(".md"))
     : [];
-
-// --- frontmatter parser (between the first two `---` fences) ---------------
-function parseFrontmatter(text) {
-  const lines = text.split(/\r?\n/);
-  if (lines[0]?.trim() !== "---") return null;
-  const end = lines.indexOf("---", 1);
-  if (end === -1) return null;
-  const fm = {};
-  for (const line of lines.slice(1, end)) {
-    const i = line.indexOf(":");
-    if (i === -1) continue;
-    fm[line.slice(0, i).trim()] = line.slice(i + 1).trim();
-  }
-  return fm;
-}
 
 // --- 1. manifests ----------------------------------------------------------
 let pluginVersion = null;
@@ -180,10 +167,7 @@ for (const rel of scanFiles) {
 }
 
 // --- 4. persona parity ------------------------------------------------------
-const EXPECTED_PERSONAS = [
-  "android", "bryl", "custodio", "franco", "gab",
-  "gemini", "jazelei", "manny", "omhar",
-];
+const EXPECTED_PERSONAS = CORE_AGENTS;
 const agentsMd = existsSync(join(ROOT, "AGENTS.md")) ? read("AGENTS.md") : null;
 for (const p of EXPECTED_PERSONAS) {
   if (!personaFiles.has(p)) fail(`commands/agents/${p}.md is missing (expected 9 personas)`);
@@ -217,6 +201,16 @@ try {
   }
 } catch (e) {
   fail(`hooks wiring: ${e.message}`);
+}
+
+// --- 6. team.json freshness ---------------------------------------------
+// The Noxa team dashboard reads team.json from main, so it must match the skills and personas.
+try {
+  const expected = serializeTeam(buildTeam(ROOT));
+  const current = existsSync(join(ROOT, "team.json")) ? read("team.json") : null;
+  if (current !== expected) fail("team.json is out of date: run node scripts/team-json.mjs");
+} catch (e) {
+  fail(`team.json: ${e.message}`);
 }
 
 // --- report -----------------------------------------------------------------

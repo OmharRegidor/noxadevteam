@@ -60,18 +60,21 @@ appeared after the agent's training.
   the visual comparison.
 - Use the official codemods when they exist.
 
-## 4. Keeping skill files current (monthly, reviewed)
+## 4. Keeping skill files current (weekly, reviewed)
 
-Skill files cannot update themselves. A monthly check keeps them fresh without silent changes:
+Skill files cannot update themselves. A weekly check keeps them fresh without silent changes:
 
-1. Check the release notes and standards the skills depend on: React, Next.js, React Native and
-   Expo, Supabase, Tailwind, TanStack Query, Playwright, OWASP lists, WCAG, NIST 800-63, PCI DSS,
-   Apple HIG, Material, Core Web Vitals, OpenTelemetry, Context7 itself.
-2. For each change that affects a skill, draft the edit (the old line, the new line, the source).
-3. Show the user the list; apply only the approved edits, then bump the plugin version and the
-   CHANGELOG as usual.
+1. The Noxa team dashboard's weekly Convex run reads the release notes and standards the skills
+   depend on (about 20 tech areas: React, Next.js, React Native and Expo, Supabase, Tailwind,
+   TanStack Query, Playwright, OWASP lists, WCAG, Apple and Android, Core Web Vitals,
+   OpenTelemetry, Claude Code and Context7, and more). It writes a short story and a fit rating
+   for each find, and the user approves or skips each one there.
+2. `/noxadevteam:tech-updates` pulls the approved finds and drafts each change that affects a
+   skill (the old line, the new line, the source) on a new branch.
+3. The user reviews the branch and merges only the edits they want, then bumps the plugin version
+   and the CHANGELOG through the release steps as usual.
 
-The check can run as a scheduled routine (`/schedule`) once the user agrees to create it.
+Without the dashboard, run the same check by hand monthly.
 
 ## 5. Report line
 

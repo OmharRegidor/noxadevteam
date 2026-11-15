@@ -7,3 +7,6 @@ Thumbs.db
 
 # /noxa-build pipeline — keep .md reports tracked, ignore artifacts
 .noxa/*/artifacts/
+.playwright-mcp/
+graphify-out/
+strix_runs/

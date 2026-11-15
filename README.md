@@ -231,6 +231,7 @@ commands/
   record.md             # Franco: record a site's motion on video → frames + declared timings
   plan.md               # Grill → plan page → mockup, then stop before any code (write)
   demo-video.md         # Franco: narrated demo video of a website (script + AI voice + browser)
+  tech-updates.md       # Bryl: draft approved dashboard tech finds as skill edits on a branch
   {name}.md             # Solo-review wrapper for each specialist
   agents/
     {name}.md           # Full persona definition for each specialist
