@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.38.0",
+  "pluginVersion": "1.39.0",
   "agents": [
     {
       "id": "android",
@@ -93,6 +93,7 @@
         "file-size-guard",
         "foldable-and-dual-screen",
         "frontend-data-safety",
+        "goal-and-loop",
         "goal-check",
         "performance-testing",
         "playwright-e2e",
@@ -137,6 +138,7 @@
         "find-animation-opportunities",
         "foldable-and-dual-screen",
         "font-and-palette",
+        "goal-and-loop",
         "huashu-design",
         "impeccable",
         "information-architecture",
@@ -166,6 +168,7 @@
         "dead-code-detector",
         "file-size-guard",
         "frontend-data-safety",
+        "goal-and-loop",
         "gsap-scrolltrigger-storytelling",
         "impeccable",
         "main-thread-performance",
@@ -537,7 +540,7 @@
     },
     {
       "name": "goal-and-loop",
-      "description": "This skill should be used when work needs to keep going without the user prompting each step, or needs something slow watched over time. It covers Claude Code's two built-in commands. /goal keeps Claude working until a checkable finish line is true; only the user can start it, so Bryl writes the exact line to paste. /loop repeats a check on a timer or at a self-chosen pace; Gab proposes it for deploys, CI runs, migrations and DNS, and the main session starts it after the user agrees. Triggers on a verify loop that ends ESCALATE, 'keep going until', 'until all tests pass', 'don't stop until', 'watch the deploy', 'check the CI', 'poll', 'wait for the migration', 'tell me when it's live'.",
+      "description": "This skill should be used when work needs to keep going without the user prompting each step, or needs something slow watched over time. It covers the team's goal lock and Claude Code's two built-in commands. The goal lock (hooks/goal-lock.cjs, a Stop hook like /goal) keeps a run or a solo agent working until every goal in .noxa/<slug>/goal-lock.json is done, then makes it show the user the result; every pipeline starts it at the build lock. /goal keeps Claude working until a checkable finish line is true; only the user can start it, so Bryl writes the exact line to paste. /loop repeats a check on a timer or at a self-chosen pace; Gab proposes it for deploys, CI runs, migrations and DNS, and the main session starts it after the user agrees. Triggers on a verify loop that ends ESCALATE, 'keep going until', 'until all tests pass', 'don't stop until', 'watch the deploy', 'check the CI', 'poll', 'wait for the migration', 'tell me when it's live'.",
       "vendored": false,
       "group": "agent"
     },

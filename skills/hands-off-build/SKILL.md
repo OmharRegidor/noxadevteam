@@ -95,7 +95,8 @@ The user reads the result once, so it leads with what they asked for:
    showed (from `goal-check`).
 2. **Calls we made for you**, from `calls-made.md`, 1 line each.
 3. **What needs you**, if anything: a key to add, a security choice the team could not make
-   safely, a goal that failed after 3 rounds (with the `/goal` line from `goal-and-loop`).
+   safely, a goal still open when the goal lock ran out (with the `/goal` line from
+   `goal-and-loop`). While the goal lock holds, the run keeps fixing instead of reporting.
 4. Then the rest of the pipeline's report.
 
 Every word follows `plain-language-brief`.

@@ -1,11 +1,11 @@
 ---
 name: goal-and-loop
-description: This skill should be used when work needs to keep going without the user prompting each step, or needs something slow watched over time. It covers Claude Code's two built-in commands. /goal keeps Claude working until a checkable finish line is true; only the user can start it, so Bryl writes the exact line to paste. /loop repeats a check on a timer or at a self-chosen pace; Gab proposes it for deploys, CI runs, migrations and DNS, and the main session starts it after the user agrees. Triggers on a verify loop that ends ESCALATE, 'keep going until', 'until all tests pass', 'don't stop until', 'watch the deploy', 'check the CI', 'poll', 'wait for the migration', 'tell me when it's live'.
+description: This skill should be used when work needs to keep going without the user prompting each step, or needs something slow watched over time. It covers the team's goal lock and Claude Code's two built-in commands. The goal lock (hooks/goal-lock.cjs, a Stop hook like /goal) keeps a run or a solo agent working until every goal in .noxa/<slug>/goal-lock.json is done, then makes it show the user the result; every pipeline starts it at the build lock. /goal keeps Claude working until a checkable finish line is true; only the user can start it, so Bryl writes the exact line to paste. /loop repeats a check on a timer or at a self-chosen pace; Gab proposes it for deploys, CI runs, migrations and DNS, and the main session starts it after the user agrees. Triggers on a verify loop that ends ESCALATE, 'keep going until', 'until all tests pass', 'don't stop until', 'watch the deploy', 'check the CI', 'poll', 'wait for the migration', 'tell me when it's live'.
 ---
 
 # Goal and Loop
 
-Two built-in Claude Code commands, and when the team uses each. Every word the user reads
+The team's goal lock, two built-in Claude Code commands, and when the team uses each. Every word the user reads
 follows `plain-language-brief`.
 
 | | `/goal <finish line>` | `/loop [interval] <task>` |
@@ -21,11 +21,63 @@ session, which shows it to the user.
 
 Docs: https://code.claude.com/docs/en/goal.md and https://code.claude.com/docs/en/scheduled-tasks.md
 
+## Goal lock: the team's own `/goal`
+
+`/goal` is a Stop hook: after each turn, it checks the finish line and keeps Claude working if
+it is not met. Only the user can start `/goal`, so the plugin ships the same kind of hook,
+`hooks/goal-lock.cjs`, which the team starts itself by writing a lock file. While the lock
+holds, the agent cannot end its turn until every goal is reached. Then it must show the user
+the result.
+
+**The lock file:** `.noxa/<slug>/goal-lock.json` (gitignored). Write it with the Write tool, not
+Bash: the write stamps this session's id on it, so the lock never holds the user's other
+sessions.
+
+```json
+{
+  "slug": "<slug>",
+  "state": "running",
+  "attempts": 0,
+  "maxAttempts": 5,
+  "goals": [
+    { "id": "G1", "text": "<the goal, in the user's words>", "status": "not done" }
+  ]
+}
+```
+
+- `status` is `not done`, `done` or `waiting on you` (only the user can unblock it: a key, an
+  account, a choice). Set `done` only with evidence: the goal-check video, a passing test, a
+  command's output.
+- `maxAttempts` is how many extra turns the hook may force (default 5). Each one can be a full
+  fix round, so it costs tokens; keep it at 5 unless the user asks for more.
+
+**What the hook does when the agent tries to stop:**
+- A goal is still `not done` → the stop is blocked: "keep going", with the open goals named. Fix
+  what blocks them, re-check each goal, update the statuses. Never ask the user.
+- Every goal is `done` or `waiting on you` → one last block: "show the user the result". Show
+  the goal table (each goal, its status, one line on the evidence), then the report.
+- `maxAttempts` used up → one last block: stop fixing, report each open goal, what was tried,
+  what blocks it, and a ready `/goal` line for the user.
+- It never blocks while background agents are still running (their results wake the session),
+  and it fails open on any error.
+
+**Who starts it:**
+
+| Run | Goals | Starts | Updates statuses |
+|---|---|---|---|
+| `/noxa-build`, `/noxa-extend` | `goals.md` from the plan | the orchestrator, when the build lock starts | after each verify round, from Franco's goal table |
+| `/noxa-verify` | `goals.md` if present, else the expected-behavior brief as G1 | the orchestrator, after STEP 1 | the same |
+| A solo builder (`/jazelei`, `/franco`, `/gemini`) | the user's finish line as G1 (more if they named more) | that agent, before its first edit, when the task has a checkable finish line | that agent, after it checks its own work |
+
+Read-only commands (`/noxadevteam`, `/bryl`, `/omhar`, `/custodio`, `/gab`, `/manny`, `/android`)
+never start a lock; they do not edit files. The user
+can turn the lock off with `NOXA_GOAL_LOCK=off`, or by setting `"state": "stopped"` in the file.
+
 ## `/goal`: keep going until it is done
 
 **Use it when** a job has a clear, checkable finish line and needs more turns than a normal run:
-- **A run that ends `ESCALATE`.** `/noxa-build`, `/noxa-extend` and `/noxa-verify` stop after 3
-  fix rounds. Their final report gives a ready line to finish the job.
+- **A run whose goal lock ran out.** The goal lock gives up after its `maxAttempts`; the final
+  report gives a ready line to finish the job.
 - **A big job with a test-shaped finish line**: "every test in the payments folder passes",
   "no type errors left after the upgrade", "all 40 pages load without console errors".
 
@@ -77,7 +129,8 @@ itself; a timed loop is deleted). Never leave a loop running after its job is do
 
 ## Rules for both
 
-- Only from the main session. Inside a pipeline, the orchestrator shows the proposal.
+- Only from the main session. Inside a pipeline, the orchestrator shows the proposal. The goal
+  lock also works only in the main session: a subagent never writes `goal-lock.json`.
 - Plain words, and the exact line to paste or run, every time.
 - Name the stop. A goal or loop without a stop condition is not allowed.
 - Nothing secret in the line: no keys, tokens or passwords. The line is saved in the session.

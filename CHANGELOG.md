@@ -3,6 +3,24 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.39.0] - 2026-11-18
+
+### Added
+- **Goal lock: the team's own `/goal`.** A new Stop hook, `hooks/goal-lock.cjs`, built the same
+  way as Claude Code's `/goal`. A run writes `.noxa/<slug>/goal-lock.json` with its goals; until
+  every goal is `done` (or `waiting on you`), the agent cannot end its turn and keeps fixing.
+  When every goal is reached, it must show the user the result. It gives up after 5 extra
+  attempts (`maxAttempts`), then reports what blocks each goal with a ready `/goal` line.
+  - `/noxa-build` and `/noxa-extend` start it when the build lock starts; `/noxa-verify` after its
+    brief. After each verify loop the orchestrator copies Franco's goal table into the lock and
+    runs another round instead of reporting while a goal is open.
+  - Solo `/jazelei`, `/franco` and `/gemini` start it before their first edit when the task has a
+    checkable finish line.
+  - The lock holds only the session that wrote it (a PostToolUse hook stamps the session id),
+    never blocks while background agents run, and fails open on any error. Turn it off with
+    `NOXA_GOAL_LOCK=off` or `"state": "stopped"`.
+  - `tests/goal-lock.test.mjs` (11 tests); `.noxa/*/goal-lock.json` is gitignored.
+
 ## [1.38.0] - 2026-11-15
 
 ### Added

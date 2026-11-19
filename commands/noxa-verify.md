@@ -29,7 +29,7 @@ The target is in `$ARGUMENTS`.
      verify.
 2. **Derive `slug`** — lowercase kebab-case of the target description, ~40 chars.
 3. **Create dirs:** `mkdir -p .noxa/<slug>/inputs` and `mkdir -p .noxa/<slug>/artifacts`. If the project's
-   `.gitignore` has no `.noxa/*/artifacts/` line, append one; recordings and screenshots must never be committed.
+   `.gitignore` has no `.noxa/*/artifacts/` and `.noxa/*/goal-lock.json` lines, append them; recordings and screenshots must never be committed.
 4. **Capture context:** `git status`, `git diff --stat`, `git log -5 --oneline`.
 5. **Load project memory.** Invoke `Skill("noxa-memory")` with `mode=read`. If
    `.noxa/memory/codebase-map.md` exists, use it to ground the expected-behavior brief
@@ -51,6 +51,11 @@ The verify lanes need to know what "correct" means.
   - The user flow(s) and the states that should exist (initial/loading/empty/error/success).
   - Any acceptance criteria you can infer.
   - Keep it tight — this is a brief, not a plan. Do not redesign the feature.
+
+Then start the **goal lock** (`goal-and-loop`, "Goal lock"): write `.noxa/<slug>/goal-lock.json`
+with the Write tool, one entry per goal in `.noxa/<slug>/goals.md` if it exists, else one goal G1
+from the brief ("<the feature> works in every state, with no P0 or P1 left"), each `not done`.
+From here on, nobody asks the user anything until the final report.
 
 ---
 
@@ -92,6 +97,13 @@ and `.noxa/<slug>/verify-report.md`, and returns a verdict
 fixed the safe way in 3 rounds and needs your choice; on **KILLED** the approach was rejected as
 unsafe by design.
 
+**Goal lock after the loop.** Copy Franco's goal table into `.noxa/<slug>/goal-lock.json`
+(`done`, `not done` or `waiting on you`). If a goal is still `not done`, do not write the final
+report: run `Skill("verify-and-fix-loop")` again on the open goals (cap 1), update the lock, and
+repeat. The Stop hook enforces this. The report comes when every goal is `done` or `waiting on
+you`, or when the lock's attempts run out (then "Still needs you" lists each open goal, what
+blocks it, and the `/goal` line).
+
 ---
 
 ## STEP 2.5 — Completion Mandate (on GREEN)
@@ -122,7 +134,7 @@ Read `.noxa/<slug>/verify-report.md` and display:
 ## What the team fixed
 [bullet list from verify-report.md — each F-id, location, what was wrong, fix applied]
 
-## Still needs you (ESCALATE only)
+## Still needs you (ESCALATE, or the goal lock ran out)
 [remaining P0/P1 with file:line + suggested fix + what was tried each round]
 [To let Claude keep fixing until it is done: the ready `/goal` line from the `goal-and-loop`
  skill, in a fenced block, for the user to paste. Never start it yourself.]

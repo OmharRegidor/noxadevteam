@@ -49,6 +49,10 @@ no screens), the build lock starts: STEPS 3 to 5 never call `AskUserQuestion`, a
 the user reads is the final report. Franco checks each of the user's goals on video
 (`goal-check`) so the result matches what was asked.
 
+**Goal lock.** When the build lock starts, write `.noxa/<slug>/goal-lock.json` with the Write
+tool (`goal-and-loop`, "Goal lock"): one entry per goal in `goals.md`, each `not done`,
+`maxAttempts` 5. While any goal is `not done`, the plugin's Stop hook does not let the run end.
+
 ---
 
 ## STEP 0 — Initialize
@@ -68,7 +72,7 @@ the user reads is the final report. Franco checks each of the user's goals on vi
 1. Create directories:
    - `mkdir -p .noxa/<slug>/inputs`
    - `mkdir -p .noxa/<slug>/artifacts`
-   - Make sure the project's `.gitignore` ignores run artifacts. If it has no `.noxa/*/artifacts/` line,
+   - Make sure the project's `.gitignore` ignores run artifacts. If it has no `.noxa/*/artifacts/` line (and no `.noxa/*/goal-lock.json` line),
      append one (create the file if needed). Recordings and screenshots must never be committed.
      Add a `.playwright-mcp/` line too, the browser tool's own output folder, plus `graphify-out/`
      (the code graph) and `strix_runs/` (attack-test runs).
@@ -632,6 +636,13 @@ security issue the team could not fix the safe way in 3 rounds; the loop never p
 final report asks) and **KILLED** (the approach is unsafe by design → the loop halted for a
 re-plan, no fix attempted).
 
+**Goal lock after the loop.** Copy Franco's goal table into `.noxa/<slug>/goal-lock.json`
+(`done`, `not done` or `waiting on you`). If a goal is still `not done`, do not write the final
+report: run `Skill("verify-and-fix-loop")` again on the open goals (cap 1), update the lock, and
+repeat. The Stop hook enforces this. The report comes when every goal is `done` or `waiting on
+you`, or when the lock's attempts run out (then "Still needs you" lists each open goal, what
+blocks it, and the `/goal` line).
+
 ---
 
 **Claude Security inside the build.** When the user's original request (`$ARGUMENTS`) accepts
@@ -695,7 +706,7 @@ G1 <goal>: done | not done | waiting on you (<what to add>). <what the video sho
 ## What the team auto-fixed
 [from verify-report.md "What was fixed" — each F-id, location, what was wrong, fix applied]
 
-## Still needs you (ESCALATE only)
+## Still needs you (ESCALATE, or the goal lock ran out)
 [remaining P0/P1 with file:line + suggested fix + what was tried each round]
 [To let Claude keep fixing until it is done: the ready `/goal` line from the `goal-and-loop`
  skill, in a fenced block, for the user to paste. Never start it yourself.]

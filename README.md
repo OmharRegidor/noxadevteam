@@ -255,7 +255,7 @@ skills/
   impeccable/            # Paul Bakaus's anti-slop design skill: craft floor, critique, audit, AI-tell detector (Apache 2.0, see NOTICE.md)
   grill-me/              # Bryl asks rounds of questions until the feature is clear → brief.md
   plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
-  goal-and-loop/         # When to use /goal (Bryl writes the line) and /loop (Gab watches deploys/CI)
+  goal-and-loop/         # Goal lock (agents keep going until every goal is done), /goal and /loop
   unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames
