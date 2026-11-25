@@ -3,6 +3,17 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.40.0] - 2026-11-25
+
+### Added
+- **`/ship` and `/steward` in the team.** Claude Code's new built-in commands that commit, push,
+  open a pull request, review it, fix the real problems and watch it until you merge (`/steward`
+  only watches). Only you can start them, so the team hands you the line: every GREEN run of
+  `/noxa-build`, `/noxa-extend` and `/noxa-verify` ends with `/ship high` (T2, T3) or
+  `/ship medium` (T0, T1), and Gab offers `/steward` instead of a `/loop` to watch an open pull
+  request. Written into `goal-and-loop`, with what it needs (GitHub CLI, auto mode) and the files
+  to move out first.
+
 ## [1.39.0] - 2026-11-18
 
 ### Added

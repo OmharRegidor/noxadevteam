@@ -147,7 +147,7 @@ Read `.noxa/<slug>/verify-report.md` and display:
 | Complete | OK/WARN/FAIL | |
 
 ## Suggested next step
-- GREEN:    review the diff, then commit
+- GREEN:    review the diff, then type `/ship` to send it (the ready line from `goal-and-loop`, "`/ship` and `/steward`")
 - VETOED:   resolve the security veto (fix / override with rationale / cancel), then re-run /noxa-verify
 - KILLED:   approach rejected as unsafe — revise the approach (see verify-report.md), then re-run
 - ESCALATE: address the remaining items (or re-run /noxa-verify after manual changes)

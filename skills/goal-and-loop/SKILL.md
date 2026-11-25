@@ -1,11 +1,11 @@
 ---
 name: goal-and-loop
-description: This skill should be used when work needs to keep going without the user prompting each step, or needs something slow watched over time. It covers the team's goal lock and Claude Code's two built-in commands. The goal lock (hooks/goal-lock.cjs, a Stop hook like /goal) keeps a run or a solo agent working until every goal in .noxa/<slug>/goal-lock.json is done, then makes it show the user the result; every pipeline starts it at the build lock. /goal keeps Claude working until a checkable finish line is true; only the user can start it, so Bryl writes the exact line to paste. /loop repeats a check on a timer or at a self-chosen pace; Gab proposes it for deploys, CI runs, migrations and DNS, and the main session starts it after the user agrees. Triggers on a verify loop that ends ESCALATE, 'keep going until', 'until all tests pass', 'don't stop until', 'watch the deploy', 'check the CI', 'poll', 'wait for the migration', 'tell me when it's live'.
+description: This skill should be used when work needs to keep going without the user prompting each step, or needs something slow watched over time. It covers the team's goal lock and Claude Code's built-in /goal, /loop, /ship and /steward commands. The goal lock (hooks/goal-lock.cjs, a Stop hook like /goal) keeps a run or a solo agent working until every goal in .noxa/<slug>/goal-lock.json is done, then makes it show the user the result; every pipeline starts it at the build lock. /goal keeps Claude working until a checkable finish line is true; only the user can start it, so Bryl writes the exact line to paste. /loop repeats a check on a timer or at a self-chosen pace; Gab proposes it for deploys, CI runs, migrations and DNS, and the main session starts it after the user agrees. /ship (commit, push, open a pull request, review, fix, watch until merged) and /steward (watch an open pull request) are user-only too, so a GREEN run ends with the exact /ship line to type. Triggers on a verify loop that ends ESCALATE, 'keep going until', 'until all tests pass', 'don't stop until', 'watch the deploy', 'check the CI', 'poll', 'wait for the migration', 'tell me when it's live', 'ship it', 'open a PR', '/ship', '/steward', 'watch my PR'.
 ---
 
 # Goal and Loop
 
-The team's goal lock, two built-in Claude Code commands, and when the team uses each. Every word the user reads
+The team's goal lock, four built-in Claude Code commands (`/goal`, `/loop`, `/ship`, `/steward`), and when the team uses each. Every word the user reads
 follows `plain-language-brief`.
 
 | | `/goal <finish line>` | `/loop [interval] <task>` |
@@ -127,7 +127,41 @@ On a no, give the user the same line to run later.
 **Always stop it.** When the stop condition is met, end the loop (the self-paced loop ends
 itself; a timed loop is deleted). Never leave a loop running after its job is done.
 
-## Rules for both
+## `/ship` and `/steward`: send the work as a pull request
+
+Built-in Claude Code commands (v2.1.330 or later). **Only the user can start them**, by typing
+them; no agent, skill or pipeline can. So the team tells the user when, and gives the exact line.
+
+| | `/ship [effort] [PR] [+bot]` | `/steward [PR]` |
+|---|---|---|
+| What it does | Commits the work, pushes the branch, opens a pull request, runs `/code-review` (default `high`), fixes the real problems, then watches the pull request: failed checks, merge conflicts, reviewer and bot comments | Only the watch, on an open pull request, with no new review |
+| Merges? | Never. The user merges | Never |
+| Stop it | `/ship stop`; `/tasks` shows a running watch | the same |
+
+Docs: https://code.claude.com/docs/en/ship-command.md
+
+**When the team offers it:**
+- **A run ends GREEN** (`/noxa-build`, `/noxa-extend`, `/noxa-verify`, after the Completion
+  Mandate and the final security scan). The pipelines never commit, so `/ship` is the "send it"
+  step. The final report ends with the line in a fenced block: `/ship high` for T2 and T3,
+  `/ship medium` for T0 and T1. Add `+<bot>` when the repository has a review or lint bot the
+  user named.
+- **A pull request is already open** and must be watched until it is merged: Gab offers
+  `/steward` instead of a `/loop` on the pull request.
+- Never on `VETOED`, `KILLED`, `BLOCKED`, or while a goal lock still holds: there is nothing safe
+  to send yet.
+
+**What the user needs** (say it in one line when it is missing): GitHub, the GitHub CLI signed in
+(`gh auth login`), git 2.38 or later, and **auto mode** for the watch. In bypass-permissions mode
+the watch does not start, and in plan mode `/ship` does nothing. Every step counts against the
+user's usage. Not in cloud or background sessions.
+
+**Do not** say it is running, and do not commit, push or open the pull request yourself to "help"
+it: `/ship` does that, under the user's eyes, with `Esc to cancel` before the commit and the push.
+`/ship` commits all uncommitted work, so before offering it, list any file in the working tree that
+must stay out of git (handoff notes, private PDFs, secret files) so the user can move it first.
+
+## Rules for all of them
 
 - Only from the main session. Inside a pipeline, the orchestrator shows the proposal. The goal
   lock also works only in the main session: a subagent never writes `goal-lock.json`.
