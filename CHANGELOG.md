@@ -3,6 +3,24 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.41.0] - 2026-11-26
+
+### Added
+- **`section-playbook` skill: no house style, best practice per section.** On every product with
+  screens the team writes the goal first (who, the one job, the feeling in your words), then
+  applies the best practice for each section the product needs: navigation, first screen, proof,
+  features, pricing, forms and checkout, onboarding, dashboards, lists and search, detail pages,
+  empty/loading/error states, settings, AI screens, footer, phone navigation, colour, motion and
+  speed, each pointing to the skill that holds it. Ten finish checks run on every build with
+  screens (readable text, 44px labelled phone targets, no overlaps, total reduced motion, designed
+  focus, right-sized media, no empty first screen, every state, own look, the goal reachable on a
+  phone). Gemini plans the sections, Jazelei builds them, Franco checks them.
+- **`quiet-premium` skill: one style recipe, used only when it fits.** The calm premium recipe
+  studied from a top engineer-designer's portfolio and six product sites (restraint, one signature
+  detail that means something, show-don't-tell clips, colour as the link signal, the CV as a
+  table, object hero, motion tokens) with three extra checks (300 KB script budget, case studies
+  with proof, one calm signature).
+
 ## [1.40.0] - 2026-11-25
 
 ### Added

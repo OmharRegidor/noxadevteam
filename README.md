@@ -253,6 +253,8 @@ skills/
   video-capture/         # Record motion on video → frames an AI can read + declared CSS timings (Python + FFmpeg)
   ui-craft/              # UI craft standard: taste-skill + Vercel Web Interface Guidelines + DESIGN.md brands + 21st MCP + impeccable
   impeccable/            # Paul Bakaus's anti-slop design skill: craft floor, critique, audit, AI-tell detector (Apache 2.0, see NOTICE.md)
+  section-playbook/      # No house style: goal first, best practice per section, 10 finish checks on every build
+  quiet-premium/         # One style recipe: calm premium portfolios and small product sites (used only when it fits)
   grill-me/              # Bryl asks rounds of questions until the feature is clear → brief.md
   plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
   goal-and-loop/         # Goal lock (agents keep going until every goal is done), /goal, /loop, /ship and /steward

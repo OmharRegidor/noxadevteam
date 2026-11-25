@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.40.0",
+  "pluginVersion": "1.41.0",
   "agents": [
     {
       "id": "android",
@@ -99,6 +99,7 @@
         "playwright-e2e",
         "review-animations",
         "search-visibility",
+        "section-playbook",
         "test-strategy",
         "unit-tests",
         "verify-and-fix-loop",
@@ -144,8 +145,10 @@
         "information-architecture",
         "plan-page",
         "prototype",
+        "quiet-premium",
         "responsive-layout-and-sizing",
         "scroll-world-storytelling",
+        "section-playbook",
         "ui-craft",
         "ui-ux-psychology",
         "ux-writing",
@@ -174,6 +177,7 @@
         "main-thread-performance",
         "mobile-native",
         "pick-ui-library",
+        "quiet-premium",
         "react-best-practices",
         "react-performance",
         "rendering-strategy",
@@ -181,6 +185,7 @@
         "scroll-world-storytelling",
         "search-visibility",
         "secret-safety",
+        "section-playbook",
         "ui-craft",
         "ui-ux-psychology",
         "verify-and-fix-loop",
@@ -695,6 +700,12 @@
       "group": "agent"
     },
     {
+      "name": "quiet-premium",
+      "description": "This skill should be used only when the user's goal and feeling call for it - a portfolio, personal site, small product page or studio site that must feel premium, calm and hand-made. It is one style recipe, not a house standard (section-playbook decides what each product needs). It is the \"quiet premium\" recipe studied from a top engineer-designer's portfolio and product sites (Nov 2026) - restraint everywhere, one signature motion detail, show-don't-tell experiments, colour as the link signal, a CV set as a table, an object hero with a two-line headline - plus the extra checks for this style (small script budget, case studies with proof, one calm signature detail). Gemini designs to it, Jazelei builds to it, Franco checks it. Triggers on 'premium', 'feels expensive', 'like a top designer's portfolio', 'portfolio', 'personal site', 'minimal but alive', 'quiet', 'restraint', 'signature detail', 'make it feel hand-made', 'case study page'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
       "name": "react-best-practices",
       "description": "React 19 patterns and anti-patterns to enforce, including Actions, useActionState, useOptimistic, use, useEffectEvent and Activity, and the React Compiler. Use when planning a React feature or before writing/modifying any JSX/TSX component.",
       "vendored": false,
@@ -751,6 +762,12 @@
     {
       "name": "secret-safety",
       "description": "This skill should be used whenever the team builds, reviews or verifies code that uses API keys, tokens or other secrets, and before every launch, so no secret reaches the browser or git. Custodio checks it, Omhar builds the server side (backend proxy, server-only env vars), Jazelei keeps secrets out of frontend code. Triggers on 'API key', 'secret', 'token', 'env var', '.env', 'NEXT_PUBLIC', 'VITE_', 'leaked key', 'expose', 'third-party API', 'OpenAI from the browser', 'localStorage token'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "section-playbook",
+      "description": "This skill should be used on every build, redesign or review of anything with screens (website, web app, dashboard, mobile app, software UI). There is no house style: the team first reads what the user wants to achieve, then applies the best practice for each section of that particular product - navigation, first screen, proof, features, pricing, forms and checkout, onboarding, dashboards, lists and search, detail and case-study pages, empty/loading/error states, settings, AI screens, footer and contact, phone navigation, motion - pointing to the skill that holds each practice. Ends with finish checks every screen must pass. Gemini plans the sections, Jazelei builds them, Franco checks them. Triggers on 'best practice', 'every section', 'what should this page have', 'make it great', 'section by section', 'landing page', 'app screens', 'review my UI'.",
       "vendored": false,
       "group": "agent"
     },
