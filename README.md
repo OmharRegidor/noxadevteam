@@ -78,8 +78,9 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 3. **Plan checkpoint**: the page opens in your browser (and as a private claude.ai link when available); you approve, revise, or cancel.
 4. **Fonts and colours** *(features with screens)*: while Bryl plans, Gemini researches the look. He reads the real fonts and colours of 5 to 8 leading sites in your category, searches the full Google Fonts and Fontshare catalogs, checks every palette for contrast and colour blindness with a script, and scores everything on one rubric. You get a page with **at least 3 ranked font pairs and 3 ranked palettes**, shown in the real fonts with a live preview, and you pick. Your pick (`look.md`) is used exactly by the mockup and the build. (`font-and-palette`)
    **Mockup** *(features with screens)*: Gemini mocks up the main screens, desktop and phone, in your project's real look, and you approve how it looks **before any code is written**. Jazelei builds to it, and the final visual review compares the real screens against it. (`huashu-design`, `ui-craft`)
-5. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files). Then Franco writes unit tests for the new logic (`unit-tests`).
-6. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
+5. **Tests first (TDD)** — before any app code, Franco writes the plan's `## Tests first` lines as failing tests (`test-first`), for frontend and backend logic.
+6. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files). They make Franco's failing tests pass, then tidy the code with the tests green. Then Franco confirms every test passes and adds tests for any logic not yet covered (`unit-tests`).
+7. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
 
@@ -258,6 +259,7 @@ skills/
   grill-me/              # Bryl asks rounds of questions until the feature is clear → brief.md
   plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
   goal-and-loop/         # Goal lock (agents keep going until every goal is done), /goal, /loop, /ship and /steward
+  test-first/            # TDD: Franco writes failing tests before any code; builders make them pass
   unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames

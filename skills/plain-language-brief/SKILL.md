@@ -41,7 +41,7 @@ Reading ease is the goal. A short report that hides the fix has failed.
 
 | Kind | Real examples from this repo |
 |---|---|
-| Headings in `plan.md` | `## Scope & Non-goals`, `## ERD (Mermaid)`, `## User Flow (Mermaid)`, `## Component breakdown (Jazelei's deliverables)`, `## Backend breakdown (Omhar's deliverables)`, `## File-by-file task list (ordered)`, `## Test scenarios (Franco's Phase 4 input)`, `## Risks & scope-creep watch`, `## Per-agent contracts` |
+| Headings in `plan.md` | `## Scope & Non-goals`, `## ERD (Mermaid)`, `## User Flow (Mermaid)`, `## Component breakdown (Jazelei's deliverables)`, `## Backend breakdown (Omhar's deliverables)`, `## File-by-file task list (ordered)`, `## Test scenarios (Franco's Phase 4 input)`, `## Tests first`, `## Risks & scope-creep watch`, `## Per-agent contracts` |
 | Headings in `codebase-map.md` | `## Stack`, `## Existing schemas (DO NOT recreate)`, `## Existing patterns (FOLLOW these)`, `## Reusable components (USE these, don't rebuild)`, `## Design tokens (USE these — no hardcoded values)`, `## Critical existing flows (regression-test these)`, `## Protected files (DO NOT modify without permission)`, `## Open questions for the human` |
 | Bold field labels inside those files | `**Name:**`, `**File path:**`, `**Props sketch:**`, `**Design reference anchor:**`, `**Preliminary verdict:**`, `**Path:**`, `**Request shape:**`, `**Response shape:**`, `**Data model touch points:**` |
 | Parsed token sets | `REUSE`, `EXTEND`, `NEW` (read by name at `noxa-extend.md:193`) |

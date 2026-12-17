@@ -36,8 +36,9 @@ Mapping:
 - STEP 4.3 Fonts and colours (Gemini, Mode F, researched in parallel with STEP 3), only for a new look; the user picks from at least 3 ranked font pairs and 3 palettes → look.md
 - STEP 4.5 Gate #3: Mockup (Gemini, Mode E), screens only; the user approves the look before any code
 - ---- **Build lock** (`hands-off-build`): from here to the final report, nobody asks the user anything ----
-- STEP 5 → **PHASE 2 / Wave 1** Execute (Jazelei + Omhar, strict reuse)
-- STEP 5.2 Unit tests (`unit-tests`, Franco) — T1+; tests for the new logic before the gate
+- STEP 4.9 Tests first (`test-first`, Franco) — T1+; TDD: failing tests for every planned behaviour, written before any app code
+- STEP 5 → **PHASE 2 / Wave 1** Execute (Jazelei + Omhar, strict reuse); builders make the failing tests pass
+- STEP 5.2 Unit tests (`unit-tests` + `test-first` section 5, Franco) — T1+; every test-first test green, plus tests for logic no test covered, before the gate
 - STEP 5.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
 - STEP 6 → **PHASE 3 / Wave 2** Verify & Fix loop (with regression sweep)
 - STEP 6.5 → **Completion Mandate** (`completion-mandate`: simplify·code-review·reuse·dead-code·re-gate·Diwa-learning; BLOCKING; T1+; GREEN only)
@@ -64,7 +65,7 @@ tool (`goal-and-loop`, "Goal lock"): one entry per goal in `goals.md`, each `not
    - Otherwise do not ask: typing the slug is the yes. Say "Building from the plan approved on
      <date>." Use that folder as `<slug>` and read its `inputs/brief.md`, `inputs/triage.md`,
      `codebase-map.md`, `plan.md` and `goals.md`. If `approved.md` has a `Mockup approved` or
-     `Mockup: none` line, start the build lock and go straight to STEP 5. Otherwise, with no
+     `Mockup: none` line, start the build lock and go straight to STEP 4.9. Otherwise, with no
      `Look chosen` or `Look:` line, go to STEP 4.3; else go to STEP 4.5.
 0b. **Build from a saved review.** If the first word of `$ARGUMENTS` is a folder under `.noxa/`
    that holds `inputs/review.md` and no `approved.md` (a `/noxadevteam` review saved it), do not
@@ -342,7 +343,7 @@ Display to the user:
 Ask via `AskUserQuestion`:
 - Question: "Approve plan and proceed with execution?"
 - Options:
-  - **Approve** — continue to STEP 4.3 (fonts and colours), or STEP 5 when there are no screens
+  - **Approve** — continue to STEP 4.3 (fonts and colours), or STEP 4.9 when there are no screens
   - **Revise** — describe what to change; re-spawn Bryl with revision notes
   - **Cancel** — halt; .noxa/<slug>/ preserved
 
@@ -387,7 +388,7 @@ plan has screens and Gemini's research ran (a new look was asked for, or the app
 
 The user sees the screens before any code is written. **Gate:** run only if the approved plan's
 "Component breakdown" has tasks. With no screens to build, append `Mockup: none (no screens)` to
-`approved.md` and go to STEP 5.
+`approved.md` and go to STEP 4.9.
 
 1. **Dispatch Gemini:**
 ~~~
@@ -434,7 +435,33 @@ If **Cancel**: same as Gate #2.
 
 If **Approve**: append `Mockup approved: <date>` to `.noxa/<slug>/approved.md`. Start the build
 lock: say "Building now. I won't ask you anything until it's done. You'll get the result and a
-list of the calls we made." Continue to STEP 5. (With no screens, say it when the plan is approved.)
+list of the calls we made." Continue to STEP 4.9. (With no screens, say it when the plan is approved.)
+
+---
+
+## STEP 4.9 — Tests first (Franco, TDD, T1+)
+
+The first step of the build lock, before any app code. **Skip on T0**, when the plan's
+`## Tests first` says `N/A`, or when there is no test runner and the plan did not approve one
+(one `DECIDED` line in `calls-made.md`; STEP 5.2 then writes tests after the build).
+
+~~~
+Agent({
+  description: "Franco tests first for <slug>",
+  model: "opus",
+  prompt: "<read commands/agents/franco.md and follow it>
+
+           Invoke Skill('test-first') and run its section 3 (red). Plan: .noxa/<slug>/plan.md
+           (its '## Tests first' lines, the contracts' Types & signatures, Test scenarios).
+           Goals: .noxa/<slug>/goals.md. Write one failing test per T line, run the suite, make
+           sure each new test fails for the right reason and every old test still passes. Do
+           not write or change app code. Write .noxa/<slug>/tests-first.md. Build lock: never
+           ask the user; list each call as DECIDED. Return the tests-first table."
+})
+~~~
+
+Add Franco's `DECIDED` lines to `calls-made.md`. Then continue to STEP 5, giving each
+builder `tests-first.md` and the test files it owns.
 
 ---
 
@@ -487,6 +514,11 @@ Agent({
            Public website: also follow Skill('search-visibility') sections 1, 2 and 4, and the
            plan's 'Search visibility' section, on every public page.
 
+           Tests first: .noxa/<slug>/tests-first.md (read it IF it exists). Follow
+           Skill('test-first') section 4: make your failing tests pass one at a time with the
+           smallest code, run the whole suite each time, then refactor with it green. Never
+           edit, skip or delete a test; a test you think is wrong is a TEST DISPUTE line in
+           your report. Report each T line you own as green or still red.
            Build lock: follow Skill('hands-off-build') section 2. Never ask the user; decide in
            its order and list each call as DECIDED. A missing key: build behind a named placeholder.
            Goals: .noxa/<slug>/goals.md (Franco checks each on video after you; build so each
@@ -527,6 +559,11 @@ Agent({
            Public website: also build the server side of Skill('search-visibility'): status
            codes, redirects, sitemap.xml, robots.txt, and the IndexNow ping.
 
+           Tests first: .noxa/<slug>/tests-first.md (read it IF it exists). Follow
+           Skill('test-first') section 4: make your failing tests pass one at a time with the
+           smallest code, run the whole suite each time, then refactor with it green. Never
+           edit, skip or delete a test; a test you think is wrong is a TEST DISPUTE line in
+           your report. Report each T line you own as green or still red.
            Build lock: follow Skill('hands-off-build') section 2. Never ask the user; decide in
            its order and list each call as DECIDED. A missing key: build behind a named placeholder.
            Goals: .noxa/<slug>/goals.md (each goal must work end to end through your server code).
@@ -571,8 +608,11 @@ Agent({
   model: "opus",
   prompt: "<read commands/agents/franco.md and follow it>
 
-           Invoke Skill('unit-tests') and write unit tests for the new or changed logic in
-           this run's files (git diff --stat HEAD). Plan: .noxa/<slug>/plan.md (its Test
+           If .noxa/<slug>/tests-first.md exists, first follow Skill('test-first') section 5:
+           run the suite, every T line must be green, settle each TEST DISPUTE, and list any T
+           line still red as a P1 for its owner. Then invoke Skill('unit-tests') and write unit
+           tests for the new or changed logic in this run's files (git diff --stat HEAD) that
+           no T line covers. Plan: .noxa/<slug>/plan.md (its Test
            scenarios, including the Unit line). Use the project's runner; if it has none and
            the plan did not approve one, follow Skill('unit-tests') section 1 (DECIDED, never
            ask). Do not change app code: a test that shows a real bug is a finding for its
@@ -716,6 +756,7 @@ G1 <goal>: done | not done | waiting on you (<what to add>). <what the video sho
 ## What was built (new)
 - New files: <count>  ·  Lines: +<add>/-<del>
 - Frontend: <component count>  ·  Backend: <route/handler count>
+- Tests first: <n> written before the code, <n> green · <n> added after · disputes: <n>  (or: skipped, <why>)
 
 ## What the team auto-fixed
 [from verify-report.md "What was fixed" — each F-id, location, what was wrong, fix applied]

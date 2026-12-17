@@ -3,6 +3,28 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.42.0] - 2026-12-17
+
+### Added
+- **`test-first` skill: test-driven development (TDD) before any code.** Every `/noxa-build`
+  (STEP 2.9) and `/noxa-extend` (STEP 4.9) with logic now starts the build lock with Franco
+  writing the plan's `## Tests first` lines as failing tests, each checked to fail for the right
+  reason. Omhar and Jazelei then make them pass one at a time with the smallest code, run the whole
+  suite each time, and tidy the code with the tests green (red, green, refactor). Builders never
+  edit, skip or delete a test; a test they think is wrong is a `TEST DISPUTE` that Franco settles
+  after the build. Covers frontend and backend logic; looks, layout and motion stay with
+  screenshots and video. Skipped on T0, with no logic, or with no approved test runner.
+
+### Changed
+- Bryl's plan has a `## Tests first` section (runner plus one line per behaviour), shown on the
+  plan page and approved with the plan, so nothing is asked during the build.
+- `contract-authoring`: Franco owns the test files; each builder's DONE-WHEN starts with its
+  tests passing.
+- STEP 3.2 / 5.2 (`unit-tests`): confirms every test-first test is green, settles disputes, then
+  adds tests for logic no test covered. The final report shows the Tests first count.
+- Franco, Jazelei and Omhar carry a "Tests first" rule; solo Jazelei writes a failing test before
+  changing logic.
+
 ## [1.41.0] - 2026-11-26
 
 ### Added

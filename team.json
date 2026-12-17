@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.41.0",
+  "pluginVersion": "1.42.0",
   "agents": [
     {
       "id": "android",
@@ -100,6 +100,7 @@
         "review-animations",
         "search-visibility",
         "section-playbook",
+        "test-first",
         "test-strategy",
         "unit-tests",
         "verify-and-fix-loop",
@@ -186,6 +187,7 @@
         "search-visibility",
         "secret-safety",
         "section-playbook",
+        "test-first",
         "ui-craft",
         "ui-ux-psychology",
         "verify-and-fix-loop",
@@ -227,6 +229,7 @@
         "search-visibility",
         "secret-safety",
         "supply-chain-security",
+        "test-first",
         "verify-and-fix-loop"
       ]
     },
@@ -806,6 +809,12 @@
       "description": "This skill should be used by every agent before using a library, framework, API, SDK, design system or tool version that is new to the project or new since the agent's training - so the team always works from current documentation and never experiments inside a client project. Look up the exact version with Context7 (and the web for release notes), check it is maintained and fits the stack, build a small test outside the project, record what was learned, and add it to the project only with plan approval. Also covers keeping skill files current through a reviewed monthly refresh. Triggers on 'new library', 'new framework', 'new version', 'upgrade to', 'latest version', 'is this still current', 'try this tool', 'should we use', 'migrate to', 'breaking changes', 'release notes', 'Context7', 'up to date docs', 'outdated'.",
       "vendored": false,
       "group": "everyone"
+    },
+    {
+      "name": "test-first",
+      "description": "This skill should be used to run test-driven development (TDD) on every build that has logic. Before any app code is written, Franco turns the approved plan into unit tests that fail (red); then Omhar and Jazelei write only the code that makes them pass (green) and tidy it with the tests still passing (refactor). Runs in /noxa-build STEP 2.9 and /noxa-extend STEP 4.9, right after the build lock starts and before the build; solo /jazelei and /franco fixes follow the same red-green order. Covers frontend and backend logic (calculations, validation, data handling, API handlers, hooks, state, what happens on a click); never looks, layout or animation. Triggers on 'TDD', 'test first', 'test-driven', 'red green refactor', 'write the tests before the code', 'failing test first'.",
+      "vendored": false,
+      "group": "agent"
     },
     {
       "name": "test-strategy",

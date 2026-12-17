@@ -11,7 +11,8 @@ Owner: **Franco**. Every word the user reads follows `plain-language-brief`.
 
 | Moment | What to test |
 |---|---|
-| After the build (`/noxa-build` STEP 3.2, `/noxa-extend` STEP 5.2) | The new or changed logic in this run's files |
+| Before the build (`/noxa-build` STEP 2.9, `/noxa-extend` STEP 4.9) | TDD: the plan's `## Tests first` lines as failing tests, before any app code (`test-first`) |
+| After the build (`/noxa-build` STEP 3.2, `/noxa-extend` STEP 5.2) | Every test-first test green, then the new or changed logic no test covers yet |
 | After `/franco` fixes a bug | One test that fails on the old code and passes on the fix |
 | The user asks | What they name, or the riskiest untested logic first |
 

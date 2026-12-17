@@ -234,6 +234,12 @@ Backend standard skills that apply: `backend-structure`, `api-design-standard`, 
 - AI features (`ai-feature-evals`): <golden set size and pass mark, or "N/A">
 - Unit: <the logic Franco unit-tests, or "N/A">. If the project has no test runner, write "adds Vitest (new dependency)" so the user approves it at the checkpoint
 
+## Tests first
+(`test-first` section 2: TDD. Franco writes these as failing tests before any app code; the builders make them pass. "N/A" only when the plan has no logic: copy, styles or layout.)
+- Runner: <Vitest | Jest | node:test | "adds Vitest (new dependency)">
+- T1 <behaviour in one sentence> · owner: omhar | jazelei · file: <test path>
+- T2 ...
+
 ## Search visibility (public sites only, else "N/A: behind a login")
 - Pages and target searches: <page>: <the search or question it should win>
 - Business details: <name, address, phone, area>, identical everywhere

@@ -22,6 +22,10 @@ definition of done.
 3. **Verify disjointness:** the union of `Owns` globs across contracts must not overlap. If they do,
    reassign until disjoint. This is a hard requirement — never finish with overlapping ownership.
 4. Write one contract per builder into a `## Per-agent contracts` section of `plan.md`.
+5. **Tests first (TDD, `test-first`).** When `plan.md` has a `## Tests first` section that is not
+   `N/A`, add a contract for Franco that owns every test file it names. Each builder's DONE-WHEN
+   starts with "every Tests first line it owns passes", and its DO-NOT includes "never edit, skip
+   or delete a test file". Test files stay disjoint from the builders' `Owns` sets.
 
 ## Contract format (one per builder)
 ~~~

@@ -44,7 +44,7 @@ Read all that exist: `.noxa/<slug>/plan.md` (the source of truth), `goals.md`, `
 | Risks | The biggest risks and what the plan already does | at most 3, 1 line each |
 | What saying yes costs | Time as a range, and what becomes hard to undo | 2 lines |
 | How it grows | From plan.md "Growth stage": the size now, what we are not building yet and why, when to grow, the monthly cost range, what the user does | 5 short lines; delete the box when plan.md says N/A |
-| How we'll know it's done | Every goal from `goals.md`, in the user's words, with what must be on screen; plus the count of other tests | 1 line per goal |
+| How we'll know it's done | Every goal from `goals.md`, in the user's words, with what must be on screen; plus the count of tests written first, before any code (`## Tests first`), and of other tests | 1 line per goal |
 | Before we start | The keys the user adds (from plan.md "Keys and accounts") and the small calls the team makes without asking (from "Calls we'll make without asking") | 1 line each |
 
    Whole page: at most 520 words of prose.
