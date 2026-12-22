@@ -45,6 +45,18 @@ the user can answer without searching, every option a full phrase) and its banne
    assumed answer counts as settled: later steps do not ask it again.
 8. **A small, clear request skips the rounds.** If nothing is open, go straight to the summary.
 
+## In your own words (before the first question)
+
+Before round 1, say back in at most 3 short lines what you think the user wants and the problem
+behind it, then ask your first questions in the same message:
+
+```
+In your own words: you want <goal>, because <problem>. The smallest version that does that is <one line>.
+```
+
+A wrong guess is caught before any question is spent on it. (Idea from Lauren Tan's pstack,
+`in-your-own-words`.)
+
 ## Where to start
 
 Common first branches for a new feature or system. Skip any the request settles or that do
@@ -161,6 +173,7 @@ When no question is left open, show this, in plain words, at most 170 words:
 
 ```
 Here's what I understood
+- Problem: <what is wrong or missing today, in the user's words>
 - Building: <1 sentence>
 - For: <who>, so they can <goal>
 - Main steps: <3 to 6 short steps>

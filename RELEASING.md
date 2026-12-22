@@ -40,5 +40,5 @@ distributed straight from the GitHub repo via the Claude Code marketplace.
 - a command pins an unknown model id, or omits `description` / `allowed-tools`
 - an `@agents/*.md` or `Skill("…")` reference points at a file that doesn't exist
 - a read-only review command can `Edit`/`Write`
-- a stale model string (e.g. "Opus 4.7") survived a bump
+- a stale model string (any numbered Opus, or Sonnet) got into a command, persona or skill
 - `plugin.json` / `marketplace.json` is malformed or the version isn't semver

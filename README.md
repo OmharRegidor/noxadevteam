@@ -74,12 +74,12 @@ Three commands cover the workflow. Two of them **fix** bugs; one is a read-only 
 
 0. **UX Discovery** *(UI-facing features only)* — Gemini asks **who the target user is** (a hard gate), then writes `.noxa/<slug>/inputs/ux-directive.md` (target user + simplest journey + acceptance criteria) that Bryl plans around and Jazelei builds to. Backend-only features skip this step.
 1. **Pressure-test** *(non-trivial features)* — before investing in a full plan, a 4-lens panel (Omhar feasibility · Custodio security · Manny scope · Gemini UX) votes **GO / CAUTION / STOP** on the proposed approach. STOP pauses for you; CAUTION constraints become mandatory plan requirements. See `predict-pressure-test`.
-2. **Plan** — Bryl (Opus 4.8) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists. Then Bryl turns it into **a web page for you**: the same plan in plain words, with flow diagrams, who does what, the risks, and what saying yes costs. (`plan-page`)
+2. **Plan** — Bryl (latest Opus) writes `.noxa/<slug>/plan.md` with scope, ERD (Mermaid), user flow, component spec, file-by-file tasks, and test scenarios. Bryl starts from the durable project map (`noxa-memory`) so it plans around what already exists. Then Bryl turns it into **a web page for you**: the same plan in plain words, with flow diagrams, who does what, the risks, and what saying yes costs. (`plan-page`)
 3. **Plan checkpoint**: the page opens in your browser (and as a private claude.ai link when available); you approve, revise, or cancel.
 4. **Fonts and colours** *(features with screens)*: while Bryl plans, Gemini researches the look. He reads the real fonts and colours of 5 to 8 leading sites in your category, searches the full Google Fonts and Fontshare catalogs, checks every palette for contrast and colour blindness with a script, and scores everything on one rubric. You get a page with **at least 3 ranked font pairs and 3 ranked palettes**, shown in the real fonts with a live preview, and you pick. Your pick (`look.md`) is used exactly by the mockup and the build. (`font-and-palette`)
    **Mockup** *(features with screens)*: Gemini mocks up the main screens, desktop and phone, in your project's real look, and you approve how it looks **before any code is written**. Jazelei builds to it, and the final visual review compares the real screens against it. (`huashu-design`, `ui-craft`)
 5. **Tests first (TDD)** — before any app code, Franco writes the plan's `## Tests first` lines as failing tests (`test-first`), for frontend and backend logic.
-6. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on Opus 4.8. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files). They make Franco's failing tests pass, then tidy the code with the tests green. Then Franco confirms every test passes and adds tests for any logic not yet covered (`unit-tests`).
+6. **Execute** — Jazelei (frontend) + Omhar (backend) run in parallel on the latest Opus. Each invokes `code-reuse-auditor` before writing (no duplicate code). Jazelei also invokes `frontend-design` and `react-performance` per component (design quality + render-perf decisions). After writing: `dead-code-detector` and `file-size-guard` (no dead code, no >1000-line files). They make Franco's failing tests pass, then tidy the code with the tests green. Then Franco confirms every test passes and adds tests for any logic not yet covered (`unit-tests`).
 7. **Verify & Fix** — the closed loop (max 3 rounds): detect → triage → fix → re-verify. On GREEN, the project map (`noxa-memory`) is refreshed so the next build starts smarter.
 
 That last phase is the difference. Instead of reviewing the diff and halting, the team:
@@ -95,7 +95,7 @@ Artifacts land in `.noxa/<slug>/`. Screenshots, logs, and the working `findings.
 
 > **Runtime gracefully degrades.** If the app can't be started (backend-only, missing env), the loop skips the runtime + visual lanes, runs the rest, and clearly flags that runtime was not verified — it never hard-fails because the app couldn't run.
 
-**Cost shape:** every persona runs on Opus 4.8 (no Sonnet tier), so quality is uniform but cost is higher than a mixed-model setup. The verify-and-fix loop can also run multiple rounds, so cost scales with how many bugs need fixing (clean features finish in one round, buggy ones cost more as they loop).
+**Cost shape:** every persona runs on the latest Opus (no Sonnet tier), so quality is uniform but cost is higher than a mixed-model setup. The verify-and-fix loop can also run multiple rounds, so cost scales with how many bugs need fixing (clean features finish in one round, buggy ones cost more as they loop).
 
 ### Add to an existing codebase (Grill → Map → Plan → Mockup → Execute → Verify & Fix + Regression sweep)
 
@@ -175,7 +175,7 @@ Each solo command runs just that specialist against the target and reports findi
 
 ## How it works
 
-- The team command (`/noxadevteam`) selects relevant agents based on what changed, spawns them in parallel via the Agent tool (all teammates run on Opus 4.8), then Bryl synthesizes a unified review.
+- The team command (`/noxadevteam`) selects relevant agents based on what changed, spawns them in parallel via the Agent tool (all teammates run on the latest Opus), then Bryl synthesizes a unified review.
 - Each specialist has a detailed persona file under `commands/agents/` describing their traits, focus areas, key actions, boundaries, and deliverables.
 - Solo commands (`/jazelei`, `/omhar`, etc.) load the same persona file for a focused one-agent review.
 
@@ -260,6 +260,8 @@ skills/
   plan-page/             # Bryl's plan as a plain-words web page with flow diagrams (template.html)
   goal-and-loop/         # Goal lock (agents keep going until every goal is done), /goal, /loop, /ship and /steward
   test-first/            # TDD: Franco writes failing tests before any code; builders make them pass
+  make-it-impossible/    # a mistake made twice becomes a lint, type or test (from Lauren Tan's pstack)
+  no-useless-comments/   # removes comments that repeat the code; fixes hidden workarounds (from pstack)
   unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames

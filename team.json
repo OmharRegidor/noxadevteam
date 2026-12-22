@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.42.0",
+  "pluginVersion": "1.43.0",
   "agents": [
     {
       "id": "android",
@@ -625,6 +625,12 @@
       "group": "agent"
     },
     {
+      "name": "make-it-impossible",
+      "description": "This skill should be used when the same mistake shows up twice - in a run's findings, in the user's corrections, in reverted commits or in review comments - so the team stops adding more instructions and instead changes the project so the mistake cannot happen again. Fixes it at the highest level that works - code structure, then types, then a lint whose error names the fix, then a test, and written rules last - and proves each new check fails on a real past mistake. Bryl finds the repeated mistakes, Omhar or Jazelei adds the check, Franco proves it fails. Runs in the Completion Mandate and on request. Adapted from Lauren Tan's pstack (`correct`, MIT). Triggers on 'they keep doing', 'same mistake again', 'stop repeating', 'make it impossible', 'turn this into a lint', 'encode this rule', 'why does this keep happening'.",
+      "vendored": true,
+      "group": "unplaced"
+    },
+    {
       "name": "mobile-native",
       "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
       "vendored": true,
@@ -647,6 +653,12 @@
       "description": "Wave 1 quality gate for Noxa's Dev Team. After Build, runs the deterministic gates — fmt · lint · tsc · unit · intg · build · e2e — in order; each present gate is hard-blocking, absent tooling degrades gracefully to n/a. On FAIL, dispatches the owning specialist to fix and re-runs, up to 3 rounds. Gates 8 (security) and 9 (review) are delegated to Wave 2. Returns PASS or BLOCKED. Invoked by /noxa-build, /noxa-extend, /noxa-verify before the Wave 2 verify-and-fix loop.",
       "vendored": false,
       "group": "agent"
+    },
+    {
+      "name": "no-useless-comments",
+      "description": "This skill should be used after code is written and before it is reviewed or shipped, to remove code comments that add nothing - comments that repeat what the code says, narrate the change (\"added X\", \"now uses Y\"), leave dead commented-out code, or hide a workaround - and to fix the real problem a workaround comment points to. Keeps comments that carry a reason the code cannot show, licence headers and real constraints, and offers to turn a \"do not change\" comment into a check. Runs in the Completion Mandate after /simplify, on the run's changed files only. Jazelei and Omhar fix, Franco confirms nothing broke. Adapted from Lauren Tan's pstack (`no-comments`, MIT). Triggers on 'too many comments', 'useless comments', 'clean up comments', 'AI comments', 'remove comments', 'comment slop'.",
+      "vendored": true,
+      "group": "unplaced"
     },
     {
       "name": "noxa-memory",

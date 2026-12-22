@@ -61,24 +61,24 @@ Based on what changed, select ONLY the relevant agents:
 
 Spawn ONLY the relevant teammates simultaneously using the Agent tool.
 
-**Model selection per teammate — every persona runs on Opus 4.8:**
+**Model selection per teammate — every persona runs on the latest Opus:**
 
 | Teammate | Model | Why |
 |---|---|---|
 | Gemini (UI/UX Designer) | **`opus`** | Visual judgment and design taste require Opus-level reasoning |
 | Jazelei (Frontend Engineer) | **`opus`** | UI craft, component composition, and design quality require Opus |
-| Bryl, Manny | **`opus`** | Structured synthesis/PM work on Opus 4.8 |
-| Omhar, Custodio, Franco, Gab, Android | **`opus`** | Structured domain review on Opus 4.8 |
+| Bryl, Manny | **`opus`** | Structured synthesis/PM work on the latest Opus |
+| Omhar, Custodio, Franco, Gab, Android | **`opus`** | Structured domain review on the latest Opus |
 
 For each teammate:
 1. Read their agent file (@agents/<name>.md)
 2. Include those instructions in the agent spawn prompt
 3. Pass the specific files and context to review
 4. **Set the model per the table above** on the Agent tool call (`model: "opus"` — the alias always resolves to the newest Opus the CLI supports)
-5. **Tell each agent to reason at maximum depth (ultrathink)** before answering — exhaustive analysis, edge-case enumeration, and self-critique, matching Opus 4.8's deepest reasoning
+5. **Tell each agent to reason at maximum depth (ultrathink)** before answering — exhaustive analysis, edge-case enumeration, and self-critique, matching the latest Opus's deepest reasoning
 6. **Tell each agent to keep their *written* response under 500 words** — deep reasoning, concise findings only, no filler
 
-Example spawn pattern (every teammate runs on Opus 4.8, reasoning at ultrathink depth):
+Example spawn pattern (every teammate runs on the latest Opus, reasoning at ultrathink depth):
 ```
 Agent({
   description: "Jazelei frontend review",

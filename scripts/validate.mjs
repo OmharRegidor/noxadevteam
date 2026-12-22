@@ -3,7 +3,7 @@
 //
 // Catches the classes of mistake that otherwise ship silently:
 //   - a command frontmatter with a missing/unknown model id
-//   - a stale model reference (e.g. "Opus 4.7" left behind after a bump)
+//   - a stale model reference (a numbered Opus, which goes out of date on every release)
 //   - an @agents/<name>.md link that points at a file that doesn't exist
 //   - a Skill("<name>") call, or a prose "the `<name>` skill", with no
 //     matching skills/<name>/SKILL.md (checked in commands, personas, and skills)
@@ -28,7 +28,6 @@ const warn = (m) => warnings.push(m);
 // explicit pins. Update this list when a new model/alias ships.
 const VALID_MODELS = new Set([
   "opus", // alias — always the newest Opus the CLI knows (preferred)
-  "claude-opus-4-8",
   "claude-haiku-4-5-20251001",
 ]);
 
@@ -49,9 +48,9 @@ const WRITE_ALLOWED = new Set([
   "tech-updates", // drafts skill edits on a new branch from approved dashboard finds (skills/** only)
 ]);
 
-// Stale strings that should never survive a model bump. The whole team now runs on
-// Opus 4.8 — any Sonnet reference in a live command/skill is a regression to catch.
-const STALE_PATTERNS = [/claude-opus-4-7/i, /Opus\s*4\.7/i, /\bsonnet\b/i];
+// Strings that go stale on a model release. The whole team runs on the latest Opus
+// through the `opus` alias, so text never names a version. Any Sonnet reference in a live command/skill is a regression to catch.
+const STALE_PATTERNS = [/\bopus[\s-]*\d/i, /\bsonnet\b/i];
 
 // Skills that live outside this repo (another plugin, or built into Claude Code).
 // A prose reference to one of these resolves even with no skills/<name>/ folder.
@@ -162,7 +161,7 @@ for (const rel of scanFiles) {
   // no stale model strings
   for (const pat of STALE_PATTERNS) {
     if (pat.test(text))
-      fail(`${rel}: contains stale model reference matching ${pat} (should be Opus 4.8 / claude-opus-4-8)`);
+      fail(`${rel}: contains stale model reference matching ${pat} (write "the latest Opus", or use the opus alias)`);
   }
 }
 

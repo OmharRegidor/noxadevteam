@@ -3,6 +3,36 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.43.0] - 2026-12-22
+
+Ideas adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack)
+(MIT), credited in each new skill's `NOTICE.md`.
+
+### Added
+- **`make-it-impossible` skill.** When the same mistake shows up twice (in a run's findings, the
+  user's corrections, reverts or review comments), the team stops adding instructions and changes
+  the project so the mistake fails a check: code structure first, then types, then a lint whose
+  error names the fix, then a test, written rules last. Franco proves each check fails on the real
+  past mistake. Runs in the Completion Mandate (step 5b) and on request.
+- **`no-useless-comments` skill.** A fresh-eyes pass deletes comments that repeat the code or
+  narrate the change, clarifies the code a comment excuses, fixes the workaround a comment hides,
+  and keeps comments that say why. Runs in the Completion Mandate (step 4b) on the run's files.
+
+### Changed
+- **Smallest change:** Omhar and Jazelei delete dead code before adding, add no layer or option
+  the job does not need, and fix the first place it went wrong. Franco flags a diff much bigger
+  than the job as a P2.
+- **`test-first`:** "no test is better than a bad test". Each test must fail when the behaviour
+  breaks and keep passing when only the internals change; a behaviour that cannot get a good unit
+  test gets the closest real check instead, logged as a call.
+- **`grill-me`:** Bryl says the user's goal and the problem back in his own words before the
+  first question, and "Here's what I understood" opens with a "Problem" line.
+- Solo Jazelei, Franco and Gemini start with one line: the user's goal and the smallest change
+  that meets it.
+- **Model text:** the plugin says "the latest Opus" instead of a version number, so it cannot go
+  out of date. Agents already ran on the newest Opus through the `opus` alias; that is unchanged.
+  The validator now fails on any numbered Opus in commands, personas and skills.
+
 ## [1.42.0] - 2026-12-17
 
 ### Added

@@ -89,5 +89,5 @@ Write the result to `.noxa/<slug>/inputs/pressure-test.md`:
 - This is a gate, not a plan. Panelists return votes + one risk + one constraint — no designs,
   no file lists, no code.
 - A single STOP is a hard pause; never silently downgrade it.
-- Keep it tight: four Opus 4.8 calls, ≤150 words each. If you find yourself running it on a
+- Keep it tight: four calls on the latest Opus, ≤150 words each. If you find yourself running it on a
   one-line copy change, you're overusing it.

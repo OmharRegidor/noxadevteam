@@ -156,7 +156,7 @@ The tier governs the rest of the pipeline:
 
 ---
 
-## STEP 0.5 — UX Discovery (Gemini, Opus 4.8) — UI-facing features only
+## STEP 0.5 — UX Discovery (Gemini, latest Opus) — UI-facing features only
 
 The target-user-first discipline, run before planning, **only when the feature involves
 user-facing UI**.
@@ -263,7 +263,7 @@ The result is written to `.noxa/<slug>/inputs/pressure-test.md` and fed to Bryl 
 
 ---
 
-## STEP 1 — Plan (Bryl, Opus 4.8), with Gemini's font and colour research alongside
+## STEP 1 — Plan (Bryl, latest Opus), with Gemini's font and colour research alongside
 
 When the feature has screens (`run_ux`) and `brief.md` does not fix both the fonts and the
 colours, spawn Gemini (Mode F) **in the same message** as Bryl, so the research runs while Bryl
@@ -467,7 +467,7 @@ builder `tests-first.md` and the test files it owns.
 
 ---
 
-## STEP 3 — Wave 1: Build (Jazelei + Omhar, Opus 4.8, parallel, exclusive owners)
+## STEP 3 — Wave 1: Build (Jazelei + Omhar, latest Opus, parallel, exclusive owners)
 
 Read `.noxa/<slug>/plan.md` and determine work split:
 - `has_frontend_work` = true if "Component breakdown" section has any tasks (non-empty list)

@@ -57,7 +57,13 @@ builder's DONE-WHEN starts with "every Tests first line it owns passes" and its 
    path or a broken fake is Franco's to fix now. A test that passes before any code exists is
    wrong: fix it or delete it.
 4. Old tests keep passing. Do not touch app code.
-5. Write `.noxa/<slug>/tests-first.md`:
+5. **No test is better than a bad test** (from Lauren Tan's pstack `tdd` and its "test behaviour,
+   not implementation" rule). A bad test mostly checks fakes, copies the code's current internals,
+   depends on timing or shared state, or needs heavy setup for a small rule. Judge each test with
+   two imagined edits: break the behaviour (the test must fail) and change only the internals (the
+   test must still pass). A `T` line that cannot get a good unit test gets the closest real check
+   instead (a script, a browser step in the flow check) and a `DECIDED` line saying why.
+6. Write `.noxa/<slug>/tests-first.md`:
 
 ```
 # Tests first (red)

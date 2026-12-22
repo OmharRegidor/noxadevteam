@@ -14,7 +14,7 @@ follow a pipeline manually.
 
 Each persona is defined in `commands/agents/<name>.md` — read that file for the full
 behavioral spec. All personas carry a "Cognitive standard": reason and execute at
-Opus-4.8-level depth — the whole team runs on Opus 4.8.
+the depth of the latest Opus — the whole team runs on the latest Opus.
 
 | Persona | Role | Definition | Reasoning model (Claude Code) |
 |---------|------|------------|-------------------------------|
@@ -96,6 +96,8 @@ any edit would still ask the user. `/noxadevteam` may save its review under `.no
 | `demo-video` | Script + AI voice + browser recording = one narrated MP4 with captions. Free computer voice by default; OpenAI or ElevenLabs when a key is set. Installs itself on first run. Franco |
 | `search-visibility` | Every public website gets strong SEO, AEO and GEO, from research checked on 9 Oct 2026: server-rendered pages, clean titles, canonical, sitemap and status codes; answer-first content; AI search bots allowed (training bots per client); structured data that matches the page. Bryl plans it, Jazelei and Omhar build it, Franco checks it before launch |
 | `test-first` | TDD on every build with logic, front and back: right after the build lock starts and before any app code, Franco writes the plan's `## Tests first` lines as failing tests; Omhar and Jazelei make them pass one at a time, then tidy with the tests green; they never edit a test (a wrong test is a `TEST DISPUTE` Franco settles). Looks, layout and motion stay with screenshots and video |
+| `make-it-impossible` | When the same mistake shows up twice, the team changes the project so it cannot happen again: code structure first, then types, then a lint whose error names the fix, then a test, written rules last; each check proven to fail on the real past mistake. Runs in the Completion Mandate. Adapted from Lauren Tan's pstack (MIT) |
+| `no-useless-comments` | Deletes comments that only repeat the code or narrate the change, clarifies the code they excuse, fixes the workaround a comment hides, keeps comments that say why. Runs in the Completion Mandate on the run's files. Adapted from Lauren Tan's pstack (MIT) |
 | `unit-tests` | Franco writes unit tests with the project's runner (Vitest or Jest): the new logic after each build, a test for every bug he fixes, and on request. Fast, isolated, edge cases included; a new runner needs your approval |
 | `goal-and-loop` | The **goal lock** (`hooks/goal-lock.cjs`, a Stop hook like `/goal`): every build, extend and verify run, and solo Jazelei, Franco and Gemini, keep working until every goal in `.noxa/<slug>/goal-lock.json` is done, then show you the result. Also when to use Claude Code's `/goal` (keep working until a checkable finish line is true; only the user can start it, so Bryl writes the line to paste, e.g. after an `ESCALATE`) `/loop` (Gab watches a deploy, CI run, migration or DNS on a timer, after the user agrees), and `/ship` and `/steward` (user-only: a GREEN run ends with the `/ship` line to type; Gab offers `/steward` to watch an open pull request) |
 | `hands-off-build` | Every question is asked before the build (grill + readiness sweep, Bryl's pre-mortem, plan page with goals, mockup). After the mockup is approved, nobody asks the user anything until the final report; open questions become calls logged in `calls-made.md` |

@@ -465,7 +465,7 @@ builder `tests-first.md` and the test files it owns.
 
 ---
 
-## STEP 5 — Phase 2 / Wave 1: Build (Jazelei + Omhar, Opus 4.8, parallel, exclusive owners, strict reuse)
+## STEP 5 — Phase 2 / Wave 1: Build (Jazelei + Omhar, latest Opus, parallel, exclusive owners, strict reuse)
 
 Read `.noxa/<slug>/plan.md` and determine work split:
 - `has_frontend_work` = true if "Component breakdown" has any tasks.
