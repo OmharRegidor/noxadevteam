@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.43.0",
+  "pluginVersion": "1.44.0",
   "agents": [
     {
       "id": "android",
@@ -144,6 +144,7 @@
         "huashu-design",
         "impeccable",
         "information-architecture",
+        "noxa-memory",
         "plan-page",
         "prototype",
         "quiet-premium",
@@ -476,8 +477,8 @@
     },
     {
       "name": "design-system-and-handoff",
-      "description": "This skill should be used by Gemini whenever he designs screens that Jazelei or Android will build, so design and code stay one system - design tokens in the W3C Design Tokens format (stable 2025.10) shared by the mockup and the code, every component state designed (default, hover, focus, pressed, disabled, loading, error, empty, success), a handoff spec Jazelei builds from without guessing, the current platform design languages (Apple Liquid Glass from iOS 26, Google Material 3 Expressive) used correctly, minimalism as a method, a check of each trend for whether it will last, motion rules, and a heuristic review plus a quick usability test. Triggers on 'design system', 'design tokens', 'component states', 'handoff', 'design spec', 'Figma to code', 'Liquid Glass', 'iOS 26 design', 'Material 3', 'Material You', 'Material Expressive', 'minimalism', 'minimal design', 'design trends', 'microinteractions', 'animation guidelines', 'usability review', 'heuristic evaluation', 'usability test'.",
-      "vendored": false,
+      "description": "This skill should be used by Gemini whenever he designs screens that Jazelei or Android will build, so design and code stay one system - design tokens in the W3C Design Tokens format (stable 2025.10) shared by the mockup and the code, every component state designed (default, hover, focus, pressed, disabled, loading, error, empty, success), a handoff spec Jazelei builds from without guessing, the current platform design languages (Apple Liquid Glass from iOS 26, Google Material 3 Expressive) used correctly, minimalism as a method, a check of each trend for whether it will last, motion rules, app-screen rules (one main thing per screen, one depth style, importance levels, one story), and a heuristic review plus a quick usability test. Triggers on 'design system', 'design tokens', 'component states', 'handoff', 'design spec', 'Figma to code', 'Liquid Glass', 'iOS 26 design', 'Material 3', 'Material You', 'Material Expressive', 'minimalism', 'minimal design', 'design trends', 'microinteractions', 'animation guidelines', 'usability review', 'heuristic evaluation', 'usability test'.",
+      "vendored": true,
       "group": "agent"
     },
     {
@@ -662,7 +663,7 @@
     },
     {
       "name": "noxa-memory",
-      "description": "Durable, cross-run project memory for Noxa's Dev Team. Maintains .noxa/memory/codebase-map.md (stack, structure, reusable artifacts, design tokens, critical flows, conventions) and an append-only .noxa/memory/decisions.md log, so the team stops re-learning the repo from scratch every run. Invoke at the START of any pipeline (read), and at the END (refresh). Standalone: Skill(\\\"noxa-memory\\\") with mode=init to bootstrap.",
+      "description": "Durable, cross-run project memory for Noxa's Dev Team. Maintains .noxa/memory/codebase-map.md (stack, structure, reusable artifacts, design tokens, critical flows, conventions), .noxa/memory/design-system.md (the exact look: component sizes, depth style, spacing, dated design choices) and an append-only .noxa/memory/decisions.md log, so the team stops re-learning the repo from scratch every run. Invoke at the START of any pipeline (read), and at the END (refresh). Standalone: Skill(\\\"noxa-memory\\\") with mode=init to bootstrap.",
       "vendored": false,
       "group": "agent"
     },

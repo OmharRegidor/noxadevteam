@@ -196,7 +196,8 @@ vault and tells you what you've already logged, with `[[links]]`. The vault is f
 
 - **Project memory** — the team keeps a durable map of your repo in `.noxa/memory/` (stack,
   reusable components, design tokens, conventions, critical flows) plus an append-only
-  `decisions.md`. Pipelines read it at the start and refresh it after a GREEN run, so the team
+  `decisions.md`, plus `design-system.md` (exact component sizes and design choices, so new
+  screens match old ones). Pipelines read it at the start and refresh it after a GREEN run, so the team
   stops re-learning your codebase from scratch every time. See `skills/noxa-memory.md`.
 - **Privacy guard** — a PreToolUse hook (`hooks/privacy-block.cjs`) blocks the team from reading
   `.env`, private keys, and credentials during a run. Override deliberately with
@@ -240,7 +241,7 @@ skills/
   nine-gate-quality.md    # Wave 1 deterministic gate (fmt·lint·tsc·unit·intg·build·e2e)
   completion-mandate.md   # Blocking finish: simplify · code-review · reuse · dead-code · re-gate · learn
   verify-and-fix-loop.md  # Wave 2 judgment review engine (detect → fix → re-verify)
-  noxa-memory.md          # Durable cross-run project memory (+ ADR decisions log)
+  noxa-memory.md          # Durable cross-run project memory (+ ADR decisions log, design memory)
   predict-pressure-test.md # Pre-plan GO/CAUTION/STOP panel
   code-reuse-auditor.md   # Pre-write dedup check
   dead-code-detector.md   # Post-write dead-code scan
@@ -270,10 +271,10 @@ skills/
   audience-design/       # Design settings per audience: kids by age, teens, adults, professionals, older adults
   color-system/          # Visual-weight budget, OKLCH scales, semantic tokens, dark mode, contrast, colour meaning
   responsive-layout-and-sizing/ # Target sizes per platform, button/spacing/type scales, mobile-first, patterns
-  design-system-and-handoff/ # W3C tokens, every state, handoff spec, minimalism, trends, Liquid Glass, Material 3
+  design-system-and-handoff/ # W3C tokens, every state, handoff spec, minimalism, trends, Liquid Glass, Material 3, app-screen rules, quick tests
   information-architecture/ # Site/app map, navigation, 3-tap rule, search, URLs, onboarding
   ux-writing/            # Buttons, errors, empty states, confirmations, one name per thing
-  dashboards-and-data-display/ # KPIs with context, the right chart, tables on phones, states
+  dashboards-and-data-display/ # KPIs with context, the right chart (maps, flows, networks), large data, tables on phones, states
   ai-interface-design/   # Streaming, sources, edit/retry, confirmed AI actions, limits, feedback
   tech-trial/            # Check current docs (Context7) every time; trial anything new outside the project
   backend-structure/     # Folders by feature, thin routes, services, repositories, enforced imports, config

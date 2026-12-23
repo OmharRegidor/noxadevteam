@@ -106,7 +106,8 @@ tool (`goal-and-loop`, "Goal lock"): one entry per goal in `goals.md`, each `not
 4. **Load project memory.** Invoke `Skill("noxa-memory")` with `mode=read`. If
    `.noxa/memory/codebase-map.md` exists, it becomes the **base** for Phase 0 mapping — Bryl
    verifies and delta-maps it rather than re-discovering the whole repo from scratch. If it
-   is missing, the skill runs `init`, and Phase 0 produces it for the first time.
+   is missing, the skill runs `init`, and Phase 0 produces it for the first time. For an app with
+   screens it also makes sure `.noxa/memory/design-system.md` exists (exact sizes, depth, choices).
 5. **Build the code graph** (`codebase-graph`). If `graphify --version` works, run
    `graphify update .` when `graphify-out/graph.json` exists, else `graphify extract . --code-only`
    (local, no model, nothing leaves the machine). Every agent can then ask it how the code fits
@@ -403,6 +404,8 @@ Agent({
            Brief:         .noxa/<slug>/inputs/brief.md
            Codebase map:  .noxa/<slug>/codebase-map.md  (read it FIRST: the mockup must look
                           like the app it joins, with its design tokens and existing components)
+           Design memory: .noxa/memory/design-system.md  (read it IF it exists: exact sizes, depth
+                          style, past choices; match them)
            Look:          .noxa/<slug>/look.md  (read it IF it exists: the new fonts and colours
                           the user chose; they replace the app's old ones)
 
@@ -487,6 +490,8 @@ Agent({
                           for existing patterns, components, design tokens, protected files)
            Look:          .noxa/<slug>/look.md  (read it IF it exists: the fonts and colours the
                           user chose. Make them the app's design tokens; no other fonts or colours.)
+           Design memory: .noxa/memory/design-system.md  (read it IF it exists: use its exact
+                          component sizes, radius, depth and density)
            Mockup:        .noxa/<slug>/mockup/index.html  (read it IF it exists: the look the
                           user approved. Match its layout, order, hierarchy and states with the
                           app's real components and real data. Its content is sample content.)
@@ -818,7 +823,8 @@ report under "Final security scan". Plugin or Workflow tool missing: say
 1. **Memory + ADR.** Invoke `Skill("noxa-memory")` with `mode=refresh`, passing this run's
    `.noxa/<slug>/codebase-map.md` as the source of any corrections. New reusable components, new
    critical flows, and the run's decision fold into `.noxa/memory/codebase-map.md` and append an
-   **ADR-formatted** entry to `.noxa/memory/decisions.md` (the in-repo source of truth).
+   **ADR-formatted** entry to `.noxa/memory/decisions.md` (the in-repo source of truth). When the
+   run changed screens, it also updates `.noxa/memory/design-system.md` from the built code.
 2. **Session log.** Write `.noxa/<slug>/session.md`: tier, 9-Gate result, Wave 2 verdict, mandate
    result, what was reused vs built, key decisions, and the fix history.
 3. **Learning.** Diwa already logged the run's key learning to the Obsidian vault as Completion

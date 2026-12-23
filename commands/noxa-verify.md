@@ -35,7 +35,8 @@ The target is in `$ARGUMENTS`.
    `.noxa/memory/codebase-map.md` exists, use it to ground the expected-behavior brief
    (conventions, design tokens, states the app uses) and to source candidate
    `regression_flows` from its "Critical flows" section. If it is missing, do NOT block on
-   `init` here — verify can proceed without it; just note the map is absent.
+   `init` here — verify can proceed without it; just note the map is absent. The visual lane reads
+   `.noxa/memory/design-system.md` when it exists.
 
 ---
 

@@ -68,7 +68,7 @@ any edit would still ask the user. `/noxadevteam` may save its review under `.no
 | Skill | Purpose |
 |-------|---------|
 | `verify-and-fix-loop` | The core engine (**Wave 2 — Independent Review**): detect → triage → fix → re-verify until GREEN (max 3 rounds). Custodio can **VETO** (must be fixed the safe way; reaches the user only if that fails) or **KILL** (halt + re-plan) a ship-blocking security issue; verdicts `GREEN \| VETOED \| KILLED \| ESCALATE \| BLOCKED`. |
-| `noxa-memory` | Durable cross-run project memory (`.noxa/memory/codebase-map.md` + `decisions.md`) |
+| `noxa-memory` | Durable cross-run project memory (`.noxa/memory/codebase-map.md` + `decisions.md`), plus the design memory `design-system.md`: exact component sizes, depth style, density and dated design choices, so new screens match old ones |
 | `predict-pressure-test` | Pre-plan 4-lens panel that votes GO / CAUTION / STOP on an approach |
 | `triage-tiers` | Score a request → tier T0–T3 (with risk override) that right-sizes the run |
 | `contract-authoring` | Per-builder contracts with disjoint exclusive file ownership, DONE-WHEN, DO-NOT, REPORT |
@@ -108,10 +108,10 @@ any edit would still ask the user. `/noxadevteam` may save its review under `.no
 | `audience-design` | Gemini: text size, target size, density, words, navigation and safety per audience (kids by age, teens, adults, professionals, older adults) |
 | `color-system` | Gemini and Jazelei: visual-weight budget, OKLCH scales, semantic tokens, states, dark mode, contrast (WCAG 2.2, APCA second check), colour meaning |
 | `responsive-layout-and-sizing` | Gemini and Jazelei: targets (WCAG 24/44 px, Apple 44 pt, Android 48 dp), button scale, spacing and fluid type, mobile-first breakpoints, container queries, patterns per size |
-| `design-system-and-handoff` | Gemini to Jazelei and Android: W3C design tokens, every component state, handoff spec, minimalism, trend check, Liquid Glass and Material 3 Expressive, motion, heuristic review |
+| `design-system-and-handoff` | Gemini to Jazelei and Android: W3C design tokens, every component state, handoff spec, minimalism, trend check, Liquid Glass and Material 3 Expressive, motion, heuristic review; app-screen rules (one main thing, one depth style, importance levels, one story), four quick tests, and "problem or taste" for reviews (adapted from interface-design, MIT) |
 | `information-architecture` | Gemini with Bryl: site/app map in the user's words, main tasks within 3 taps, navigation per platform, search, URLs, onboarding, empty states |
 | `ux-writing` | Gemini and Jazelei: verb-first buttons, errors that say how to fix, confirmations, word list, translatable text |
-| `dashboards-and-data-display` | Gemini and Jazelei: decisions first, KPIs with context, the right chart, accessible colours, tables on phones, states |
+| `dashboards-and-data-display` | Gemini and Jazelei: decisions first, KPIs with context, the right chart (maps, flows, trees and networks included), SVG, Canvas or WebGL by data size, one scale per chart, keyboard, accessible colours, tables on phones, states |
 | `ai-interface-design` | Gemini and Jazelei: AI screens with streaming, stop, sources, edit and retry, confirmed actions, limits, feedback, privacy |
 | `tech-trial` | Every agent: look up the exact version in Context7 or the official docs before using a library; trial anything new outside the project; monthly reviewed skill refresh |
 | `backend-structure` | Omhar: folders by feature, thin routes, services and repositories, an import-direction lint rule, typed boundaries, one error hierarchy, validated config, README, decision records, runbook |

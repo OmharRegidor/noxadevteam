@@ -144,6 +144,10 @@ entered only after the gate returns `PASS`. This loop runs the **judgment** lane
   approved mockup (Mode C step 4).
 - When `.noxa/<slug>/look.md` exists, give Gemini its path too: the fonts and colours the user chose
   (Mode C step 5). Any other font or colour on screen is a P1 `ui-visual` finding.
+- When `.noxa/memory/design-system.md` exists, give Gemini its path too (Mode C step 6): a component
+  size, radius or depth that silently differs from the saved one is a P1 `ui-visual` finding.
+- A design finding with no "who is hurt and how" is taste: Bryl drops it at triage
+  (`design-system-and-handoff` section 12).
 
 **Functional / QA lane — Franco (model: opus):**
 - Spawn Franco with the running base URL + diff + plan scenarios. Franco uses Playwright

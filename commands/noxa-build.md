@@ -96,6 +96,7 @@ tool (`goal-and-loop`, "Goal lock"): one entry per goal in `goals.md`, each `not
    `.noxa/memory/codebase-map.md` exists, it is your fast-start context (stack, reusable
    components, design tokens, conventions, critical flows) — Bryl and the executors use it
    instead of re-scanning the repo. If it is missing, the skill runs `init` to create it.
+   `.noxa/memory/design-system.md`, when it exists, holds the exact look (sizes, depth, choices).
 5. **Build the code graph** (`codebase-graph`). If `graphify --version` works, run
    `graphify update .` when `graphify-out/graph.json` exists, else `graphify extract . --code-only`
    (local, no model, nothing leaves the machine). Every agent can then ask it how the code fits
@@ -408,6 +409,7 @@ Agent({
            UX Directive: .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists)
            Look:         .noxa/<slug>/look.md  (read it IF it exists — the fonts and colours the user chose; use them exactly)
            Project look: .noxa/memory/codebase-map.md  (read it IF it exists — design tokens + components)
+           Design memory: .noxa/memory/design-system.md  (read it IF it exists: exact sizes, depth style, past choices; match them)
 
            One design, unless brief.md says the user wants options. Write
            .noxa/<slug>/mockup/index.html, check it at 1280 and 390, delete your screenshots,
@@ -487,6 +489,7 @@ Agent({
            Plan: .noxa/<slug>/plan.md  (read fully)
            UX Directive: .noxa/<slug>/inputs/ux-directive.md  (read it IF it exists — build the simplest interaction model for the target user; its acceptance criteria are yours)
            Look: .noxa/<slug>/look.md  (read it IF it exists — the fonts and colours the user chose. Make them the project's design tokens; load the fonts as its Load line says. No other fonts or colours.)
+           Design memory: .noxa/memory/design-system.md  (read it IF it exists: use its exact component sizes, radius, depth and density)
            Mockup: .noxa/<slug>/mockup/index.html  (read it IF it exists — the look the user approved. Match its layout, order, hierarchy and states with real components and real data. Its content is sample content, not data to copy.)
            Your tasks: the 'Component breakdown' section.
 
@@ -798,7 +801,8 @@ report under "Final security scan". Plugin or Workflow tool missing: say
 **On GREEN + COMPLETE, persist the run** (Bryl + Diwa):
 1. **Memory + ADR.** Invoke `Skill("noxa-memory")` with `mode=refresh` — folds new components,
    flows, and env vars into `.noxa/memory/codebase-map.md` and appends an **ADR-formatted** entry to
-   `.noxa/memory/decisions.md` (the in-repo source of truth for architectural decisions).
+   `.noxa/memory/decisions.md` (the in-repo source of truth for architectural decisions). When the
+   run built screens, it also writes or updates `.noxa/memory/design-system.md` from the built code.
 2. **Session log.** Write `.noxa/<slug>/session.md`: tier, 9-Gate result, Wave 2 verdict, mandate
    result, what was built, key decisions, and the fix history (a per-run record).
 3. **Learning.** Diwa already logged the run's key learning to the Obsidian vault as Completion

@@ -3,6 +3,28 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.44.0] - 2026-12-23
+
+Ideas adapted from Damola Akinleye's [interface-design](https://github.com/Dammyjay93/interface-design)
+(MIT, credited in `design-system-and-handoff/NOTICE.md`) and, for charts, inspired by
+[NTCoding's data-visualization skill](https://github.com/NTCoding/claude-skillz) (own words, no text used).
+
+### Added
+- **Design memory:** `.noxa/memory/design-system.md` keeps each product's exact component sizes,
+  corner radius, depth style, density and dated design choices. `noxa-memory` writes it from the built
+  code, Gemini and Jazelei read it before every screen, and the verify loop reports a silent
+  difference as a P1.
+- **App-screen rules** (`design-system-and-handoff` section 10): one main thing per screen, one depth
+  style per project, quiet surfaces, four importance levels, nested corners, density in px with a
+  reason, one story per screen.
+- **Four quick tests** before the user sees a mockup (section 11): blur, swap, signature, memory.
+- **Charts** (`dashboards-and-data-display`): maps, Sankey, tree, treemap and network charts with a
+  proven library for each; SVG, Canvas or WebGL by amount of data; titles that say the point; overview
+  before detail; arrow keys through points; no two unrelated scales on one chart.
+
+### Changed
+- **Problem or taste** (section 12): a design finding must say who is hurt and how, or it is dropped.
+
 ## [1.43.0] - 2026-12-22
 
 Ideas adapted from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack)
