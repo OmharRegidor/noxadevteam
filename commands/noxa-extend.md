@@ -6,12 +6,7 @@ argument-hint: <feature description in quotes>
 
 # /noxa-extend — Brownfield feature pipeline
 
-You are orchestrating Noxa's Dev Team across 3 phases against an EXISTING codebase. The user's feature request is in `$ARGUMENTS`.
-
-This command differs from `/noxa-build` in three ways:
-1. A new **Phase 0** maps the existing codebase before any planning.
-2. The Plan and Execute phases enforce strict reuse (no recreating what exists).
-3. The Verify lane includes a **regression sweep** on critical existing flows.
+You orchestrate Noxa's Dev Team as Bryl, on an EXISTING codebase. The user's feature request is in `$ARGUMENTS`. The team maps the code first, reuses what exists instead of rebuilding it, and re-tests the critical flows that already work.
 
 If `$ARGUMENTS` is empty, ask via `AskUserQuestion`: "What feature would you like to add to the existing codebase? (one sentence)".
 
@@ -19,40 +14,11 @@ If `$ARGUMENTS` is empty, ask via `AskUserQuestion`: "What feature would you lik
 `slug` = lowercase, kebab-case version of the feature description, truncated to ~40 chars at a word boundary.
 Example: `"Add team invitations to the org settings page"` → `add-team-invitations-to-org-settings`.
 
-## Orchestration vocabulary
+**Hands-off.** Invoke `Skill("hands-off-build")` at the start and follow it. Every question is asked in STEPS 0.1 to 4.5. Once the user approves the mockup (or the plan, with no screens), the **build lock** starts: from there to the final report, never call `AskUserQuestion`.
 
-- **STEP** (0-7): orchestrator stages.
-- **PHASE** (0-3): the 4 pipeline phases referenced in subagent prompts.
+**Goal lock.** When the build lock starts, write `.noxa/<slug>/goal-lock.json` with the Write tool (`goal-and-loop`, "Goal lock"): one entry per goal in `goals.md`, each `not done`, `maxAttempts` 5. While a goal is `not done`, the plugin's Stop hook does not let the run end.
 
-Mapping:
-- STEP 0 Initialize — pre-phase
-- STEP 0.1 Grill (`grill-me`, you as Bryl): ask the user until the feature is clear; writes brief.md
-- STEP 0.5 Triage (`triage-tiers`)
-- STEP 1 → **PHASE 0** Map (Bryl, Codebase Mapping Mode)
-- STEP 2 Gate #1 — human checkpoint
-- STEP 2.7 Wave 0 PRD (`write-prd`, Manny), T3 only
-- STEP 3 → **PHASE 1** Plan (Bryl, extend-aware Planning Mode)
-- STEP 4 Gate #2 — human checkpoint: the user approves the plan page (`plan-page`)
-- STEP 4.3 Fonts and colours (Gemini, Mode F, researched in parallel with STEP 3), only for a new look; the user picks from at least 3 ranked font pairs and 3 palettes → look.md
-- STEP 4.5 Gate #3: Mockup (Gemini, Mode E), screens only; the user approves the look before any code
-- ---- **Build lock** (`hands-off-build`): from here to the final report, nobody asks the user anything ----
-- STEP 4.9 Tests first (`test-first`, Franco) — T1+; TDD: failing tests for every planned behaviour, written before any app code
-- STEP 5 → **PHASE 2 / Wave 1** Execute (Jazelei + Omhar, strict reuse); builders make the failing tests pass
-- STEP 5.2 Unit tests (`unit-tests` + `test-first` section 5, Franco) — T1+; every test-first test green, plus tests for logic no test covered, before the gate
-- STEP 5.5 → **Wave 1: 9-Gate** (`nine-gate-quality`: fmt·lint·tsc·unit·intg·build·e2e; T1+; PASS/BLOCKED)
-- STEP 6 → **PHASE 3 / Wave 2** Verify & Fix loop (with regression sweep)
-- STEP 6.5 → **Completion Mandate** (`completion-mandate`: simplify·code-review·reuse·dead-code·re-gate·Diwa-learning; BLOCKING; T1+; GREEN only)
-- STEP 7 Final Report (+ Persistence: memory/ADR + session.md) — post-phase
-
-**Hands-off.** Invoke `Skill("hands-off-build")` at the start and follow it. Every question is
-asked in STEPS 0.1 to 4.5 (the ask window). After the user approves the mockup (or the plan, with
-no screens), the build lock starts: STEPS 5 to 7 never call `AskUserQuestion`, and the next thing
-the user reads is the final report. Franco checks each of the user's goals on video
-(`goal-check`) so the result matches what was asked.
-
-**Goal lock.** When the build lock starts, write `.noxa/<slug>/goal-lock.json` with the Write
-tool (`goal-and-loop`, "Goal lock"): one entry per goal in `goals.md`, each `not done`,
-`maxAttempts` 5. While any goal is `not done`, the plugin's Stop hook does not let the run end.
+**Tiers.** T0 takes the fast path in the triage step. Steps marked T1+ skip T0.
 
 ---
 
@@ -208,7 +174,7 @@ Ask via `AskUserQuestion`:
 - Options:
   - **Approve** — continue to STEP 3
   - **Revise** — describe what Bryl missed or got wrong; re-spawn Bryl with revision notes
-  - **Cancel** — halt; .noxa/<slug>/ preserved
+  - **Cancel**: halt; keep .noxa/<slug>/
 
 If **Revise**:
 - Ask: "What did Bryl miss in the codebase map?"
@@ -346,7 +312,7 @@ Ask via `AskUserQuestion`:
 - Options:
   - **Approve** — continue to STEP 4.3 (fonts and colours), or STEP 4.9 when there are no screens
   - **Revise** — describe what to change; re-spawn Bryl with revision notes
-  - **Cancel** — halt; .noxa/<slug>/ preserved
+  - **Cancel**: halt; keep .noxa/<slug>/
 
 If **Revise**:
 - Ask: "What would you like changed in the plan?"
@@ -420,7 +386,7 @@ Agent({
 3. Ask via `AskUserQuestion`:
    - Question: "Approve this look and start building?"
    - Options:
-     - **Approve**: continue to STEP 5
+     - **Approve**: continue to STEP 4.9
      - **Revise**: say what to change
      - **Cancel**: halt; .noxa/<slug>/ preserved
 
@@ -498,34 +464,24 @@ Agent({
 
            Your tasks: the 'Component breakdown' section of the plan.
 
-           STRICT MANDATORY skill order, per component:
-             1. Skill('code-reuse-auditor')  BEFORE writing each component, passing the
-                codebase-map context. If the auditor returns REUSE, you MUST use the
-                existing thing — do not write the new file. If it returns NEW-OK, proceed.
-                Bypassing this is a halt condition.
-             2. Skill('frontend-design')      BEFORE writing any JSX
-             3. Skill('ui-craft')             BEFORE writing any JSX: Design Read, brand
-                source (the project's own tokens first), 21st search when available
-             4. Write the component
-             5. ui-craft audit (its section 5) on the component, then fix what it finds
+           Skill order, per component: Skill('code-reuse-auditor') with the codebase-map context,
+           Skill('frontend-design'), Skill('ui-craft') (the project's own tokens first), write
+           it, then the ui-craft audit (its section 5) and its fixes. When the auditor returns
+           REUSE you MUST use the existing thing; skipping the auditor halts the run.
 
            HARD RAIL: do NOT modify any file in the codebase map's 'Protected files'
            list. If you encounter one, stop and return immediately with an error.
 
-           After all components are written:
-             6. Skill('dead-code-detector')
-             7. Skill('file-size-guard')
+           After all components: Skill('dead-code-detector'), Skill('file-size-guard').
 
            Public website: also follow Skill('search-visibility') sections 1, 2 and 4, and the
            plan's 'Search visibility' section, on every public page.
 
-           Tests first: .noxa/<slug>/tests-first.md (read it IF it exists). Follow
-           Skill('test-first') section 4: make your failing tests pass one at a time with the
-           smallest code, run the whole suite each time, then refactor with it green. Never
-           edit, skip or delete a test; a test you think is wrong is a TEST DISPUTE line in
-           your report. Report each T line you own as green or still red.
-           Build lock: follow Skill('hands-off-build') section 2. Never ask the user; decide in
-           its order and list each call as DECIDED. A missing key: build behind a named placeholder.
+           Tests first: .noxa/<slug>/tests-first.md (IF it exists), per Skill('test-first')
+           section 4. Never edit, skip or delete a test; report a wrong one as TEST DISPUTE,
+           and each T line you own as green or still red.
+           Build lock: Skill('hands-off-build') section 2. Never ask the user; list each call as
+           DECIDED. A missing key: build behind a named placeholder.
            Goals: .noxa/<slug>/goals.md (Franco checks each on video after you; build so each
            'Pass when' is visible on screen with the labels it names).
 
@@ -548,29 +504,23 @@ Agent({
 
            Your tasks: the 'Backend breakdown' section of the plan.
 
-           STRICT MANDATORY skill order, per file:
-             1. Skill('code-reuse-auditor')  BEFORE writing, passing codebase-map context.
-                REUSE → use existing. NEW-OK → proceed. Bypass is a halt condition.
-             2. Write the code (extend existing schemas; never recreate tables already
-                listed in codebase-map's 'Existing schemas' section)
+           Skill order: Skill('code-reuse-auditor') before each file, with the codebase-map
+           context (REUSE means use the existing thing; skipping it halts the run), then write
+           it. Extend existing schemas; never recreate a table in the map's 'Existing schemas'.
 
            HARD RAIL: do NOT modify any file in the codebase map's 'Protected files'
            list. If you encounter one, stop and return immediately with an error.
 
-           After all files are written:
-             3. Skill('dead-code-detector')
-             4. Skill('file-size-guard')
+           After all files: Skill('dead-code-detector'), Skill('file-size-guard').
 
            Public website: also build the server side of Skill('search-visibility'): status
            codes, redirects, sitemap.xml, robots.txt, and the IndexNow ping.
 
-           Tests first: .noxa/<slug>/tests-first.md (read it IF it exists). Follow
-           Skill('test-first') section 4: make your failing tests pass one at a time with the
-           smallest code, run the whole suite each time, then refactor with it green. Never
-           edit, skip or delete a test; a test you think is wrong is a TEST DISPUTE line in
-           your report. Report each T line you own as green or still red.
-           Build lock: follow Skill('hands-off-build') section 2. Never ask the user; decide in
-           its order and list each call as DECIDED. A missing key: build behind a named placeholder.
+           Tests first: .noxa/<slug>/tests-first.md (IF it exists), per Skill('test-first')
+           section 4. Never edit, skip or delete a test; report a wrong one as TEST DISPUTE,
+           and each T line you own as green or still red.
+           Build lock: Skill('hands-off-build') section 2. Never ask the user; list each call as
+           DECIDED. A missing key: build behind a named placeholder.
            Goals: .noxa/<slug>/goals.md (each goal must work end to end through your server code).
 
            Output your Mode B template. Cite the auditor verdict per file.
@@ -578,14 +528,13 @@ Agent({
 })
 ~~~
 
-Pass each builder its contract from `plan.md` (`## Per-agent contracts`) in its spawn prompt — its
-`Owns` set, DONE-WHEN, DO-NOT, and REPORT format. A builder must stay within its `Owns` files.
+Give each builder its contract from `plan.md` (`## Per-agent contracts`): its `Owns` files, DONE-WHEN, DO-NOT and REPORT format. A builder stays inside its `Owns` files.
 
 After both return:
 - Write `.noxa/<slug>/execution-report.md` consolidating both Build reports.
 - Copy every `DECIDED` line from both reports into `.noxa/<slug>/calls-made.md`.
 - Capture `git diff --stat HEAD` and append to the report.
-- **Enforce ownership:** invoke `Skill("enforce-ownership")` — it reverts any file a builder changed outside its contract's `Owns` lane (boundary violations + strays), keeps in-lane work, flags overlapping ownership (P1), and records the result in the execution report. Auto-corrects, then continues to Verify & Fix.
+- **Enforce ownership:** invoke `Skill("enforce-ownership")`. It reverts any file a builder changed outside its `Owns` lane and records it in the report.
 - Append a "Reuse audit summary" section to the report:
 
 ~~~
@@ -614,13 +563,11 @@ Agent({
   prompt: "<read commands/agents/franco.md and follow it>
 
            If .noxa/<slug>/tests-first.md exists, first follow Skill('test-first') section 5:
-           run the suite, every T line must be green, settle each TEST DISPUTE, and list any T
-           line still red as a P1 for its owner. Then invoke Skill('unit-tests') and write unit
-           tests for the new or changed logic in this run's files (git diff --stat HEAD) that
-           no T line covers. Plan: .noxa/<slug>/plan.md (its Test
-           scenarios, including the Unit line). Use the project's runner; if it has none and
-           the plan did not approve one, follow Skill('unit-tests') section 1 (DECIDED, never
-           ask). Do not change app code: a test that shows a real bug is a finding for its
+           every T line green, each TEST DISPUTE settled, any T line still red listed as a P1
+           for its owner. Then invoke Skill('unit-tests') for the new or changed logic in
+           git diff --stat HEAD that no T line covers. Plan: .noxa/<slug>/plan.md (its Test
+           scenarios). No test runner and none approved: Skill('unit-tests') section 1
+           (DECIDED, never ask). Do not change app code: a real bug is a finding for its
            owner. Return your Unit tests report."
 })
 ~~~
@@ -632,99 +579,46 @@ A bug Franco found goes to its owner (Jazelei or Omhar) to fix before STEP 5.5.
 
 ## STEP 5.5 — Wave 1: 9-Gate quality check (T1+)
 
-Before independent review, prove the deterministic build quality is green. **Skip on T0.**
+Invoke `Skill("nine-gate-quality")` with `slug`, `target` = the files from `git diff --stat HEAD`, `cap` = 3. It writes `.noxa/<slug>/gate-report.md`.
 
-~~~
-Skill("nine-gate-quality")
-~~~
-
-Pass it:
-- `slug`   = `<slug>`
-- `target` = files from `git diff --stat HEAD` (this run's Execute output)
-- `cap`    = 3
-
-It runs gates **1–7** in order — fmt · lint · tsc · unit · intg · build · e2e — each present gate
-hard-blocking, absent tooling flagged `n/a`. On FAIL it dispatches the owning specialist
-(Jazelei/Omhar/Gab/Franco) to fix and re-runs, up to 3 rounds. Gates **8 (security) + 9 (review)**
-are delegated to Wave 2 (next step). It writes `.noxa/<slug>/gate-report.md` and returns
-`PASS` | `BLOCKED`.
-
-- **PASS** → continue to STEP 6 (Wave 2).
-- **BLOCKED** → halt before Wave 2; surface `gate-report.md` (the failing gate + what was tried).
+- **PASS**: continue to STEP 6.
+- **BLOCKED**: halt and show `gate-report.md` (the failing gate and what was tried).
 
 ---
 
 ## STEP 6 — Wave 2: Verify & Fix loop (Phase 3, with regression sweep)
 
-This step uses the same `verify-and-fix-loop` engine as `/noxa-build` and `/noxa-verify`,
-plus the `regression_flows` parameter so Franco drives existing critical flows in
-addition to the new feature's flows.
+Read `.noxa/<slug>/codebase-map.md` and take its "Critical existing flows" list. Then invoke `Skill("verify-and-fix-loop")`. It finds bugs, fixes them and checks again, for up to 3 rounds, on the new feature and on the existing flows. A broken existing flow is at least a P1, and GREEN needs none open.
 
-1. Read `.noxa/<slug>/codebase-map.md` and extract the "Critical existing flows" list.
-2. Invoke the engine skill:
-
-~~~
-Skill("verify-and-fix-loop")
-~~~
+Lanes come from triage's `review_lanes`. When an approved mockup exists, add Gemini's visual lane on every tier.
 
 Pass it:
-- `slug`             = `<slug>`
-- `target`           = files from `git diff --stat HEAD` (this run's Execute output)
-- `plan`             = `.noxa/<slug>/plan.md`
-- `cap`              = 3
-- `regression_flows` = <list extracted from codebase-map.md "Critical existing flows">
-- `mockup`           = `.noxa/<slug>/mockup/index.html` (pass it IF it exists: Gemini's visual lane compares the built screens with the approved mockup; add that lane on every tier when a mockup exists)
-- `goals`            = `.noxa/<slug>/goals.md` (pass it IF it exists: Franco acts out each goal on video; GREEN needs every goal done)
+- `slug`, `cap` = 3, `target` = the files from `git diff --stat HEAD`, `plan` = `.noxa/<slug>/plan.md`
+- `regression_flows` = the "Critical existing flows" list
+- `mockup` = `.noxa/<slug>/mockup/index.html`, IF it exists (Gemini compares the built screens with it)
+- `goals` = `.noxa/<slug>/goals.md`, IF it exists (Franco acts out each goal on video; GREEN needs every goal done)
 
-The skill runs the full detect → triage → fix → re-verify loop. Franco's runtime lane
-will drive BOTH new-feature flows (Group A) AND the regression flows (Group B).
-Any regression finding has automatic P1-minimum severity. Gate requires zero open
-regression findings.
+The skill writes `.noxa/<slug>/verify-report.md` and returns one verdict. It never stops halfway to ask.
+- `GREEN`: deliver.
+- `ESCALATE`: P0 or P1 findings are still open after 3 rounds.
+- `VETOED`: a ship-blocking security issue could not be fixed the safe way in 3 rounds; the final report asks the user to choose.
+- `KILLED`: the approach is unsafe by design; no fix was tried, the run needs a new plan.
+- `BLOCKED`: the app cannot be built.
 
-The skill writes `.noxa/<slug>/verify-report.md` and returns:
-`GREEN` | `VETOED` | `KILLED` | `ESCALATE` | `BLOCKED`.
+If the app cannot be started, the runtime, visual and regression lanes are skipped and the report says runtime was not verified.
 
-**Runtime availability:** same graceful fallback as other commands — if the app can't be
-started, regression sweep is skipped, the report flags it, and the QA + security lanes still
-run (static/build already gated upstream by the 9-Gate).
-
-**No mid-loop halt:** P0/P1 findings (including regressions) are auto-fixed across rounds.
-Exit points are GREEN (deliver), ESCALATE (3 rounds exhausted), or BLOCKED (app won't build) —
-plus two **Wave 2 governance** exits: **VETOED** (a serious ship-blocking security issue the
-team could not fix the safe way in 3 rounds; the loop never pauses for it, the final report asks)
-and **KILLED** (the approach is unsafe by design → the loop halted for a re-plan, no fix attempted).
-
-**Goal lock after the loop.** Copy Franco's goal table into `.noxa/<slug>/goal-lock.json`
-(`done`, `not done` or `waiting on you`). If a goal is still `not done`, do not write the final
-report: run `Skill("verify-and-fix-loop")` again on the open goals (cap 1), update the lock, and
-repeat. The Stop hook enforces this. The report comes when every goal is `done` or `waiting on
-you`, or when the lock's attempts run out (then "Still needs you" lists each open goal, what
-blocks it, and the `/goal` line).
+**Goal lock after the loop.** Copy Franco's goal table into `.noxa/<slug>/goal-lock.json` (`done`, `not done` or `waiting on you`). While a goal is `not done`, do not write the final report: run `Skill("verify-and-fix-loop")` again on the open goals (cap 1) and update the lock. Stop when every goal is `done` or `waiting on you`, or when the lock's attempts run out (then "Still needs you" lists each open goal, what blocks it, and the `/goal` line).
 
 ---
 
-**Claude Security inside the build.** When the user's original request (`$ARGUMENTS`) accepts
-that the Claude Security scan may take a long time and use a lot of tokens, run
-`Skill("final-security-scan")` here, after the loop and before the mandate, so its findings are
-fixed in this run. Otherwise it runs after the final report (STEP 7.1).
+**Claude Security inside the build.** When the user's original request (`$ARGUMENTS`) accepts that the Claude Security scan may take a long time and use a lot of tokens, run `Skill("final-security-scan")` here, after the loop and before the mandate, so its findings are fixed in this run. Otherwise it runs after the final report.
 
-## STEP 6.5 — Completion Mandate (BLOCKING, T1+)
+## STEP 6.5 — Completion Mandate (T1+, GREEN only)
 
-The team is **not done until the mandate finishes.** Run it **only if the Wave 2 verdict was GREEN**
-(skip on VETOED / KILLED / ESCALATE / BLOCKED). **Skip on T0.**
+The team is not done until this finishes. Invoke `Skill("completion-mandate")` with `slug`, `target` (this run's changed files), `cap` = 3. It writes `.noxa/<slug>/mandate-report.md`.
 
-~~~
-Skill("completion-mandate")
-~~~
-
-Pass it `slug`, `target` (this run's changed files), `cap` = 3. It runs five steps — `/simplify` →
-`/code-review` → `code-reuse-auditor` → `dead-code-detector` → **re-run the 9-Gate** to prove the
-cleanups didn't break anything → **Diwa logs the run's key learning**. Mechanical cleanups are applied;
-ambiguous/behavior-changing review items are surfaced. It writes `.noxa/<slug>/mandate-report.md` and
-returns `COMPLETE` | `BLOCKED`.
-
-- **COMPLETE** → continue to Persistence + Final Report.
-- **BLOCKED** → a cleanup couldn't be made safe; surface `mandate-report.md` and halt.
+- **COMPLETE**: continue to the final report.
+- **BLOCKED**: a cleanup could not be made safe; show `mandate-report.md` and halt.
 
 ---
 
@@ -810,14 +704,7 @@ with a revised approach (suggested direction in verify-report.md).
 
 ### STEP 7.1 — Final security scan (Claude Security)
 
-Invoke `Skill("final-security-scan")` and follow it, on every verdict except `BLOCKED` and
-`KILLED` (T0 included). It runs Anthropic's Claude Security plugin in this session: a scoped
-"Scan codebase" over the directories this run changed, at the tier's effort. The plugin asks the user one fixed question
-about time and tokens before it starts (skipped only when the user's original request already
-accepted that cost; then this scan already ran after STEP 6). CRITICAL and HIGH findings are fixed
-the safe way without asking, re-gated and confirmed by Custodio; the result is added to the
-report under "Final security scan". Plugin or Workflow tool missing: say
-`claude-security: not run (<why>)` with the setup line, and finish.
+Invoke `Skill("final-security-scan")` and follow it on every verdict except `BLOCKED` and `KILLED` (T0 included), over the directories this run changed, at the tier's effort. The plugin asks the user one fixed question about time and tokens first. Skip this step if the scan already ran inside the build. CRITICAL and HIGH findings are fixed the safe way without asking, re-gated, confirmed by Custodio, and added to the report under "Final security scan". Plugin or Workflow tool missing: say `claude-security: not run (<why>)` with the setup line, and finish.
 
 **On GREEN + COMPLETE, persist the run** (Bryl + Diwa):
 1. **Memory + ADR.** Invoke `Skill("noxa-memory")` with `mode=refresh`, passing this run's
@@ -827,34 +714,13 @@ report under "Final security scan". Plugin or Workflow tool missing: say
    run changed screens, it also updates `.noxa/memory/design-system.md` from the built code.
 2. **Session log.** Write `.noxa/<slug>/session.md`: tier, 9-Gate result, Wave 2 verdict, mandate
    result, what was reused vs built, key decisions, and the fix history.
-3. **Learning.** Diwa already logged the run's key learning to the Obsidian vault as Completion
-   Mandate step 6 — the vault is the learnings home; the repo is the decisions home.
 
-(Skip persistence on BLOCKED / VETOED / KILLED. Because `/noxa-extend` already verified and extended
-the durable map in Phase 0, this keeps it accurate for the next run.)
+Skip this on any other verdict.
 
 ---
 
 ## Failure handling
 
-| Failure | Behavior | User sees |
-|---|---|---|
-| Bryl can't produce codebase-map.md | Halt at Phase 0 | Bryl's error + raw context |
-| User REVISEs the map 3 times | Pause at Gate #1 | "Continue or cancel?" |
-| Plan proposes touching a Protected file | Auto-reject, re-spawn Bryl (up to 3 retries) | After 3 retries, surfaced at Gate #2 with violating file highlighted |
-| User REVISEs the plan 3 times | Pause at Gate #2 | "Continue or cancel?" |
-| User REVISEs the mockup 3 times | Pause at Gate #3 | "Continue or cancel?" |
-| User says "Something's off" at the end of the grill | Another round of questions on that part | The corrected "Here's what I understood" |
-| code-reuse-auditor BYPASSED in Execute | Halt at Phase 2 | execution-report + bypass evidence (file + which existing thing should have been used) |
-| Agent modified a Protected file | Halt at Phase 2 | execution-report + protected file path |
-| file-size-guard BLOCK unresolved | Halt at Phase 2 | execution-report + blocked file path |
-| 9-Gate fails after 3 rounds (Wave 1) | **BLOCKED** before Wave 2 | gate-report.md: failing gate + what was tried |
-| Verify loop finds P0/P1 bugs (incl. regressions) | Auto-fixed and re-verified (up to 3 rounds) | GREEN report; no manual action needed |
-| Custodio vetoes a security issue (Wave 2) | Fixed the safe way inside the loop, no pause; **VETOED** only if still open after 3 rounds | Final report: the finding, what was tried, Bryl's recommendation; choose another fix / accept the risk / drop that part |
-| A goal fails on video | P1 `goal` finding (P0 for G1), fixed and re-checked in the loop | Final report: each goal done / not done |
-| An open question during the build | The team decides (`hands-off-build` order) and logs it | Final report: "Calls we made for you" |
-| Approach unsafe by design (Wave 2) | **KILLED** — loop halts, no fix attempted | verify-report.md: killing finding + rationale + suggested re-plan direction |
-| Bugs unfixable after 3 rounds | ESCALATE at Phase 3 | verify-report.md: remaining items + what was tried |
-| Regression flow broken and unfixable | ESCALATE at Phase 3 | verify-report.md flags it as regression, not a new bug |
-| App can't be built/run | BLOCKED (or runtime/regression lanes skipped) | verify-report.md: blocker / "runtime not verified" |
-| Completion Mandate can't finish cleanly | **BLOCKED** at the mandate | mandate-report.md: the cleanup that couldn't be made safe |
+- Bryl cannot produce `codebase-map.md`: halt, and show Bryl's error with the raw context.
+- "Something's off" at the end of the grill: ask another round on that part, then show the corrected "Here's what I understood".
+- An existing flow stays broken after 3 rounds: ESCALATE, and the report calls it a regression, not a new bug.

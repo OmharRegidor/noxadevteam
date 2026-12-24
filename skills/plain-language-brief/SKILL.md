@@ -44,7 +44,7 @@ Reading ease is the goal. A short report that hides the fix has failed.
 | Headings in `plan.md` | `## Scope & Non-goals`, `## ERD (Mermaid)`, `## User Flow (Mermaid)`, `## Component breakdown (Jazelei's deliverables)`, `## Backend breakdown (Omhar's deliverables)`, `## File-by-file task list (ordered)`, `## Test scenarios (Franco's Phase 4 input)`, `## Tests first`, `## Risks & scope-creep watch`, `## Per-agent contracts` |
 | Headings in `codebase-map.md` | `## Stack`, `## Existing schemas (DO NOT recreate)`, `## Existing patterns (FOLLOW these)`, `## Reusable components (USE these, don't rebuild)`, `## Design tokens (USE these — no hardcoded values)`, `## Critical existing flows (regression-test these)`, `## Protected files (DO NOT modify without permission)`, `## Open questions for the human` |
 | Bold field labels inside those files | `**Name:**`, `**File path:**`, `**Props sketch:**`, `**Design reference anchor:**`, `**Preliminary verdict:**`, `**Path:**`, `**Request shape:**`, `**Response shape:**`, `**Data model touch points:**` |
-| Parsed token sets | `REUSE`, `EXTEND`, `NEW` (read by name at `noxa-extend.md:193`) |
+| Parsed token sets | `REUSE`, `EXTEND`, `NEW` (read by name in `noxa-extend.md`) |
 | Contract keys | `### Contract: <Agent> (<domain>)` (the heading line itself, agent name and domain included), `Owns (exclusive)`, `Types & signatures`, `DONE-WHEN`, `DO-NOT`, `REPORT` |
 | Paths and globs | `src/api/quotes/route.ts`, `src/components/**`, `middleware.ts`, `.noxa/<slug>/plan.md` |
 | Names in code and data | Component, prop, type, table and column names |
@@ -729,10 +729,10 @@ A skill no persona invokes never runs. To make this one live:
 Binary. If any item fails, fix it before you send it.
 
 **Mechanical checks. Run these. Never judge them by eye.**
-- [ ] `grep -E '^#{2,3} ' .noxa/<slug>/plan.md` contains every heading of the skeleton at `commands/agents/bryl.md:141-198`, in that order, spelled exactly
-- [ ] The only headings allowed after those are `## Per-agent contracts` (tier T1 and up, `bryl.md:200-206`), and on a `/noxa-extend` run `## Reuse plan` and `## Extension contract` (`noxa-extend.md:189`), each spelled exactly. An appended section never halts the run.
+- [ ] `grep -E '^#{2,3} ' .noxa/<slug>/plan.md` contains every heading of the `plan.md` skeleton in `commands/agents/bryl.md`, Planning Mode, in that order, spelled exactly
+- [ ] The only headings allowed after those are `## Per-agent contracts` (tier T1 and up), and on a `/noxa-extend` run `## Reuse plan` and `## Extension contract`, each spelled exactly. An appended section never halts the run.
 - [ ] A skeleton heading that is missing, reordered or renamed halts the run. It is never fixed silently. Never make the file match by deleting a heading.
-- [ ] `grep '^## ' .noxa/<slug>/codebase-map.md` matches the skeleton at `commands/agents/bryl.md:263-305`, line for line
+- [ ] `grep '^## ' .noxa/<slug>/codebase-map.md` matches the skeleton in `commands/agents/bryl.md`, Codebase Mapping Mode, line for line
 - [ ] A banned-phrase grep over the text returns nothing
 - [ ] A word count of the prose is under the limit for this mode
 

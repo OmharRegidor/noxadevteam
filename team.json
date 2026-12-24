@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.45.0",
+  "pluginVersion": "1.46.0",
   "agents": [
     {
       "id": "android",
@@ -171,6 +171,7 @@
         "cinematic-scroll-storytelling",
         "codebase-graph",
         "dead-code-detector",
+        "design-system-and-handoff",
         "file-size-guard",
         "frontend-data-safety",
         "goal-and-loop",

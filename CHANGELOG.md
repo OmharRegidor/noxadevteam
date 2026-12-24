@@ -3,6 +3,21 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.46.0] - 2026-12-24
+
+### Changed
+- **Shorter agent files.** The old text was written for smaller models: each agent described the same
+  job up to five times (traits, mindset, focus, actions, boundaries, deliverables) and repeated the
+  same long rule paragraphs. Each agent now has one short set of shared rules, one "What you check"
+  list, and its skills grouped by when they are needed. Every agent keeps its skills.
+- **Shorter pipeline commands.** `/noxa-build`, `/noxa-extend`, `/noxa-verify` and `/noxadevteam` no
+  longer retell what a skill already says. Steps, approvals, verdicts and reports are the same.
+
+### Fixed
+- Instructions that disagreed: Gemini and Jazelei were told to prefer gradients and layered shadows
+  that `avoid-ai-tells` bans, accessibility was WCAG 2.1 in some lines and 2.2 in others, the build
+  steps listed checks the 9-Gate already runs, and approving a mockup pointed past the tests-first step.
+
 ## [1.45.0] - 2026-12-23
 
 ### Changed

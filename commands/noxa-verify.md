@@ -6,13 +6,7 @@ argument-hint: <files | branch | feature description to verify>  (optional — d
 
 # /noxa-verify — Verify & fix existing code
 
-You run Noxa's Dev Team's closed-loop QA gate against code that **already exists** (written
-by hand, an older feature, or a branch) — code that did NOT necessarily come from
-`/noxa-build`. The team detects bugs, **fixes them**, and re-verifies up to 3 rounds until
-the feature is green or it escalates with a precise report.
-
-This is the same engine `/noxa-build` uses for its Verify & Fix step. The only difference:
-here there is no plan/build — you start from existing code.
+Find bugs in code that **already exists**, fix them, and check again, for up to 3 rounds.
 
 The target is in `$ARGUMENTS`.
 
@@ -62,19 +56,10 @@ From here on, nobody asks the user anything until the final report.
 
 ## STEP 1.5 — 9-Gate quality check
 
-Before the judgment loop, prove the deterministic build quality is green.
+Invoke `Skill("nine-gate-quality")` with `slug`, `target` (from STEP 0), `cap` = 3. It writes `.noxa/<slug>/gate-report.md`.
 
-~~~
-Skill("nine-gate-quality")
-~~~
-
-Pass it `slug`, `target` (the resolved files/diff from STEP 0), `cap` = 3. It runs gates 1–7
-(fmt · lint · tsc · unit · intg · build · e2e) — present gates hard-block, absent tooling is flagged
-`n/a`; gates 8–9 (security, review) are Wave 2's job. On FAIL it dispatches the owner to fix and
-re-runs (cap 3). It writes `.noxa/<slug>/gate-report.md` and returns `PASS` | `BLOCKED`.
-
-- **PASS** → continue to STEP 2 (Wave 2 loop).
-- **BLOCKED** → halt; surface `gate-report.md`.
+- **PASS**: continue to STEP 2.
+- **BLOCKED**: halt and show `gate-report.md`.
 
 ---
 
@@ -91,33 +76,22 @@ Invoke `Skill("verify-and-fix-loop")` with:
 - `goals` *(optional)* = `.noxa/<slug>/goals.md` if it exists, so Franco re-checks the user's
   goals on video.
 
-Let the skill run its full loop (detect → triage → fix → re-verify). It writes
-`.noxa/<slug>/artifacts/findings.json`, screenshots under `.noxa/<slug>/artifacts/screens/`,
-and `.noxa/<slug>/verify-report.md`, and returns a verdict
-(`GREEN | VETOED | KILLED | ESCALATE | BLOCKED`). On **VETOED** a ship-blocking security issue could not be
-fixed the safe way in 3 rounds and needs your choice; on **KILLED** the approach was rejected as
-unsafe by design.
+The skill writes `.noxa/<slug>/verify-report.md` and returns one verdict. It never stops halfway to ask.
+- `GREEN`: deliver.
+- `ESCALATE`: P0 or P1 findings are still open after 3 rounds.
+- `VETOED`: a ship-blocking security issue could not be fixed the safe way in 3 rounds; the final report asks the user to choose.
+- `KILLED`: the approach is unsafe by design; no fix was tried, the run needs a new plan.
+- `BLOCKED`: the app cannot be built.
 
-**Goal lock after the loop.** Copy Franco's goal table into `.noxa/<slug>/goal-lock.json`
-(`done`, `not done` or `waiting on you`). If a goal is still `not done`, do not write the final
-report: run `Skill("verify-and-fix-loop")` again on the open goals (cap 1), update the lock, and
-repeat. The Stop hook enforces this. The report comes when every goal is `done` or `waiting on
-you`, or when the lock's attempts run out (then "Still needs you" lists each open goal, what
-blocks it, and the `/goal` line).
+If the app cannot be started, the runtime and visual lanes are skipped and the report says runtime was not verified.
+
+**Goal lock after the loop.** Copy Franco's goal table into `.noxa/<slug>/goal-lock.json` (`done`, `not done` or `waiting on you`). While a goal is `not done`, do not write the final report: run `Skill("verify-and-fix-loop")` again on the open goals (cap 1) and update the lock. Stop when every goal is `done` or `waiting on you`, or when the lock's attempts run out (then "Still needs you" lists each open goal, what blocks it, and the `/goal` line).
 
 ---
 
 ## STEP 2.5 — Completion Mandate (on GREEN)
 
-Run **only if the Wave 2 verdict was GREEN** (skip on VETOED / KILLED / ESCALATE / BLOCKED).
-
-~~~
-Skill("completion-mandate")
-~~~
-
-Pass it `slug`, `target`, `cap` = 3. It runs `/simplify` → `/code-review` → `code-reuse-auditor` →
-`dead-code-detector` → re-run the 9-Gate → Diwa logs the run's key learning, and writes
-`.noxa/<slug>/mandate-report.md` (`COMPLETE` | `BLOCKED`). On `BLOCKED`, surface the report and halt.
+Only when the verdict is GREEN. Invoke `Skill("completion-mandate")` with `slug`, `target`, `cap` = 3. It writes `.noxa/<slug>/mandate-report.md`. On `BLOCKED`, show the report and halt.
 
 ---
 
@@ -157,13 +131,7 @@ Read `.noxa/<slug>/verify-report.md` and display:
 
 ### STEP 3.1 — Final security scan (Claude Security)
 
-Invoke `Skill("final-security-scan")` and follow it, on every verdict except `BLOCKED` and
-`KILLED`: Anthropic's Claude Security plugin runs a scoped "Scan codebase" over the directories
-this run fixed, at `medium` effort. It asks the user one fixed question about time and tokens
-first, unless the user's request already accepted that cost. CRITICAL and HIGH findings are fixed
-the safe way without asking, re-gated and confirmed by Custodio, and added to the report under
-"Final security scan". Plugin or Workflow tool missing: say `claude-security: not run (<why>)`
-with the setup line.
+Invoke `Skill("final-security-scan")` and follow it on every verdict except `BLOCKED` and `KILLED` over the directories this run fixed, at `medium` effort. The plugin asks the user one fixed question about time and tokens first. It skips that question when the user's request already accepted the cost. CRITICAL and HIGH findings are fixed the safe way without asking, re-gated, confirmed by Custodio, and added to the report under "Final security scan". Plugin or Workflow tool missing: say `claude-security: not run (<why>)` with the setup line, and finish.
 
 **On GREEN + COMPLETE, persist the run** (optional for verify): append an ADR-formatted entry via
 `Skill("noxa-memory")` `mode=refresh` and write `.noxa/<slug>/session.md`. Diwa logged the key
@@ -176,5 +144,3 @@ learning in the mandate. Skip on any non-GREEN verdict.
 - This command **edits your working tree** (it applies fixes) but does **not commit** —
   review the diff and commit yourself.
 - For a read-only second opinion with **no edits**, use `/noxadevteam` instead.
-- If the app can't be started (backend-only, missing env), the loop still runs static +
-  QA + security lanes and clearly flags that runtime was not verified.

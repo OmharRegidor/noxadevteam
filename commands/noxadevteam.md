@@ -50,56 +50,38 @@ Based on what changed, select ONLY the relevant agents:
 | Mobile / PWA related | Android |
 | Pre-launch / major release review | All 8 |
 
-**Token-saving rules:**
-- 3-4 agents for typical changes, not all 8
-- Manny (Product) only for new features or UX-heavy changes
-- Gab (DevOps) only when infra/deployment files change
-- **Android (Mobile) is EXCLUDED by default.** Only spawn Android when the project explicitly uses React Native, Expo, Flutter, or has a mobile app target. Standard web apps and SPAs do NOT need mobile review — skip Android entirely to save tokens.
-- Gemini (UI/UX) only when UI components or styling change
+Use 3 or 4 agents for a typical change. Spawn Android only for React Native, Expo, Flutter or a PWA, never for a standard web app.
 
 ## STEP 2: Spawn Selected Teammates in Parallel
 
 Spawn ONLY the relevant teammates simultaneously using the Agent tool.
 
-**Model selection per teammate — every persona runs on the latest Opus:**
-
-| Teammate | Model | Why |
-|---|---|---|
-| Gemini (UI/UX Designer) | **`opus`** | Visual judgment and design taste require Opus-level reasoning |
-| Jazelei (Frontend Engineer) | **`opus`** | UI craft, component composition, and design quality require Opus |
-| Bryl, Manny | **`opus`** | Structured synthesis/PM work on the latest Opus |
-| Omhar, Custodio, Franco, Gab, Android | **`opus`** | Structured domain review on the latest Opus |
+Every teammate runs with `model: "opus"`, which is always the latest Opus.
 
 For each teammate:
 1. Read their agent file (@agents/<name>.md)
 2. Include those instructions in the agent spawn prompt
 3. Pass the specific files and context to review
-4. **Set the model per the table above** on the Agent tool call (`model: "opus"` — the alias always resolves to the newest Opus the CLI supports)
-5. **Tell each agent to reason at maximum depth (ultrathink)** before answering — exhaustive analysis, edge-case enumeration, and self-critique, matching the latest Opus's deepest reasoning
-6. **Tell each agent to keep their *written* response under 500 words** — deep reasoning, concise findings only, no filler
+4. Tell each agent to think the problem through fully, then keep the written report under 500 words, real issues only
 
-Example spawn pattern (every teammate runs on the latest Opus, reasoning at ultrathink depth):
+Example:
 ```
 Agent({
   description: "Jazelei frontend review",
   model: "opus",
-  prompt: "[instructions from @agents/jazelei.md]\n\nReview these files: [files]\nThink at maximum depth (ultrathink) before answering — reason exhaustively through edge cases and alternatives and self-critique — then keep your written response under 500 words. Only flag real issues."
+  prompt: "[instructions from @agents/jazelei.md]\n\nReview these files: [files]\nThink it through fully, edge cases included. Report under 500 words, real issues only."
 })
 
 Agent({
   description: "Omhar backend review",
   model: "opus",
-  prompt: "[instructions from @agents/omhar.md]\n\nReview these files: [files]\nThink at maximum depth (ultrathink) before answering — reason exhaustively through edge cases and alternatives and self-critique — then keep your written response under 500 words. Only flag real issues."
+  prompt: "[instructions from @agents/omhar.md]\n\nReview these files: [files]\nThink it through fully, edge cases included. Report under 500 words, real issues only."
 })
 ```
 
 ## STEP 3: Bryl's Own Review
 
-After receiving teammate reports, perform your own review as Bryl using @agents/bryl.md:
-- Scope management
-- Risk assessment
-- Cross-team conflict resolution
-- Requirements validation
+After the reports come back, do your own pass with @agents/bryl.md ("How you decide"): scope, risk, conflicts, requirements.
 
 ## STEP 4: Synthesize Unified Team Recommendation
 
