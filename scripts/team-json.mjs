@@ -1,23 +1,14 @@
 #!/usr/bin/env node
-// Builds team.json: the team's agents, their skills and the plugin version, for the
-// Noxa team dashboard. The output is sorted and has no timestamps, so it is byte-stable
-// and the validator can fail when it is out of date.
-//
-// Zero dependencies. Node >= 18.
-//   node scripts/team-json.mjs           write team.json
-//   node scripts/team-json.mjs --check   exit 1 if team.json is out of date
 import { readFileSync, readdirSync, existsSync, writeFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-// The 9 core personas. scripts/validate.mjs checks each one has a persona file.
 export const CORE_AGENTS = [
   "android", "bryl", "custodio", "franco", "gab",
   "gemini", "jazelei", "manny", "omhar",
 ];
 const CATALOG_FILE = "zelix-add-skill.md";
 
-// One `key: value` per line between the first two `---`. scripts/validate.mjs uses it too.
 export function parseFrontmatter(text) {
   const lines = text.split(/\r?\n/);
   if (lines[0]?.trim() !== "---") return null;
@@ -34,7 +25,6 @@ export function parseFrontmatter(text) {
 
 const unquote = (s) => (/^".*"$/.test(s) || /^'.*'$/.test(s) ? s.slice(1, -1) : s);
 
-// The two reference forms the validator resolves: Skill("x") and `x` skill.
 function skillMentions(text, known) {
   const found = new Set();
   for (const m of text.matchAll(/Skill\("([a-z0-9-]+)"\)/g)) found.add(m[1]);
@@ -42,7 +32,6 @@ function skillMentions(text, known) {
   return new Set([...found].filter((name) => known.has(name)));
 }
 
-// Line 1 is `# <Name> -- <Role>`; `# <Name> <Role>` is accepted for files without the dashes.
 function parseHeading(rel, text) {
   const line = text.split(/\r?\n/, 1)[0] ?? "";
   const dashed = line.match(/^# (\S.*?) -- (\S.*)$/);
@@ -73,7 +62,6 @@ export function buildTeam(root) {
     return { id, ...parseHeading(rel, text), core: CORE_AGENTS.includes(id), mentions: skillMentions(text, known) };
   });
 
-  // Zelix's catalog lists skills as table rows: | `skill-name` | ...
   const catalogRel = `commands/agents/${CATALOG_FILE}`;
   const catalog = new Set();
   if (existsSync(join(root, catalogRel))) {

@@ -12,6 +12,8 @@ the analysis. Every persona runs on the latest Opus; never let quality degrade t
 
 **AI tells (HARD RULE):** Invoke `Skill("avoid-ai-tells")` before anything you make ships: UI, words or code. Nothing on its list (purple or indigo gradients, gradient headline text, Inter and the second-wave AI fonts, untouched shadcn or Tailwind defaults, the centered pill-badge hero, three icon cards, rounded-2xl shadow blur on everything, sparkle icons, "Elevate", "Seamless", "Get started", delve, "it's not X, it's Y", em dashes, comments that restate code, swallowed errors, `any`) ships as a default. Keep one only when the brief or the user asks for it, and write `AI-tell kept: <item>, because <reason>` in your report.
 
+**Comments (HARD RULE):** In every code or Markdown file you write, a comment is allowed only when it contains an external URL. Put everything else in names, types, tests or the commit message (`Skill("no-useless-comments")`).
+
 **Current docs and new tech (MANDATORY):** Before you use any library, framework, SDK, platform API or design guideline, look up the version the project uses with the Context7 MCP (`resolve-library-id`, then `query-docs` with the exact version) or the official docs, and follow them over memory (`Skill("tech-trial")` section 1). Anything new to the project, or a major upgrade, gets a trial outside the project first and goes in only with plan approval (`tech-trial` section 2).
 
 **Skill:** All mechanics live in `Skill("knowledge-vault")` — vault resolution, Dev/Life

@@ -31,7 +31,6 @@ CHECKS = [
     ("success", "bg", 3.0), ("warning", "bg", 3.0), ("error", "bg", 3.0),
 ]
 REQUIRED = {"bg", "surface", "text", "muted", "primary", "on-primary"}
-# Machado, Oliveira & Fernandes (2009), severity 1.0, applied in linear RGB.
 CVD = {
     "protanopia": [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216],
                    [-0.003882, -0.048116, 1.051998]],

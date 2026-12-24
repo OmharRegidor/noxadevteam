@@ -28,7 +28,6 @@ from pathlib import Path
 HOME = Path(os.environ.get("NOXA_FONT_HOME", Path.home() / ".cache/noxadevteam/font-and-palette"))
 GOOGLE_META = "https://fonts.google.com/metadata/fonts"
 FONTSHARE_LIST = "https://api.fontshare.com/v2/fonts?limit=200"
-# Google serves woff2 only to browsers it recognises.
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 DAY = 24 * 3600
@@ -51,7 +50,7 @@ def cached(name, url):
 
 def google_fonts():
     text = cached("google.json", GOOGLE_META)
-    data = json.loads(text[text.index("{"):])  # the file starts with an anti-JSON prefix
+    data = json.loads(text[text.index("{"):])
     out = []
     for f in data["familyMetadataList"]:
         if not f.get("isOpenSource", True):

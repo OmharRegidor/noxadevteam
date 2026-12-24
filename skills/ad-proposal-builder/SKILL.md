@@ -612,10 +612,10 @@ Full-screen overlay on page load. Content is hidden (`display: none` on `.contai
 - `sessionStorage` persistence so the user doesn't re-enter on every page interaction
 - Enter key bound to submit
 
-**Access code convention**: Use client name + year (e.g. `HERA2026`, `GALAXY2026`). Stored in a JS constant. Send the code to the client separately via WhatsApp. Always add a comment in the code telling the user where to change it:
+**Access code convention**: Use client name + year (e.g. `HERA2026`, `GALAXY2026`). Stored in a JS constant. Send the code to the client separately via WhatsApp. Tell the user where to change it in your report:
 
 ```javascript
-const ACCESS_CODE = 'CLIENTNAME2026'; // Change this to client-specific code
+const ACCESS_CODE = 'CLIENTNAME2026';
 ```
 
 **Case-insensitive matching is mandatory.** The password check must normalise input with `.trim().toUpperCase()` (or equivalent) before comparing. This means `ALIGN2026`, `Align2026`, and `align2026` all unlock the gate. Clients type codes on mobile keyboards that auto-capitalise unpredictably, so strict casing creates unnecessary friction.

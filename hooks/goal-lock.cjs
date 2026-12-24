@@ -1,31 +1,4 @@
 #!/usr/bin/env node
-/**
- * Noxa goal lock: the team's own /goal.
- *
- * Built on the same thing Claude Code's /goal uses: a Stop hook that blocks the
- * turn from ending until a finish line is reached. The finish line is a goal
- * lock file the run writes when the build lock starts:
- *
- *   .noxa/<slug>/goal-lock.json
- *   { "slug": "...", "maxAttempts": 5, "attempts": 0, "state": "running",
- *     "goals": [{ "id": "G1", "text": "...", "status": "not done" }] }
- *
- * Two events, one script:
- *   PostToolUse (Write|Edit|MultiEdit): when a goal-lock.json is written without a
- *     session_id, stamp this session's id, so the lock holds only the session that
- *     made it, never the user's other open sessions.
- *   Stop: for each running lock owned by this session,
- *     - every goal "done" or "waiting on you"  -> state "reached", block once:
- *       "show the user the goal table"
- *     - attempts reached maxAttempts           -> state "stopped", block once:
- *       "stop fixing, report what blocks each goal"
- *     - otherwise                              -> attempts + 1, block: "keep going"
- *   A lock that is "reached" or "stopped" never blocks again.
- *
- * Fail-open: any error, a missing or malformed lock, or NOXA_GOAL_LOCK=off allows
- * the stop. While background agents are still running the stop is allowed too,
- * because their results wake the session again.
- */
 "use strict";
 
 const fs = require("fs");

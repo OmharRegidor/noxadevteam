@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.44.0",
+  "pluginVersion": "1.45.0",
   "agents": [
     {
       "id": "android",
@@ -657,9 +657,9 @@
     },
     {
       "name": "no-useless-comments",
-      "description": "This skill should be used after code is written and before it is reviewed or shipped, to remove code comments that add nothing - comments that repeat what the code says, narrate the change (\"added X\", \"now uses Y\"), leave dead commented-out code, or hide a workaround - and to fix the real problem a workaround comment points to. Keeps comments that carry a reason the code cannot show, licence headers and real constraints, and offers to turn a \"do not change\" comment into a check. Runs in the Completion Mandate after /simplify, on the run's changed files only. Jazelei and Omhar fix, Franco confirms nothing broke. Adapted from Lauren Tan's pstack (`no-comments`, MIT). Triggers on 'too many comments', 'useless comments', 'clean up comments', 'AI comments', 'remove comments', 'comment slop'.",
+      "description": "HARD RULE for every agent that writes or edits a code or Markdown file. A comment is allowed only when it links to an external URL. Everything else a comment would say goes into a clearer name, a type, a test or the commit message. Covers code comments, hidden Markdown comments and side notes in instruction files. scripts/scan.py lists every comment that breaks the rule. Runs while building and again in the Completion Mandate. Triggers on 'no comments', 'too many comments', 'few comments', 'useless comments', 'clean up comments', 'remove comments', 'AI comments', 'comment slop', 'trim this skill', 'shorten CLAUDE.md'.",
       "vendored": true,
-      "group": "unplaced"
+      "group": "everyone"
     },
     {
       "name": "noxa-memory",

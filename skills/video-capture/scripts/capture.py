@@ -28,19 +28,17 @@ import sys
 import time
 from pathlib import Path
 
-PINS = ["playwright==1.60.0", "imageio-ffmpeg==0.6.0"]      # the versions this tool was tested with
+PINS = ["playwright==1.60.0", "imageio-ffmpeg==0.6.0"]
 TOOL_HOME = Path(os.environ.get("NOXA_VIDEO_HOME", str(Path.home() / ".cache" / "noxadevteam" / "video-capture")))
 VENV = TOOL_HOME / "venv"
 READY = TOOL_HOME / ".ready-v2"
 IS_WIN = os.name == "nt"
 MARKER = ".noxa-video-run"
 MARKER_TEXT = "created by video-capture; safe to delete with `capture.py clean`\n"
-SHEET_COLS, SHEET_ROWS = 4, 3                               # 12 tiles per contact sheet
+SHEET_COLS, SHEET_ROWS = 4, 3
 EXIT_LOAD_FAILED, EXIT_BLOCKED, EXIT_PAGE_ERROR = 4, 5, 8
 TXT = {"text": True, "encoding": "utf-8", "errors": "replace"}
-# Our own dev server: cookie banners are left alone and bot-check rules do not apply.
 LOCAL_RE = re.compile(r"^https?://(localhost|[a-z0-9.-]+\.localhost|127(\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(:|/|$)", re.I)
-# net errors that mean "nothing is listening", as opposed to a route that answered badly
 UNREACHABLE = ("ERR_CONNECTION_REFUSED", "ERR_NAME_NOT_RESOLVED", "ERR_ADDRESS_UNREACHABLE",
                "ERR_CONNECTION_TIMED_OUT", "ERR_INTERNET_DISCONNECTED", "NS_ERROR_CONNECTION_REFUSED",
                "NS_ERROR_UNKNOWN_HOST", "NS_ERROR_NET_TIMEOUT")
@@ -54,8 +52,6 @@ def die(msg, code=2):
     log("error: " + msg)
     sys.exit(code)
 
-
-# ---------------------------------------------------------------- bootstrap
 
 def venv_python():
     return VENV / ("Scripts/python.exe" if IS_WIN else "bin/python")
@@ -76,7 +72,7 @@ def bootstrap():
                                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
     if not (READY.exists() and healthy):
         if VENV.exists() and not healthy:
-            shutil.rmtree(str(VENV), ignore_errors=True)     # a half-built venv never repairs itself
+            shutil.rmtree(str(VENV), ignore_errors=True)
         log("first run: installing the tool into %s" % TOOL_HOME)
         log("  about 190 MB here, plus about 190 MB of headless Chromium in Playwright's browser cache")
         try:
@@ -88,14 +84,14 @@ def bootstrap():
             subprocess.check_call([py, "-m", "pip", "install", "-q", "--disable-pip-version-check"] + PINS)
             subprocess.check_call([py, "-m", "playwright", "install", "chromium", "--only-shell"])
         except (subprocess.CalledProcessError, OSError) as e:
-            shutil.rmtree(str(VENV), ignore_errors=True)     # so the next attempt starts clean
+            shutil.rmtree(str(VENV), ignore_errors=True)
             die("install failed (%s). Fix the cause shown above, then run `setup` again. If it keeps failing, "
                 "delete %s and retry. On Linux you may also need: sudo %s -m playwright install-deps chromium"
                 % (e, TOOL_HOME, venv_python()), 6)
         READY.write_text(" ".join(PINS) + "\n")
         log("install complete")
     cmd = [str(venv_python()), os.path.abspath(__file__)] + sys.argv[1:]
-    if IS_WIN:                              # execv on Windows does not hand over the console cleanly
+    if IS_WIN:
         sys.exit(subprocess.call(cmd))
     os.execv(cmd[0], cmd)
 
@@ -135,13 +131,11 @@ def probe_video(video):
     return duration, (float(fps.group(1)) if fps else None)
 
 
-# ---------------------------------------------------------------- run dirs
-
 def new_run_dir(out, name):
     base = Path(out).expanduser()
     base.mkdir(parents=True, exist_ok=True)
     stem = "%s-%s" % (re.sub(r"[^a-zA-Z0-9]+", "-", name).strip("-")[:40] or "run", time.strftime("%Y%m%d-%H%M%S"))
-    for i in range(100):                    # two runs in the same second must not collide
+    for i in range(100):
         run = base / (stem if i == 0 else "%s-%d" % (stem, i + 1))
         try:
             run.mkdir(mode=0o700)
@@ -151,9 +145,7 @@ def new_run_dir(out, name):
     else:
         die("could not create a run folder in %s" % base)
     (run / MARKER).write_text(MARKER_TEXT)
-    # A .gitignore holding "*" keeps the whole run out of git in ANY repo, whatever that repo ignores.
     (run / ".gitignore").write_text("*\n")
-    # A stub manifest means a run that fails halfway can still be deleted with `clean`.
     (run / "manifest.json").write_text(json.dumps({"tool": "video-capture", "status": "incomplete"}))
     log("run_dir: %s" % run)
     return run
@@ -184,8 +176,6 @@ def write_manifest(run, data):
     data.setdefault("status", "complete")
     (run / "manifest.json").write_text(json.dumps(data, indent=2))
 
-
-# ---------------------------------------------------------------- frames
 
 def tiled(video, run, folder, prefix, vf_pre, fps, width, cols, rows, max_images, warnings):
     """Run fps -> showinfo -> tile and return [(file, [times])]. Labels are the times of the frames FFmpeg
@@ -241,7 +231,7 @@ def extract_frames(video, run, a, warnings):
             end = min(end, duration)
             if fps and a.detail_fps > fps + 0.5:
                 warnings.append("--detail-fps %.0f is above the video's %.0f fps; extra tiles repeat frames." % (a.detail_fps, fps))
-            if fps:                                   # start on the frame that is on screen at `start`
+            if fps:
                 start = math.floor(start * fps + 1e-6) / fps
             wanted = int(round((end - start) * a.detail_fps))
             if wanted > 150:
@@ -263,8 +253,6 @@ def parse_window(text):
         die("--window must look like 2.0-3.5 (start-end in seconds)")
     return float(m.group(1)), float(m.group(2))
 
-
-# ---------------------------------------------------------------- page probes
 
 ANIM_PROBE = r"""
 (() => {
@@ -374,8 +362,6 @@ LIB_PROBE = r"""
 })()
 """
 
-# Only buttons INSIDE a consent banner are ever clicked, so QA of our own app never presses a real "OK".
-# Decline first: accepting would tell the site's analytics that a consenting visitor arrived, when it was a bot.
 COOKIE_PROBE = r"""
 () => {
   const decline = ['decline', 'decline all', 'reject', 'reject all', 'deny', 'only necessary', 'necessary only',
@@ -410,10 +396,8 @@ COOKIE_PROBE = r"""
 }
 """
 
-# A real challenge page is short and has a telltale title. An article that merely mentions "captcha" is neither.
 BLOCK_TITLES = ["just a moment", "attention required", "access denied", "verify you are human",
                 "are you a robot", "security check", "ddos-guard"]
-# Not bare "captcha": the standard reCAPTCHA notice ("protected by reCAPTCHA") sits on ordinary forms.
 BLOCK_SIGNS = BLOCK_TITLES + ["checking your browser", "enable javascript and cookies to continue"]
 SYNC_COLORS = {"start": (255, 0, 255), "loaded": (255, 255, 0), "end": (0, 255, 255)}
 
@@ -424,8 +408,6 @@ def flash_marker(page, which, video_width):
     Finding these flashes in the video ties the step clock to the video clock."""
     r, g, b = SYNC_COLORS[which]
     try:
-        # A phone page with no viewport tag is laid out about 980px wide and shrunk into the video,
-        # so size the square from the page's own layout width. It then shows as about 16 video pixels.
         page.evaluate("""([r,g,b,vw]) => new Promise(res => {
             const d = document.createElement('div');
             const px = Math.ceil(16 * Math.max(1, (document.documentElement.clientWidth || vw) / vw));
@@ -459,11 +441,11 @@ def find_markers(video, video_width):
     for name, hits in match.items():
         i = 0
         while i < n:
-            if hits[i] and i > 0 and not hits[i - 1]:      # a flash already on at frame 0 lost its start
+            if hits[i] and i > 0 and not hits[i - 1]:
                 j = i
                 while j < n and hits[j]:
                     j += 1
-                if j < n and times[j - 1] - times[i] <= 0.6:    # a short flash, then gone
+                if j < n and times[j - 1] - times[i] <= 0.6:
                     found[name] = times[i]
                     break
                 i = j
@@ -498,8 +480,6 @@ def sync_timeline(video, marks, t0, timeline, warnings, video_width):
     return out
 
 
-# ---------------------------------------------------------------- record
-
 ANIM_PROBE = ANIM_PROBE.replace("eval(LIBS)", "eval(%s)" % json.dumps(LIB_PROBE))
 
 
@@ -520,7 +500,7 @@ def do_steps(page, steps, dwell_ms, t0, timeline, warnings, max_seconds):
                 if kind in ("move", "sweep"):
                     entry["action_s"] = now()
                 if kind == "hover":
-                    page.hover(arg, timeout=5000)           # scrolls the element into view first
+                    page.hover(arg, timeout=5000)
                 elif kind == "click":
                     page.click(arg, timeout=5000)
                 elif kind == "press":
@@ -550,7 +530,7 @@ def do_steps(page, steps, dwell_ms, t0, timeline, warnings, max_seconds):
                     warnings.append("SCROLL STOPPED EARLY: %s (%s)." % (raw, entry["status"][9:]))
             else:
                 raise ValueError("unknown step kind '%s'" % kind)
-        except Exception as e:  # a missing selector must not kill the recording
+        except Exception as e:
             entry["status"] = "failed: %s" % str(e).splitlines()[0][:160]
             warnings.append("STEP FAILED: %s (%s). The video does not show this step." % (raw, entry["status"][8:]))
         timeline.append(entry)
@@ -598,9 +578,9 @@ def scroll(page, mode, t0, max_seconds):
     vp = page.viewport_size or {"width": 1440, "height": 900}
     page.mouse.move(vp["width"] / 2, vp["height"] / 2)
     last, stuck = None, 0
-    pause = 650 if mode == "tour" else 250      # tour pauses so reveals can play; fast and bottom do not
+    pause = 650 if mode == "tour" else 250
     while time.monotonic() - t0 < max_seconds:
-        for _ in range(5):                       # about 600 px per burst
+        for _ in range(5):
             page.mouse.wheel(0, 120)
             page.wait_for_timeout(45)
         page.wait_for_timeout(pause)
@@ -610,7 +590,7 @@ def scroll(page, mode, t0, max_seconds):
             return "ok: reached the bottom"
         stuck = stuck + 1 if y == last else 0
         last = y
-        if stuck >= 4:                           # a custom scroller that wheel events do not move
+        if stuck >= 4:
             page.wait_for_timeout(600)
             return "stopped: the page stopped moving before the bottom"
     return "stopped: --max-seconds reached before the bottom"
@@ -727,11 +707,11 @@ def cmd_record(a):
             marks["end"] = flash_marker(page, "end", vp["width"])
 
         try:
-            page.wait_for_timeout(150)          # let the last pushes arrive
+            page.wait_for_timeout(150)
         except Exception:
             pass
         anim = collected
-        for url_libs in page_libs.values():                  # libraries from every page visited, not just the last
+        for url_libs in page_libs.values():
             for lib in url_libs:
                 if lib not in libs:
                     libs.append(lib)
@@ -739,7 +719,7 @@ def cmd_record(a):
             libs = page.evaluate(LIB_PROBE) if not load_failed else []
         except Exception:
             libs = []
-        if not collected["list"] and not collected["events"]:     # push unavailable: fall back to the final page
+        if not collected["list"] and not collected["events"]:
             try:
                 fb = page.evaluate("window.__noxaAnim ? {list: window.__noxaAnim.list, events: window.__noxaAnim.events} : null")
                 if fb:
@@ -824,8 +804,6 @@ def screen_input(a):
 
 
 def cmd_screen(a):
-    # Recording the screen captures whatever is on it: messages, email, passwords. The user turns this on
-    # for one command by typing it themselves, e.g.  ! NOXA_ALLOW_SCREEN=1 python3 capture.py screen ...
     if os.environ.get("NOXA_ALLOW_SCREEN") != "1":
         die("screen recording is off. It records everything on the screen, so only the user may turn it on, by "
             "running the command themselves with NOXA_ALLOW_SCREEN=1 in front. Agents: do not set this yourself.", 7)
@@ -891,7 +869,6 @@ def cmd_clean(a):
     if target in (home, Path(target.anchor)) or len(target.parts) < 3:
         die("refusing to delete %s" % target)
     if not is_run_dir(target):
-        # A parent such as .noxa/<slug>/artifacts/reference that holds exactly one run: delete that run only.
         runs = sorted(p for p in target.iterdir() if p.is_dir() and not p.is_symlink() and is_run_dir(p)) if target.is_dir() else []
         if len(runs) != 1:
             die("refusing to delete %s: it is not a video-capture run (needs both the %s marker and manifest.json)%s"
@@ -984,7 +961,7 @@ def main():
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and (sys.argv[1] == "clean" or "-h" in sys.argv or "--help" in sys.argv):
-        main()                              # these need no dependencies
+        main()
     else:
         bootstrap()
         main()

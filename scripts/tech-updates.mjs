@@ -1,15 +1,4 @@
 #!/usr/bin/env node
-// Helper for /noxadevteam:tech-updates. Talks to the Noxa team dashboard and checks
-// what the command staged. Reads NOXA_DASHBOARD_URL and NOXA_DASHBOARD_TOKEN from the
-// shell only (never a file) and never prints the token.
-//
-// Zero dependencies. Node >= 18.
-//   node scripts/tech-updates.mjs pull
-//   node scripts/tech-updates.mjs check-diff
-//   node scripts/tech-updates.mjs mark --branch <name> [--drafted <id,...>] [--no-edit <id,...>]
-//
-// Exit codes: 0 ok · 2 wrong usage · 3 missing variables · 4 token refused
-//             5 dashboard unavailable (no answer, busy 429, too large 413) · 6 staged files not allowed
 import { existsSync, realpathSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -77,7 +66,6 @@ async function call(path, init = {}) {
       const body = await res.json();
       if (typeof body?.detail === "string") detail = `: ${body.detail.slice(0, 200)}`;
     } catch {
-      // no problem-details body; the status code is enough
     }
     throw new ExitError(2, `The dashboard said ${res.status}${detail}`);
   }
@@ -91,7 +79,6 @@ async function call(path, init = {}) {
 const isVendored = (skill) => existsSync(join(ROOT, "skills", skill, "NOTICE.md"));
 const hasSkill = (skill) => /^[a-z0-9-]+$/.test(skill) && existsSync(join(ROOT, "skills", skill, "SKILL.md"));
 
-// JSON with "<" escaped, so text inside a find can never close the untrusted block.
 const safeJson = (value) => JSON.stringify(value, null, 2).replace(/</g, "\\u003c");
 
 async function pull() {
@@ -182,7 +169,6 @@ async function main(argv) {
   throw new ExitError(2, "Usage: node scripts/tech-updates.mjs pull | check-diff | mark --branch <name> [--drafted <ids>] [--no-edit <ids>]");
 }
 
-// Kept local (not imported) so this script runs on its own.
 function isMainModule() {
   if (!process.argv[1]) return false;
   try {

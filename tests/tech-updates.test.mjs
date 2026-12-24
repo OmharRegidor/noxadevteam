@@ -1,6 +1,3 @@
-// Unit tests for scripts/tech-updates.mjs. Node built-in runner, no install:
-//   node --test "tests/*.test.mjs"
-// check-diff runs against a scratch git repo with a copy of the script, never this repo.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
@@ -14,7 +11,6 @@ import { BRANCH_RE, disallowedPaths } from "../scripts/tech-updates.mjs";
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "..", "scripts", "tech-updates.mjs");
 
 function scratchRepo(t) {
-  // realpath: on macOS the temp folder is behind a symlink (/var -> /private/var).
   const root = realpathSync(mkdtempSync(join(tmpdir(), "tech-updates-")));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const files = {
@@ -37,7 +33,6 @@ function scratchRepo(t) {
   return { root, git, edit: (rel, text = "changed\n") => writeFileSync(join(root, rel), text) };
 }
 
-// Runs the script; resolves with { code, stdout, stderr } and never throws on a non-zero exit.
 function run(cwdOrScript, args, env = {}) {
   const script = cwdOrScript.endsWith(".mjs") ? cwdOrScript : join(cwdOrScript, "scripts", "tech-updates.mjs");
   const clean = { PATH: process.env.PATH, HOME: process.env.HOME, ...env };
@@ -141,7 +136,6 @@ test("check-diff exits 6 when deleting a NOTICE.md to unlock a vendored skill", 
   assert.equal((await run(r.root, ["check-diff"])).code, 6);
 });
 
-// Regression: a rename must be checked by both its old and its new path.
 test("check-diff exits 6 when a non-skill file is moved to a new skill path", async (t) => {
   const r = scratchRepo(t);
   mkdirSync(join(r.root, "skills/new-skill"));
@@ -150,7 +144,6 @@ test("check-diff exits 6 when a non-skill file is moved to a new skill path", as
   assert.equal(res.code, 6);
 });
 
-// Regression: a call through a symlinked folder must still run the gate, not exit 0 silently.
 test("check-diff still runs when the repo is reached through a symlink", async (t) => {
   const r = scratchRepo(t);
   r.edit("commands/agents/franco.md");

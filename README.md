@@ -262,7 +262,7 @@ skills/
   goal-and-loop/         # Goal lock (agents keep going until every goal is done), /goal, /loop, /ship and /steward
   test-first/            # TDD: Franco writes failing tests before any code; builders make them pass
   make-it-impossible/    # a mistake made twice becomes a lint, type or test (from Lauren Tan's pstack)
-  no-useless-comments/   # removes comments that repeat the code; fixes hidden workarounds (from pstack)
+  no-useless-comments/   # only comments with an external URL are allowed; scan.py finds the rest
   unit-tests/            # Franco writes unit tests: new logic after builds, one per bug fixed
   hands-off-build/       # Ask everything before the build; no questions after; calls logged in calls-made.md
   goal-check/            # Your goals in goals.md, each acted out on video and judged from the frames

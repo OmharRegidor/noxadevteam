@@ -1,5 +1,3 @@
-// Unit tests for scripts/team-json.mjs. Node built-in runner, no install:
-//   node --test "tests/*.test.mjs"
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";

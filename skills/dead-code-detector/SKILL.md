@@ -42,11 +42,11 @@ If none available, fall back to manual greps below.
 
 Safe to auto-remove without asking:
 - Unused imports
+- Commented-out code in this run's files (git keeps the old version)
 - Unused params (rename to `_<name>` if function signature is part of an interface; otherwise delete)
 
 NOT safe to auto-remove (flag for human decision):
 - Unused exports (might be public API)
-- Commented-out code blocks (might be reference material)
 - Orphan TODOs (might be intentional reminders)
 - Entire unused files
 
@@ -58,10 +58,10 @@ NOT safe to auto-remove (flag for human decision):
 ### Auto-removed (safe)
 - <path>:<line> — unused import `<name>`
 - <path>:<line> — unused param `<name>` (renamed to `_<name>`)
+- <path>:<line>-<line>: commented-out block (<lines> lines)
 
 ### Flagged for human decision
 - <path>:<line> — unused export `<name>` (zero references in codebase)
-- <path>:<line>-<line> — commented-out block (<lines> lines)
 - <path>:<line> — orphan TODO without ticket ref
 
 ### Tool used

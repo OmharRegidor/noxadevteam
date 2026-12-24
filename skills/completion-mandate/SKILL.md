@@ -31,9 +31,8 @@ Apply mechanical cleanups, prove they're safe, then record the learning.
    consolidate the obvious duplications, list the rest.
 4. **`Skill("dead-code-detector")`** — remove unused exports / imports / params / dead blocks the
    run introduced.
-4b. **`Skill("no-useless-comments")`** — delete comments that only repeat the code, clarify the
-   code they excuse, fix the workaround a comment hides (in this run's lanes), and list
-   constraint comments that could become checks.
+4b. **`Skill("no-useless-comments")`** — run its `scripts/scan.py` on the run's changed files
+   and clear every comment that has no external URL.
 5. **Re-run the gate** — invoke `Skill("nine-gate-quality")` (`slug`, `target`, `cap`) to prove the
    cleanups (steps 1–4) didn't break anything. If a cleanup broke a gate: prefer to **fix** it (the
    gate's own fix loop handles owner dispatch); if a specific cleanup can't be made safe within the
@@ -64,7 +63,7 @@ Apply mechanical cleanups, prove they're safe, then record the learning.
 - /code-review: <clear fixes applied>
 - code-reuse-auditor: <duplications consolidated>
 - dead-code-detector: <unused code removed>
-- no-useless-comments: <deleted / clarified / workarounds fixed / kept>
+- no-useless-comments: <removed / kept with a URL / workarounds fixed / open>
 
 ## Made impossible
 - <class> · level · check · proven on <past mistake>   (or: "none")

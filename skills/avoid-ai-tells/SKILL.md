@@ -110,8 +110,7 @@ world, at the end of the day.
 
 ## 3. Code tells
 
-- Comments that restate the code (`// increment i`, `// return the result`), or more comment than
-  the surrounding file uses.
+- Any comment without an external URL (`no-useless-comments`).
 - `try/catch` around code that cannot throw, or a catch that logs and swallows the error.
 - Null checks on values the types already guarantee; re-validating input already validated at the
   edge.

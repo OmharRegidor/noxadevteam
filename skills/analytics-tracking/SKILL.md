@@ -79,7 +79,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 Since the client's GTM ID is typically not available during the build, use a clear placeholder:
 
 ```html
-<!-- Replace GTM-XXXXXXX with client's GTM container ID -->
 ```
 
 Include this comment directly above both snippets. Flag in the deliverable notes that the GTM ID needs to be inserted before going live.
@@ -451,7 +450,7 @@ GA4 CONVERSIONS TO MARK:
 - [ ] GTM head snippet present in `<head>` (after charset/viewport, before fonts)
 - [ ] GTM noscript snippet present immediately after `<body>`
 - [ ] `window.dataLayer` initialised before GTM snippet
-- [ ] GTM ID placeholder clearly commented
+- [ ] GTM ID placeholder is `GTM-XXXXXXX` and listed in the report
 - [ ] `dns-prefetch` for `googletagmanager.com` in resource hints
 
 **Event tracking:**

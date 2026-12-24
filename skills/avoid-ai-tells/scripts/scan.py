@@ -23,7 +23,6 @@ STYLE = {".css", ".scss"} | CODE | {".html"}
 TEXT = {".md", ".mdx", ".html"} | CODE
 
 RULES = [
-    # id, extensions, regex, message
     ("C1", STYLE, r"(from|via|to)-(indigo|violet|purple|fuchsia)-\d{3}|linear-gradient\([^)]*(#6366f1|#8b5cf6|#a855f7|#7c3aed|indigo|violet|purple)",
      "purple/indigo gradient"),
     ("C2", STYLE, r"bg-clip-text[^\"'\n]*text-transparent|text-transparent[^\"'\n]*bg-clip-text|-webkit-background-clip:\s*text",

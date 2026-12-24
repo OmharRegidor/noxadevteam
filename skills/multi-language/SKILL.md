@@ -541,7 +541,7 @@ waLinks.forEach(link => {
 ## 8. Translation Quality Rules
 
 - Never use raw machine translation (Google Translate) for client-facing content without human review
-- If the builder is generating placeholder translated content, clearly mark it: `<!-- PLACEHOLDER TRANSLATION - NEEDS CLIENT REVIEW -->`
+- If the builder is generating placeholder translated content, mark the element with `data-translation="needs-review"` and list it in the report
 - For Singapore Chinese, use Simplified Chinese (简体中文) unless the client specifically requests Traditional
 - For Singapore Malay, use standard Malay (Bahasa Melayu), not Indonesian (Bahasa Indonesia)
 - Brand names, proper nouns, and pricing should generally stay in English even in the translated version

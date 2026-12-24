@@ -9,6 +9,7 @@ Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lau
 ## Local modifications
 
 Rewritten for Noxa's Dev Team, not copied: the method is hers, the wording, owners (Bryl, Omhar,
-Jazelei, Franco), steps and hooks into the team's pipelines are ours.
+Jazelei, Franco), steps and hooks into the team's pipelines are ours. Since v1.45.0
+the rule is stricter than upstream: only comments with an external URL stay. `scripts/scan.py` is ours.
 
 To refresh: re-read upstream, carry over any change to the method, and update the commit SHA.

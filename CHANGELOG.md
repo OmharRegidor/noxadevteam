@@ -3,6 +3,22 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.45.0] - 2026-12-23
+
+### Changed
+- **Comments only with an external URL.** `no-useless-comments` is now a hard rule for every agent:
+  a comment in a code or Markdown file stays only when it contains an external URL. "Why" comments
+  move into names, types, tests, commit messages or `decisions.md`. Lines a tool reads
+  (`eslint-disable`, `#!`, licence headers) are not comments.
+- **Markdown and instruction files:** no hidden comments, side notes or history; each rule once, in
+  one line.
+- Skills that told agents to add a comment (`ad-proposal-builder`, `analytics-tracking`,
+  `multi-language`) now say to list it in the report.
+- The plugin's own hooks, scripts and tests follow the rule.
+
+### Added
+- **`no-useless-comments/scripts/scan.py`** lists every comment that breaks the rule, with tests.
+
 ## [1.44.0] - 2026-12-23
 
 Ideas adapted from Damola Akinleye's [interface-design](https://github.com/Dammyjay93/interface-design)

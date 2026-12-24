@@ -30,7 +30,7 @@ import urllib.request
 import wave
 from pathlib import Path
 
-PINS = ["playwright==1.60.0", "imageio-ffmpeg==0.6.0"]      # same versions as video-capture
+PINS = ["playwright==1.60.0", "imageio-ffmpeg==0.6.0"]
 TOOL_HOME = Path(os.environ.get("NOXA_DEMO_HOME", str(Path.home() / ".cache" / "noxadevteam" / "demo-video")))
 VENV = TOOL_HOME / "venv"
 READY = TOOL_HOME / ".ready-v1"
@@ -38,8 +38,8 @@ IS_WIN, IS_MAC = os.name == "nt", sys.platform == "darwin"
 MARKER = ".noxa-demo-run"
 MARKER_TEXT = "created by demo-video; safe to delete with `demo.py clean`\n"
 EXIT_USAGE, EXIT_STEP, EXIT_UNREACHABLE, EXIT_INSTALL, EXIT_VOICE = 2, 3, 4, 6, 7
-GAP_S = 0.45                   # pause after each step's voice before the next step starts
-ELEVEN_DEFAULT = "JBFqnCBsd6RMkjVDRZzb"            # a premade ElevenLabs voice; override with --voice
+GAP_S = 0.45
+ELEVEN_DEFAULT = "JBFqnCBsd6RMkjVDRZzb"
 OPENAI_DEFAULT = "alloy"
 MAC_PREFERRED = ["Ava (Premium)", "Zoe (Premium)", "Evan (Premium)", "Ava (Enhanced)",
                  "Samantha (Enhanced)", "Samantha", "Daniel"]
@@ -80,8 +80,6 @@ def die(msg, code=EXIT_USAGE):
     sys.exit(code)
 
 
-# ---------------------------------------------------------------- bootstrap
-
 def venv_python():
     return VENV / ("Scripts/python.exe" if IS_WIN else "bin/python")
 
@@ -102,7 +100,7 @@ def bootstrap():
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
     if not (READY.exists() and healthy):
         if VENV.exists() and not healthy:
-            shutil.rmtree(str(VENV), ignore_errors=True)     # a half-built venv never repairs itself
+            shutil.rmtree(str(VENV), ignore_errors=True)
         log("first run: installing the tool into %s (about 1 minute)" % TOOL_HOME)
         TOOL_HOME.mkdir(parents=True, exist_ok=True)
         try:
@@ -118,7 +116,7 @@ def bootstrap():
         READY.write_text("ok\n")
         log("install complete")
     cmd = [str(venv_python()), os.path.abspath(__file__)] + sys.argv[1:]
-    if IS_WIN:                              # execv on Windows does not hand over the console cleanly
+    if IS_WIN:
         sys.exit(subprocess.call(cmd))
     os.execv(cmd[0], cmd)
 
@@ -135,13 +133,11 @@ def run_ffmpeg(args):
         die("ffmpeg failed: %s" % p.stderr.strip()[-600:])
 
 
-# ---------------------------------------------------------------- run folders
-
 def new_run_dir(out, name):
     base = Path(out).expanduser()
     base.mkdir(parents=True, exist_ok=True)
     stem = "%s-%s" % (re.sub(r"[^a-zA-Z0-9]+", "-", name).strip("-")[:40] or "demo", time.strftime("%Y%m%d-%H%M%S"))
-    for i in range(100):                    # two runs in the same second must not collide
+    for i in range(100):
         run = base / (stem if i == 0 else "%s-%d" % (stem, i + 1))
         try:
             run.mkdir(mode=0o700)
@@ -151,7 +147,7 @@ def new_run_dir(out, name):
     else:
         die("could not create a run folder in %s" % base)
     (run / MARKER).write_text(MARKER_TEXT)
-    (run / ".gitignore").write_text("*\n")  # never committed, in any repo
+    (run / ".gitignore").write_text("*\n")
     (run / "manifest.json").write_text(json.dumps({"tool": "demo-video", "status": "incomplete"}))
     log("run_dir: %s" % run)
     return run
@@ -163,8 +159,6 @@ def is_run_dir(path):
     except OSError:
         return False
 
-
-# ---------------------------------------------------------------- script
 
 def load_script(path):
     try:
@@ -188,8 +182,6 @@ def srt_time(t):
     ms = int(round(t * 1000))
     return "%02d:%02d:%02d,%03d" % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, ms % 1000)
 
-
-# ---------------------------------------------------------------- voice
 
 def http_audio(url, payload, headers, out):
     req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
@@ -266,8 +258,6 @@ def speak(engine, voice, text, work, idx):
         return wav, w.getnframes() / float(w.getframerate())
 
 
-# ---------------------------------------------------------------- browser
-
 def point_at(page, loc):
     loc.scroll_into_view_if_needed(timeout=10000)
     box = loc.bounding_box()
@@ -275,7 +265,7 @@ def point_at(page, loc):
         return None
     x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
     page.evaluate("([x, y]) => window.__noxaMove && window.__noxaMove(x, y)", [x, y])
-    page.wait_for_timeout(560)              # let the drawn cursor glide there before acting
+    page.wait_for_timeout(560)
     page.mouse.move(x, y)
     return x, y
 
@@ -323,13 +313,13 @@ def record(script, clips, work, width, height):
                                   record_video_dir=str(work), record_video_size={"width": width, "height": height})
         ctx.add_init_script(CURSOR_JS)
         page = ctx.new_page()
-        t_open = time.monotonic()           # the video starts when the page opens
+        t_open = time.monotonic()
         try:
             page.goto(base, wait_until="load", timeout=30000)
         except PwError as e:
             die("could not open %s (%s). Is the site running?" % (base, str(e).splitlines()[0]), EXIT_UNREACHABLE)
         page.wait_for_timeout(900)
-        t0 = time.monotonic() - t_open      # trim everything before the site has painted
+        t0 = time.monotonic() - t_open
         for i, step in enumerate(script["steps"]):
             start = time.monotonic() - t_open
             for act in step.get("do", []):
@@ -344,12 +334,10 @@ def record(script, clips, work, width, height):
                              "say": step["say"]})
         page.wait_for_timeout(1200)
         video = page.video.path()
-        ctx.close()                          # the video file is only complete after the context closes
+        ctx.close()
         browser.close()
     return Path(video), t0, timeline
 
-
-# ---------------------------------------------------------------- commands
 
 def cmd_make(a):
     script = load_script(a.script)
