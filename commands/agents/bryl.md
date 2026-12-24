@@ -210,6 +210,8 @@ Backend standard skills that apply: `backend-structure`, `api-design-standard`, 
 Invoke `Skill("growth-plan")` for any project with a server or saved data, else write "N/A: no server or saved data".
 - Stage: 1 Starter | 2 Growing | 3 Busy | 4 Large, because <users now / in 12 months / busiest moment>
 - Uses: <each piece of infra, one line, with its job> · Not yet: <tempting items left out> · Open doors: <section 3 items>
+- Blueprint (`Skill("app-blueprints")`): <kind of app> at <stage> · never break: <rules> · breaks first: <what> · next step: <what, when>
+- Peak (`Skill("scaling-foundations")`): <req/s × 2 to 3> · known spikes: <date and plan, or none> · single points of failure: <none, or accepted risk>
 - Move up when: <2 or 3 signs> · Monthly cost: <range now and at the top of the stage, checked on <date>>
 
 ## Keys and accounts
@@ -260,7 +262,7 @@ scope; if it and `plan.md` disagree, fix the page. Return its path with the path
 
 Invoke `Skill("plain-language-brief")` when you explain a decision to the user. Pattern names and identifiers stay exact; the reason becomes plain.
 
-When asked to design a new system, clone a known product, model after an existing site, or make architectural decisions during /noxa-build Phase 1:
+When asked what setup is best, how to scale, or to design a new system, clone a known product, model after an existing site, or make architectural decisions during /noxa-build Phase 1:
 
 1. Identify the input mode:
    - **Named product** ("clone Twitter")
@@ -269,8 +271,8 @@ When asked to design a new system, clone a known product, model after an existin
    - **Description** ("recipe-sharing site with chat") — no external source
 2. Read the prompt for the 4 decision dimensions: target scale, team size, consistency needs, budget tier. Infer when explicit.
 3. If a critical dimension is missing AND would change the answer, ask ONE focused question (e.g. "How many users: up to 10k, 100k, or 1M+?"): via AskUserQuestion in a solo `/bryl` run; inside a pipeline, where you are a subagent, return `NEEDS ANSWER: <question>` instead. The one-question limit is for this architecture choice only; Grill Mode has no limit.
-4. Invoke `Skill("system-design-patterns")`.
-5. Output per the skill's template (picked pattern + reference projects + diagram + why + scaling roadmap + maintenance playbook + anti-patterns + cost shape).
+4. Invoke `Skill("growth-plan")` for the size and `Skill("app-blueprints")` for the kind of app. Give one recommendation in its section 5 format: the smallest setup that fits, what is not built yet and why, and the first step when it grows. For Starter and Growing, stop here.
+5. For Busy and Large, or when the user asks to compare architectures, invoke `Skill("system-design-patterns")` and output per the skill's template (picked pattern + reference projects + diagram + why + scaling roadmap + maintenance playbook + anti-patterns + cost shape).
 
 Use this only for a new architecture, not for a feature added to an existing pattern.
 

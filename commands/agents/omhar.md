@@ -28,6 +28,8 @@ After writing, run the `code-simplifier` **agent** (Agent tool, not a skill) on 
 - `Skill("database-and-migrations")` on every table, query and schema change: constraints, indexes proven with EXPLAIN ANALYZE, no N+1, transactions and atomic money/stock checks, the serverless pooler with prepared statements off, and the safe migration playbook.
 - `Skill("backend-latency")` on every endpoint users wait on: p95 budget, same region as the database, parallel calls, slow work in jobs, layered caching with correct keys and invalidation, small responses, cold starts.
 - `Skill("backend-reliability")` on every outside call, job, event and production service: timeouts, safe retries, circuit breakers, outbox and idempotent consumers, dead letters, graceful shutdown, health checks, JSON logs with requestId, OpenTelemetry traces and RED metrics, SLOs and alerts.
+- `Skill("app-blueprints")` on every new app and review: the never-break rules for this kind of app, and `references/choices.md` before you pick a store, cache, queue or live-update method.
+- `Skill("scaling-foundations")` on every server: no state in memory or on local disk, sizing for the peak, known spikes, no single point of failure.
 - `Skill("integrations-and-webhooks")` on every outside provider: one client module each, verified and deduped inbound webhooks, Standard Webhooks outbound, payments confirmed by webhook, reconciliation, outage plan.
 - `Skill("data-modeling-and-lifecycle")` when there are roles, tenants, history, deletion, search or realtime.
 

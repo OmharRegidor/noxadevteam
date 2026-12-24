@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.46.0",
+  "pluginVersion": "1.47.0",
   "agents": [
     {
       "id": "android",
@@ -28,6 +28,7 @@
       "role": "Senior Project Manager / Team Lead",
       "core": true,
       "skills": [
+        "app-blueprints",
         "codebase-graph",
         "completion-mandate",
         "contract-authoring",
@@ -41,6 +42,7 @@
         "plan-page",
         "react-best-practices",
         "react-performance",
+        "scaling-foundations",
         "search-visibility",
         "system-design-patterns",
         "triage-tiers",
@@ -114,10 +116,12 @@
       "core": true,
       "skills": [
         "api-and-release-testing",
+        "app-blueprints",
         "cloud-and-privacy",
         "goal-and-loop",
         "growth-plan",
         "performance-testing",
+        "scaling-foundations",
         "supply-chain-security"
       ]
     },
@@ -215,6 +219,7 @@
       "skills": [
         "ai-app-security",
         "api-design-standard",
+        "app-blueprints",
         "appsec-baseline",
         "backend-latency",
         "backend-reliability",
@@ -228,6 +233,7 @@
         "file-size-guard",
         "growth-plan",
         "integrations-and-webhooks",
+        "scaling-foundations",
         "search-visibility",
         "secret-safety",
         "supply-chain-security",
@@ -335,6 +341,12 @@
     {
       "name": "api-design-standard",
       "description": "This skill should be used by Omhar whenever he designs, builds or reviews an HTTP API (REST or JSON endpoints, route handlers, server actions that act as an API, mobile backends), so every endpoint behaves the same way - resource naming and methods, one error format (RFC 9457 problem details, application/problem+json), one schema as the source of the validation, the types and the OpenAPI document, cursor pagination with a maximum page size, filtering and sorting rules, caching headers and ETags, versioning, and retiring endpoints with the Deprecation (RFC 9745) and Sunset (RFC 8594) headers. Jazelei and Android consume it; Franco tests it. Triggers on 'API design', 'REST API', 'endpoint design', 'error format', 'error response', 'problem details', 'RFC 9457', 'OpenAPI', 'Swagger', 'API docs', 'pagination', 'cursor', 'API versioning', 'breaking change', 'deprecate endpoint', 'ETag'.",
+      "vendored": false,
+      "group": "agent"
+    },
+    {
+      "name": "app-blueprints",
+      "description": "This skill should be used by Bryl whenever a new app, website or system is planned, and whenever the user asks what setup, stack or architecture is best for their app, how to scale it, or whether it is over-engineered. Picks the kind of app (public site, booking or internal tool, SaaS, shop, marketplace, mobile app, photo or video, chat or live, AI feature), takes its size from growth-plan, and recommends one setup - what to run now, what not to build yet and why, the rules that kind of app may never break, and the first thing that will need to change as it grows. Omhar and Gab build to it. Triggers on 'best setup', 'what stack', 'what architecture', 'how should I build', 'system design', 'design a system', 'how do I scale', 'scale up', 'do I need Redis', 'do I need microservices', 'cache or replica', 'SQL or NoSQL', 'queue or event', 'is this over-engineered', 'keep it simple'.",
       "vendored": false,
       "group": "agent"
     },
@@ -762,6 +774,12 @@
       "name": "review-animations",
       "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
       "vendored": true,
+      "group": "agent"
+    },
+    {
+      "name": "scaling-foundations",
+      "description": "This skill should be used by Bryl when planning how a system handles its busiest moment, by Omhar when building any server that may run as more than one copy, and by Gab when setting up hosting, load balancers, autoscaling and deploys. Covers the system design basics under every architecture - latency against throughput, sizing for the peak with simple maths, scaling up or out, stateless servers (sessions, tokens, files), how a load balancer picks a server and checks its health, spares for anything every request depends on, planned traffic spikes such as a flash sale, and deploys without downtime (rolling, blue-green, gradual). Triggers on 'load balancer', 'stateless', 'sticky session', 'session store', 'horizontal scaling', 'vertical scaling', 'autoscaling', 'flash sale', 'traffic spike', 'peak traffic', 'throughput', 'capacity', 'napkin math', 'single point of failure', 'failover', 'zero downtime', 'rolling deploy', 'blue-green'.",
+      "vendored": false,
       "group": "agent"
     },
     {

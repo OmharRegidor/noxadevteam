@@ -60,10 +60,12 @@ From cheapest to most effort:
    computed data and outside API results.
    - **Key** includes every input that changes the result, including the tenant or user when the
      data is theirs.
-   - **TTL** on every key; **invalidate** on writes (delete or update the key in the same code path
-     as the write, or by tag).
+   - **TTL** on every key; **invalidate** on writes: delete the key after the write commits, or by
+     tag. Do not overwrite it: two writes at once can leave the older value.
    - **Stampede protection:** when a popular key expires, one request recomputes while others wait
-     or get the stale value (a lock with `SET NX`, or stale-while-revalidate in the cache library).
+     or get the stale value (a lock with `SET NX`, or stale-while-revalidate in the cache library). Add a random
+     part to each TTL so popular keys do not expire together.
+   - **Not found:** cache it too, for a short time, so requests for missing items stop at the cache.
    - The cache is an optimization: the app still works (more slowly) when the cache is down.
 4. **Database:** the right indexes, and materialized views or summary tables for heavy reports,
    refreshed on a schedule or by a job.

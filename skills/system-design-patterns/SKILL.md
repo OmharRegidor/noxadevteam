@@ -7,7 +7,7 @@ description: Pick a web/backend/data architecture for a project. Returns selecte
 
 ## When to invoke
 
-First read the project's growth stage (`growth-plan`). Starter and Growing projects (up to
+First read the project's growth stage (`growth-plan`) and its blueprint (`app-blueprints`). Starter and Growing projects (up to
 10,000 users) use a single app and one managed database; use this catalog for Busy and Large
 stages, or when the brief has a real reason for something bigger.
 

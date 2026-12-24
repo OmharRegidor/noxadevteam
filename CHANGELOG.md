@@ -3,6 +3,27 @@
 All notable changes to the Noxa Dev Team plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [1.47.0] - 2026-12-24
+
+### Added
+- **`scaling-foundations` skill:** the system design basics the team did not have in one place:
+  stateless servers, latency and throughput, sizing for the peak, scaling up or out, load balancing
+  and health checks, single points of failure, known traffic spikes, and deploys without downtime.
+  Bryl adds the peak and known spikes to the plan, Omhar builds to it, Gab runs deploys by it.
+- **`app-blueprints` skill:** one recommended setup for each kind of app at each size: what to run now,
+  what not to build yet and why, the rules it may never break, and what breaks first. Small apps get
+  a small design. Includes a table for common choices and a list of failures by name. Based on
+  [Designed to Scale](https://designed-to-scale.vercel.app) by @DilumSanjaya, in our own words.
+- Backend skills gained the missing pieces: hold, pay, confirm; lock order; when an index is skipped;
+  reading after a write; caching "not found"; retry budget; limits per provider; dropping extras under
+  overload; resumable uploads; and chat messages saved before delivery.
+
+### Changed
+- Audit logs are also protected from Supabase's `service_role`, which skips RLS.
+- Payments and stock movements are corrected with a new row, never edited.
+- A retry with an idempotency key must send the same payload.
+- Rate limits count and record in one atomic step.
+
 ## [1.46.0] - 2026-12-24
 
 ### Changed

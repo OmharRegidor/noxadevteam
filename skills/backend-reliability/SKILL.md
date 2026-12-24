@@ -31,6 +31,9 @@ write, or a lost or doubled event for money or bookings is **P1** (P0 when money
 - At most 3 attempts with exponential backoff and random jitter (about 200 ms, 400 ms, 800 ms on the
   request path; longer in jobs); honour `Retry-After`.
 - Never retry at several layers at once (client + server + job), which multiplies traffic.
+- Keep retries to about 10% of traffic (a retry budget), so they cannot hold a weak service down.
+- **A timeout means unknown, not failed.** For money and bookings, ask the provider for the result, or
+  retry with the same idempotency key, before undoing anything.
 
 ## 3. Circuit breakers and fallbacks
 
@@ -38,6 +41,10 @@ write, or a lost or doubled event for money or bookings is **P1** (P0 when money
   stops calling it after repeated failures for a cool-down period and fails fast instead.
 - Decide the fallback in the plan: a cached value, a degraded feature ("Live availability is
   temporarily unavailable"), or a queued retry. Never a silent wrong answer.
+
+- **Separate limits:** cap the calls in flight per provider, so one slow provider cannot use up every
+  connection.
+- **Overload:** drop extras first (recommendations, prefetch, analytics) and keep login and checkout working.
 
 ## 4. Events: outbox, idempotent consumers, dead letters
 
@@ -83,7 +90,7 @@ service):
   Auto-instrument HTTP, the database client and fetch; export to the platform the project uses
   (Sentry, Grafana, Honeycomb, Datadog, the host's).
 - **Metrics per endpoint (RED):** request **R**ate, **E**rrors, **D**uration (p50, p95, p99); plus
-  queue depth, job failures and dead-letter count.
+  queue depth, age of the oldest job, job failures and dead-letter count.
 - Never log passwords, tokens, keys, card data or personal data beyond IDs (`appsec-baseline`
   section 8).
 

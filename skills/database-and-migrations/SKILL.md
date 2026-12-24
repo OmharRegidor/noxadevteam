@@ -35,6 +35,9 @@ query is P2.
 - **Prove it:** run `EXPLAIN (ANALYZE, BUFFERS)` on every query the main journey runs, with
   realistic data volume (seed a few thousand rows); a sequential scan on a large table for a
   selective query is a finding.
+- **An index is skipped** when the search starts with a wildcard (`LIKE '%x'`), wraps the column in a
+  function (index `lower(email)` instead), leaves out the first column of a composite index, or matches
+  a large share of the rows (use a partial index for the small slice, such as `WHERE status = 'pending'`).
 - Do not add indexes speculatively; each one slows writes. Remove unused ones
   (`pg_stat_user_indexes`).
 - Search text: see `data-modeling-and-lifecycle` section 6.
@@ -59,7 +62,12 @@ query is P2.
     AND qty > 0 RETURNING qty`), or
   - a unique constraint that makes the second insert fail, or
   - `SELECT ... FOR UPDATE` on the row inside the transaction.
-  Never read, check in code, then write in separate statements.
+  Never read, check in code, then write in separate statements. `FOR UPDATE` cannot lock a row that
+  does not exist yet ("no booking for this slot"), so back it with a unique constraint.
+- **Hold, pay, confirm:** save a hold with an expiry and commit, take the payment with no transaction
+  open, then confirm in a second transaction. A job releases expired holds; a payment that lands
+  after the expiry is confirmed if the slot is still free, else refunded.
+- Lock several rows in the same order everywhere (lowest ID first) to avoid deadlocks.
 - Keep transactions short: no outside API calls inside a transaction (use the outbox,
   `backend-reliability` section 4).
 - Retry a transaction on serialization or deadlock errors (SQLSTATE `40001`, `40P01`), a bounded
@@ -78,6 +86,10 @@ Serverless functions open many short-lived connections; Postgres allows few.
 - Create the database client **once per function instance** (module scope), never per request.
 - Other hosts: their pooler (Neon's pooled URL, RDS Proxy, PgBouncer) with the same rules.
 - Put the function's region next to the database (`backend-latency` section 2).
+
+**Read copies (Busy stage and above):** they run slightly behind. After a user writes, read their data
+from the main database for a few seconds; money, stock and permission checks always read the main
+one. A read copy is not a backup.
 
 ## 6. Safe migrations (the playbook)
 

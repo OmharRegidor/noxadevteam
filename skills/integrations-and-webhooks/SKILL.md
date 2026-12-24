@@ -21,6 +21,8 @@ with no timeout, retries or test mode is P1.
   SDK directly, so swapping providers touches one file.
 - Use the official SDK when one exists; pin its version; read its API version and upgrade on
   purpose.
+- **Retrying with an idempotency key:** send the exact same payload, rebuilt from the stored row with no
+  "now" in it. Resend answers a changed payload with `409 invalid_idempotent_request` for 24 hours.
 - Send only the data the provider needs (`ai-app-security` and `cloud-and-privacy` for personal
   data).
 - Development and tests use the provider's **test mode** and test keys; never real charges, emails or
@@ -87,6 +89,8 @@ Follow the **Standard Webhooks** spec so clients can use existing libraries:
 
 - Uploads go straight from the browser to storage with a **pre-signed upload URL** (S3, R2,
   Supabase Storage) that limits type, size and path, not through the app server.
+- Large files go up in parts, so a dropped connection resumes. Save a `pending` row first; a nightly job
+  removes old pending rows, unfinished uploads and files no row points to.
 - Files are private by default and served through short-lived signed URLs; public only for public
   assets (`cloud-and-privacy` section 1).
 - After upload, a job checks the file (type, size, optional malware scan), creates resized versions,

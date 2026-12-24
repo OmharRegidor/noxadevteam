@@ -118,6 +118,7 @@ Severity is for a "no" unless it says otherwise.
 - Key on user ID, API key or JWT `sub` for signed-in callers; on IP only when there is nothing else.
 - Sliding window or token bucket, not fixed window.
 - Counter in Redis or Upstash, not in process memory (**HIGH** when several instances run).
+- Count and record in one atomic step (a Redis script, or one Postgres function under `pg_advisory_xact_lock`). Count-then-insert lets a burst through (**HIGH**).
 - Return `429` with `Retry-After` and the `X-RateLimit-*` headers, never a silent drop or a 200 (**MEDIUM**).
 
 ### Pillar 2: Auth on internal endpoints

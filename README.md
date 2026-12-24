@@ -294,6 +294,8 @@ skills/
   cinematic-scroll-storytelling/ scroll-world-storytelling/ gsap-scrolltrigger-storytelling/
   video-to-superprompt/  # Meng To's scroll storytelling (MIT, see each NOTICE.md)
   growth-plan/           # Build for the real size (1k / 10k / 100k users), no over-engineering, signs to grow, plain words
+  app-blueprints/        # Best setup per kind of app and size, what not to build yet, what breaks first
+  scaling-foundations/   # Stateless servers, load balancing, sizing for the peak, known spikes, deploys without downtime
   foldable-and-dual-screen/ # iPhone Duo, Galaxy Z Fold/Flip, Pixel Fold, folding web: poses, fold-safe layout, real-device tests
   react-native-performance/ # New Architecture, FlashList v2, Reanimated, fast startup
   test-strategy/         # Risk-ranked test plan, test data, exploratory sessions, bug reports, mutation tests

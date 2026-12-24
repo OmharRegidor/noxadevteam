@@ -40,6 +40,9 @@ is bigger than the user count suggests. Never move it up for "maybe one day".
 
 ## 2. What each stage uses
 
+This list fits any app. `app-blueprints` adjusts it to the kind of app (shop, SaaS, chat, video), names
+the rules it may never break and what gives way first.
+
 Tools are examples from the team's usual stack (Next.js, Supabase, Vercel); use the project's own
 equivalents. **Check the live pricing and limits page before writing a cost or a limit** (`tech-trial`
 section 1); never quote prices from memory.

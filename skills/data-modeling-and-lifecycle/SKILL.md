@@ -49,9 +49,15 @@ For actions on money, permissions, personal data and anything the client may nee
   database trigger for full coverage).
 - The app cannot update or delete audit rows (no update/delete grants, an RLS policy that allows
   only insert and read for admins).
+- RLS does not stop Supabase's `service_role`: also `REVOKE UPDATE, DELETE, TRUNCATE` on the table from
+  it, and add a trigger that rejects updates and deletes.
 - Keep for the period the plan sets; personal data in `before`/`after` follows the retention rules
   in section 4.
 - Show it where useful ("Edited by Ana on 3 Nov, 10:42").
+
+**Money and stock records:** never edit a recorded payment or stock movement. Add a correcting row
+(-1,000, then +100), approved by the right role. Keep the history and the current balance in two
+tables, updated in the same transaction.
 
 ## 4. Deleting, archiving and keeping
 
@@ -95,7 +101,9 @@ For actions on money, permissions, personal data and anything the client may nee
   that tenant and record (Supabase Realtime with RLS on the tables or authorized private channels);
   never broadcast private data on a channel anyone can join.
 - Messages are notifications to refetch, or carry only the data the subscriber may see.
-- Clients reconnect with backoff and refetch after reconnecting (missed messages).
+- **Chat:** save the message first, then deliver it. The server gives each message the next number in
+  its conversation, and the client gives it an ID so a resend is stored once.
+- Clients reconnect after a random, growing wait, then ask for everything after the last number they have.
 - Notifications: stored in a table (so they are not lost while offline), marked read per user, and
   delivered live when connected; push to phones through the provider (Expo push, FCM, APNs) from a
   job.
